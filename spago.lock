@@ -5,13 +5,17 @@
         "path": "./",
         "core": {
           "dependencies": [
+            "aff",
             "argonaut-codecs",
             "argonaut-core",
             "arrays",
             "backend-optimizer",
             "console",
             "effect",
+            "either",
             "exceptions",
+            "foreign-object",
+            "mu",
             "node-buffer",
             "node-fs",
             "node-process",
@@ -674,10 +678,13 @@
     },
     "extra_packages": {
       "backend-optimizer": {
-        "path": "../../purescript-backend-optimizer-javapurs"
+        "path": "../../purescript-backend-optimizer"
       },
       "foreign-object": {
         "path": "../javapurs-foreign-object"
+      },
+      "mu": {
+        "path": "../../mu"
       }
     }
   },
@@ -817,7 +824,7 @@
     },
     "backend-optimizer": {
       "type": "local",
-      "path": "../../purescript-backend-optimizer-javapurs",
+      "path": "../../purescript-backend-optimizer",
       "dependencies": [
         "argonaut",
         "arrays",
@@ -1271,6 +1278,22 @@
         "invariant",
         "newtype",
         "prelude"
+      ]
+    },
+    "mu": {
+      "type": "local",
+      "path": "../../mu",
+      "dependencies": [
+        "arrays",
+        "effect",
+        "either",
+        "foldable-traversable",
+        "integers",
+        "maybe",
+        "ordered-collections",
+        "prelude",
+        "strings",
+        "tuples"
       ]
     },
     "newtype": {

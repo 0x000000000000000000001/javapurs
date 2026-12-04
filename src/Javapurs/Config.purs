@@ -1,4 +1,4 @@
-module Javapurs.Config (Command(..), Config, OutputOptions, PipelineOptions, CodegenOptions, parseArgs, help) where
+module Javapurs.Config (Command(..), Config, OutputOptions, PipelineOptions, CodegenOptions, FrontendOptions, parseArgs, help) where
 
 import Prelude
 
@@ -27,10 +27,24 @@ type OutputOptions =
   , mainModule :: Maybe String
   }
 
+type FrontendOptions =
+  { spagoMode :: Boolean
+  , spagoTest :: Boolean
+  , spagoPackage :: Maybe String
+  , sources :: Array String
+  , fromCorefn :: Boolean
+  , emitTcorefn :: Boolean
+  , forceBuild :: Boolean
+  , strictWarnings :: Boolean
+  , jsonErrors :: Boolean
+  , censorCodes :: Array String
+  }
+
 type Config =
   { inputDirectory :: String
   , output :: OutputOptions
   , pipeline :: PipelineOptions
+  , frontend :: FrontendOptions
   , rewriteLimit :: Int
   }
 
@@ -52,6 +66,18 @@ defaultConfig =
           , ownership: true
           }
       , chunkEnabled: true
+      }
+  , frontend:
+      { spagoMode: false
+      , spagoTest: false
+      , spagoPackage: Nothing
+      , sources: []
+      , fromCorefn: false
+      , emitTcorefn: false
+      , forceBuild: false
+      , strictWarnings: false
+      , jsonErrors: false
+      , censorCodes: []
       }
   , rewriteLimit: 10000
   }
@@ -79,13 +105,20 @@ parseArgs args = do
       "--direct-calls=off" -> codegen arg state tail (state.config.pipeline.codegen { directCalls = false })
       "--int-functions=off" -> codegen arg state tail (state.config.pipeline.codegen { intFunctions = false })
       "--ownership=off" -> codegen arg state tail (state.config.pipeline.codegen { ownership = false })
+      "--spago" -> frontendFlag arg state tail (state.config.frontend { spagoMode = true })
+      "--spago-test" -> frontendFlag arg state tail (state.config.frontend { spagoMode = true, spagoTest = true })
+      "--from-corefn" -> frontendFlag arg state tail (state.config.frontend { fromCorefn = true })
+      "--emit-tcorefn" -> frontendFlag arg state tail (state.config.frontend { emitTcorefn = true })
+      "--force" -> frontendFlag arg state tail (state.config.frontend { forceBuild = true })
+      "--strict" -> frontendFlag arg state tail (state.config.frontend { strictWarnings = true })
+      "--json-errors" -> frontendFlag arg state tail (state.config.frontend { jsonErrors = true })
       _ -> do
         let
           separator = String.indexOf (Pattern "=") arg
           name = case separator of
             Nothing -> arg
             Just index -> CU.take index arg
-        if not (Array.elem name [ "--main", "--input", "--output", "--java-output" ]) then
+        if not (Array.elem name [ "--main", "--input", "--output", "--java-output", "--spago-package", "--sources", "--censor-codes" ]) then
           Left ("Unknown argument: " <> arg)
         else case separator of
           Just index -> value name (CU.drop (index + 1) arg) state tail
@@ -100,11 +133,19 @@ parseArgs args = do
   codegen key state remaining options =
     switch key state remaining (state { config = state.config { pipeline = state.config.pipeline { codegen = options } } })
 
+  frontendFlag key state remaining options =
+    switch key state remaining (state { config = state.config { frontend = options } })
+
   value name text state remaining =
     if text == "" || String.indexOf (Pattern "-") text == Just 0 then Left ("Missing or invalid value for " <> name)
     else case name of
       "--main" -> switch name state remaining (state { config = state.config { output = state.config.output { mainModule = Just text } } })
       "--java-output" -> switch name state remaining (state { config = state.config { output = state.config.output { directory = text } } })
+      "--spago-package" -> switch name state remaining (state { config = state.config { frontend = state.config.frontend { spagoPackage = Just text } } })
+      "--sources" -> go (state { config = state.config { frontend = state.config.frontend { sources = Array.snoc state.config.frontend.sources text } } }) remaining
+      "--censor-codes" ->
+        let codes = Array.filter (_ /= "") (map String.trim (String.split (Pattern ",") text))
+        in go (state { config = state.config { frontend = state.config.frontend { censorCodes = state.config.frontend.censorCodes <> codes } } }) remaining
       _ -> switch "--input" state remaining (state { config = state.config { inputDirectory = text } })
 
 help :: String
@@ -112,11 +153,21 @@ help = """
 Usage: javapurs [options]
 
   --help                   Show this help without reading inputs or writing files.
-  --input DIR              Read enriched CoreFn/TAST from DIR (default: output).
+  --input DIR              Read enriched CoreFn/TAST or cache from DIR (default: output).
   --output DIR             Alias of --input, supplied by Spago's output option.
   --java-output DIR        Write Java and its manifest to DIR (default: <input>/java).
   --main MODULE            Select a module with a local exported main (default: Main).
   --no-main                Generate a library without MainRun.java; permits empty input.
+  --spago                  Compile Spago project directly via embedded mu.
+  --spago-test             Include test/**/*.purs when compiling a Spago project.
+  --spago-package NAME     Select a workspace package from spago.lock.
+  --sources GLOB           Compile explicit .purs file(s)/glob via mu (repeatable).
+  --from-corefn            Read pre-generated TAST corefn.json files from --input.
+  --emit-tcorefn           Also emit corefn.json files when compiling via mu.
+  --force                  Bypass .mu-cache and recompile all modules.
+  --strict                 Fail on compiler warnings.
+  --censor-codes CSV       Comma-separated warning codes to silence.
+  --json-errors            Emit diagnostics as JSON.
   --records=maps           Use Map records instead of typed records.
   --loop-invariants=off    Disable loop-invariant caching.
   --direct-calls=off       Disable direct static calls.

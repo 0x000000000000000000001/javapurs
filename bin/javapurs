@@ -1,5 +1,22 @@
 #!/usr/bin/env bash
-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+set -euo pipefail
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  if [[ "$SOURCE" != /* ]]; then SOURCE="$DIR/$SOURCE"; fi
+done
+DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
 
+if [[ "${JAVAPURS_JS:-0}" == "1" ]]; then
+  command -v node >/dev/null 2>&1 || { echo "javapurs: Node.js is required on PATH when JAVAPURS_JS=1." >&2; exit 1; }
+  exec node --expose-gc --stack-size=65536 --max-old-space-size="${JAVAPURS_HEAP:-16384}" "$DIR/javapurs.js" "$@"
+fi
+
+if [[ -x "$DIR/javapurs-native" ]]; then
+  exec "$DIR/javapurs-native" "$@"
+fi
+
+echo "[javapurs] Native compiler not found; falling back to JS host. Run bash tools/build-native.sh to build it." >&2
 command -v node >/dev/null 2>&1 || { echo "javapurs: Node.js is required on PATH (see README prerequisites)." >&2; exit 1; }
 exec node --expose-gc --stack-size=65536 --max-old-space-size="${JAVAPURS_HEAP:-16384}" "$DIR/javapurs.js" "$@"

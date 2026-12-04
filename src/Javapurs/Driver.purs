@@ -8,6 +8,7 @@ import Data.Map as Map
 import Data.Maybe (Maybe(..))
 import Data.Newtype (unwrap)
 import Data.Set as Set
+import Effect (Effect)
 import Effect.Aff (Aff, throwError)
 import Effect.Class (liftEffect)
 import Effect.Console (log)
@@ -16,6 +17,8 @@ import Javapurs.Config (Config)
 import Javapurs.Diagnostics (withContext)
 import Javapurs.Emit (emitModule, emitRuntime)
 import Javapurs.Ffi (describeForeign, loadForeign, renderForeign)
+import Javapurs.Frontend.Compile (runMuFrontend)
+import Javapurs.Frontend.MuHost as MuHost
 import Javapurs.Input (readModules)
 import Javapurs.Metrics as Metrics
 import Javapurs.Output (Output)
@@ -27,16 +30,50 @@ import PureScript.Backend.Optimizer.Convert (BackendModule)
 import PureScript.Backend.Optimizer.CoreFn (Ann, Bind(..), Binding(..), Ident(..), Module(..))
 import PureScript.Backend.Optimizer.Semantics.Foreign (coreForeignSemantics)
 
+shouldUseMu :: Config -> Effect Boolean
+shouldUseMu config
+  | config.frontend.spagoMode || not (Array.null config.frontend.sources) = pure true
+  | config.frontend.fromCorefn = pure false
+  | otherwise = do
+      hasYaml <- MuHost.fileExists "spago.yaml"
+      if not hasYaml then pure false
+      else do
+        hasCorefn <- MuHost.hasCorefnOutput config.inputDirectory
+        pure (not hasCorefn)
+
 -- Orchestration from an explicit configuration. The process arguments and the
--- outer timing/error exit boundary belong to Main and its Node launcher.
+-- outer timing/error exit boundary belong to Main and its launcher.
 compile :: Config -> Aff Unit
 compile config = do
   liftEffect $ Output.validatePaths config.inputDirectory config.output.directory
-  liftEffect $ log "Loading corefn.json files..."
-  modules <- Metrics.measure "load TAST + sort" \_ ->
-    withContext ("load TAST from " <> config.inputDirectory) $
-      readModules config.inputDirectory
-  liftEffect $ log $ "Successfully loaded " <> show (List.length modules) <> " modules."
+  useMu <- liftEffect (shouldUseMu config)
+  modules <-
+    if useMu then Metrics.measure "mu frontend" \_ -> do
+      let spagoMode = config.frontend.spagoMode || Array.null config.frontend.sources
+      res <- runMuFrontend
+        { workspaceDir: "."
+        , spagoMode
+        , spagoTest: config.frontend.spagoTest
+        , spagoPackage: config.frontend.spagoPackage
+        , sources: config.frontend.sources
+        , outputDir: config.inputDirectory
+        , emitTcorefn: config.frontend.emitTcorefn
+        , forceBuild: config.frontend.forceBuild
+        , jsonErrors: config.frontend.jsonErrors
+        , censorCodes: config.frontend.censorCodes
+        , strictWarnings: config.frontend.strictWarnings
+        , mainModule: Nothing
+        , pruneToMain: false
+        , quiet: false
+        }
+      pure res.modules
+    else do
+      liftEffect $ log "Loading corefn.json files..."
+      loaded <- Metrics.measure "load TAST + sort" \_ ->
+        withContext ("load TAST from " <> config.inputDirectory) $
+          readModules config.inputDirectory
+      liftEffect $ log $ "Successfully loaded " <> show (List.length loaded) <> " modules."
+      pure loaded
 
   validateMain config (List.toUnfoldable modules)
 

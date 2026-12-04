@@ -9,6 +9,7 @@
 # Rebuildable dependencies and application/test artifacts.
 .spago/
 .purmeta/
+bin/javapurs-native
 java_output/
 classes/
 *.class

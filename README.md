@@ -5,7 +5,7 @@
 <h1 align="center">☕<br>javapurs</h1>
 
 <p align="center">
-  <strong>An optimizing PureScript-to-Java compiler written in PureScript, targeting the JVM via typed IR (<code>tcorefn</code>).</strong>
+  An optimizing <strong>PureScript-to-Java</strong> compiler written in PureScript, targeting the <strong>JVM</strong> via <strong>typed IR</strong> (<code>tcorefn</code>).
 </p>
 
 ---

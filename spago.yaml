@@ -1,8 +1,12 @@
 package:
   name: javapurs
   dependencies:
+    - aff
     - console
     - effect
+    - either
+    - foreign-object
+    - mu
     - prelude
     - backend-optimizer
     - node-fs
@@ -19,6 +23,8 @@ workspace:
     registry: 77.10.1
   extraPackages:
     backend-optimizer:
-      path: "../../purescript-backend-optimizer-javapurs"
+      path: "../../purescript-backend-optimizer"
+    mu:
+      path: "../../mu"
     foreign-object:
       path: "../javapurs-foreign-object"
