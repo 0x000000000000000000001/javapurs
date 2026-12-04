@@ -1,12 +1,22 @@
-# javapurs
+<p align="center">
+  <img src="assets/javapurs-logo-badge.png" alt="javapurs logo" height="80" />
+</p>
 
-An optimizing **PureScript-to-Java compiler**, written in PureScript. Node.js
-runs the compiler; the generated application runs on the JVM.
+<h1 align="center">☕<br>javapurs</h1>
 
-Javapurs consumes the enriched **TAST / `tcorefn`** from our
+<p align="center">
+  <strong>An optimizing PureScript-to-Java compiler written in PureScript, targeting the JVM via typed IR (<code>tcorefn</code>).</strong>
+</p>
+
+---
+
+> [!NOTE]
+> **Experimental.** The compiler and Java library ports are under active development.
+
+Node.js runs the compiler; the generated application runs on the JVM. Javapurs consumes the enriched **TAST / `tcorefn`** from our
 [PureScript fork](https://github.com/0x000000000000000000001/purescript),
 optimizes it through the [Java branch of PBO](https://github.com/0x000000000000000000001/purescript-backend-optimizer/tree/edge-javapurs),
-and emits Java source. The compiler and Java library ports are experimental.
+and emits Java source.
 
 For contributors: [start here](docs/start-here.md), then use the
 [code map](docs/code-map.md) and [test matrix](docs/testing.md#matrice-des-tests).
