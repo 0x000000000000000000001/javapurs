@@ -11,7 +11,7 @@ import Data.Set as Set
 import Effect (Effect)
 import Effect.Aff (Aff, throwError)
 import Effect.Class (liftEffect)
-import Effect.Console (log)
+import Effect.Console as Console
 import Effect.Exception (error)
 import Javapurs.Config (Config)
 import Javapurs.Diagnostics (withContext)
@@ -68,11 +68,12 @@ compile config = do
         }
       pure res.modules
     else do
-      liftEffect $ log "Loading corefn.json files..."
+      let logProgress = if config.frontend.jsonErrors then Console.error else Console.log
+      liftEffect $ logProgress "Loading corefn.json files..."
       loaded <- Metrics.measure "load TAST + sort" \_ ->
         withContext ("load TAST from " <> config.inputDirectory) $
           readModules config.inputDirectory
-      liftEffect $ log $ "Successfully loaded " <> show (List.length loaded) <> " modules."
+      liftEffect $ logProgress $ "Successfully loaded " <> show (List.length loaded) <> " modules."
       pure loaded
 
   validateMain config (List.toUnfoldable modules)
@@ -113,7 +114,7 @@ validateMain config modules = case config.output.mainModule of
 compileModule :: Config -> Output -> Module Ann -> BackendModule -> Aff Unit
 compileModule config output (Module source) optimized =
   withContext ("compile module " <> unwrap source.name) do
-    liftEffect $ log $ "Building module " <> unwrap source.name
+    liftEffect $ (if config.frontend.jsonErrors then Console.error else Console.log) $ "Building module " <> unwrap source.name
     foreignSource <- loadForeign source.name source.path
     let emitted = Array.fromFoldable (Map.keys optimized.foreign)
     report <- describeForeign source.name source.path (Array.fromFoldable (Map.keys source.foreign)) emitted foreignSource
