@@ -74,7 +74,7 @@ public final class BigFunctionChecks {
   }
 }
 `);
-  const classes = join(runner, "classes");
+  const classes = join(runner, "output/java/classes");
   await processes.run("BigFunction: branch harness javac", javac,
     [...javacArgs, "-cp", classes, "-d", directory, path],
     { env, log: join(directory, "javac.log"), timeout: 30_000 });

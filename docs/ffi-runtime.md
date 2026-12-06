@@ -147,7 +147,7 @@ reconnaît un `Throwable` comme Error et conserve son identité.
 
 Les cinq ports présentés ici utilisent le JDK, sans JAR tiers. Une FFI
 applicative peut en demander : son appelant fournit les dépendances aux deux
-classpaths, `javac` et `java`. Voir la [recette d'application](../README.md#compile-and-run-an-application).
+classpaths, `javac` et `java`. Voir le [Quick start](../README.md#quick-start).
 Le résolveur de fragments ne gère ni JAR ni packaging.
 
 ### Contrats communs des ports Java (M03)

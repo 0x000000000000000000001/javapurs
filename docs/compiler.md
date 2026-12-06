@@ -1,7 +1,10 @@
 # Guide du compilateur Javapurs
 
-État documenté au **5 octobre 2026**. Ce guide décrit le chemin de production
-actuel. Les références des sources et des outils figurent dans le
+Ce guide décrit le chemin de production du compilateur Javapurs, disponible sous
+forme de **binaire natif autonome** (`bin/javapurs-native`, embarquant
+[mu](https://github.com/0x000000000000000000001/mu), PBO et la génération Java —
+zéro Node.js, zéro `purs` externe) ainsi qu'en hôte Node.js optionnel
+(`JAVAPURS_JS=1`). Les références historiques de validation figurent dans le
 [registre de validation](testing.md#validation-m18). La
 [carte du code](code-map.md) donne l’index des modules et des artefacts ; le
 [guide de reprise et d'entretien](maintenance.md) complète cette carte par les
@@ -11,19 +14,20 @@ interfaces de compatibilité, le statut des artefacts et les points ouverts.
 
 ```text
 htdocs/
-├── purescript/                             fork du frontend et du TAST
+├── mu/                                      frontend PureScript embarqué (mu)
+├── purescript/                              fork Haskell TAST (optionnel, --from-corefn / tests)
 ├── purescript-backend-optimizer-javapurs/   dépendance locale PBO
 ├── javapurs/
-│   ├── todo.md                            plan de travail actif du workspace
-│   ├── javapurs/                          dépôt de ce guide
-│   │   ├── bin/                           lancement, build et runners
-│   │   ├── src/Main.purs                   entrée du processus Node
-│   │   ├── src/Javapurs/                   pilote, traduction, analyses et rendu
-│   │   ├── test/                          régressions directes Node/Java
-│   │   ├── tests/runner/                   workspace des fixtures PureScript
-│   │   └── tools/                         sélection, workspaces et processus de test
-│   └── javapurs-*/                        bibliothèques et FFI Java
-└── b8x/                                   application d'intégration
+│   ├── todo.md                              plan de travail actif du workspace
+│   ├── javapurs/                            dépôt de ce guide
+│   │   ├── bin/                             lancement (natif par défaut / JS), build et runners
+│   │   ├── src/Main.purs                    entrée du compilateur
+│   │   ├── src/Javapurs/                    pilote, frontend mu, traduction, analyses et rendu
+│   │   ├── test/                            régressions directes Node/Java
+│   │   ├── tests/runner/                    workspace des fixtures PureScript
+│   │   └── tools/                           build natif, sélection, workspaces et processus de test
+│   └── javapurs-*/                          bibliothèques et FFI Java
+└── b8x/                                     application d'intégration
 ```
 
 Les liens vers les dépôts voisins suivent ce layout local. Le
@@ -36,8 +40,10 @@ dans la configuration Spago de chaque application. Le
 
 | Emplacement | Producteur et rôle |
 | --- | --- |
-| Compilateur : `output/Main/index.js` et `output/Javapurs.*/` | `./bin/build` vérifie les packages/outils et une sonde TAST, puis exécute `spago build` dans son propre checkout ; ces modules JavaScript font fonctionner l'outil sous Node. |
-| Application : `output/<Module>/corefn.json` | Le fork PureScript produit l'entrée enrichie lue par PBO. |
+| Compilateur natif : `bin/javapurs-native` | `bash tools/build-native.sh` compile `mu` + PBO + Javapurs en un exécutable autonome via `gopurs` et Go (sélectionné par défaut par `bin/javapurs`). |
+| Compilateur Node (optionnel) : `output/Main/index.js` et `output/Javapurs.*/` | `./bin/build` vérifie les packages/outils et une sonde TAST, puis exécute `spago build` dans son propre checkout ; sélectionné via `JAVAPURS_JS=1` ou en repli si `bin/javapurs-native` est absent. |
+| Application (mode autonome `mu`) : `output/.mu-cache` | Le frontend embarqué `mu` (`Javapurs.Frontend.*`) compile directement les `.purs` en mémoire sans écrire de `corefn.json` (sauf `--emit-tcorefn`). |
+| Application (mode `--from-corefn`) : `output/<Module>/corefn.json` | Un producteur TAST externe (`mu` autonome ou le fork PureScript) produit l'entrée enrichie lue par PBO. |
 | Application : `.purmeta/<Module>.purmeta` | PBO conserve des implémentations optimisées pour les dépendances ; certaines suites peuvent examiner ces caches. |
 | Application : `output/java/` (ou `<input>/java`, ou `--java-output`) | Javapurs publie les classes de modules, helpers, FFI insérée, launcher et manifeste de propriété. |
 | Répertoire passé à `javac -d`, habituellement `output/java/classes/` | `javac` produit les `.class` exécutés par la JVM ; le backend ne choisit pas cette destination. |
@@ -64,26 +70,56 @@ et les sauvegardes historiques retirées avec leur procédure de restauration.
 
 ### 1. Entrée et configuration
 
-[bin/javapurs](../bin/javapurs) démarre Node avec `--expose-gc`, une pile de
-65 536 Kio et un heap maximal de `JAVAPURS_HEAP` Mio, 16 384 par défaut.
-Le shell se remplace par Node via `exec`. `bin/javapurs.js` appelle ensuite
-[Main.main](../src/Main.purs). Un Node absent ou un module construit introuvable
-produit un diagnostic ; dans ce dernier cas, le chemin de `bin/build` est indiqué.
+[bin/javapurs](../bin/javapurs) exécute par défaut le binaire natif
+`bin/javapurs-native` lorsqu'il est présent. Avec `JAVAPURS_JS=1` (ou si le
+binaire natif est absent), il démarre Node avec `--expose-gc`, une pile de
+65 536 Kio et un heap maximal de `JAVAPURS_HEAP` Mio (16 384 par défaut), via
+`bin/javapurs.js` puis [Main.main](../src/Main.purs). Les deux hôtes embarquent
+`mu`, PBO et le générateur Java et exécutent le même pilote.
 
-`Main` lit `Node.Process.argv`, retire les deux arguments Node/script, appelle
+`Main` lit les arguments CLI, appelle
 [Config.parseArgs](../src/Javapurs/Config.purs) et traite son résultat
 `Either String Command` : diagnostic/code 2, aide/code 0, ou compilation.
 Il lance [Driver.compile](../src/Javapurs/Driver.purs) sous la mesure `backend total`
 et convertit les erreurs de compilation/I/O en code 1.
-La configuration nomme les chemins, le module principal, la limite PBO et les
-options du pipeline. `CodegenOptions` est aussi le type de l'entrée complète de
-`CodeGen` ; `PipelineOptions` lui ajoute le choix du chunking.
+La configuration nomme les chemins, le module principal, les options du frontend
+`mu`, la limite PBO et les options du pipeline. `CodegenOptions` est aussi le
+type de l'entrée complète de `CodeGen` ; `PipelineOptions` lui ajoute le choix
+du chunking.
 
-La [table des options](../README.md#compiler-options) correspond à `Config`.
-Les arguments inconnus, valeurs manquantes/vides, répétitions et conflits échouent
+La [table des options](#options-du-compilateur) ci-dessous correspond à `Config`.
+Les arguments inconnus, valeurs manquantes/vides, répétitions (hors options
+répétables `--sources` et `--censor-codes`) et conflits échouent
 avant compilation. Les options à valeur acceptent `--nom valeur` et `--nom=valeur`.
 `--main` vaut `Main` par défaut ; `--no-main` sélectionne explicitement une
 bibliothèque. Les deux options sont exclusives.
+
+#### Options du compilateur
+
+| Option | Rôle |
+| --- | --- |
+| `--help` | Affiche l'aide sans lire d'entrées ni écrire de fichiers. |
+| `--input DIR` | Lit les fichiers TAST/CoreFn ou le cache depuis `DIR` (défaut : `output`). |
+| `--output DIR` | Alias de `--input`, notamment passé par Spago. |
+| `--java-output DIR` | Écrit les sources Java et le manifeste dans `DIR` (défaut : `<input>/java`). |
+| `--main MODULE` | Sélectionne le module d'entrée portant un `main` exporté localement (défaut : `Main`). |
+| `--no-main` | Génère une bibliothèque sans `MainRun.java` ; autorise une entrée vide. |
+| `--spago` | Compile le projet Spago directement via le frontend embarqué `mu`. |
+| `--spago-test` | Inclut `test/**/*.purs` lors d'une compilation Spago via `mu`. |
+| `--spago-package NAME` | Sélectionne un package du workspace dans `spago.lock`. |
+| `--sources GLOB` | Compile des fichiers/globs `.purs` explicites via `mu` (répétable). |
+| `--from-corefn` | Lit des fichiers TAST `corefn.json` pré-générés depuis `--input` au lieu d'invoquer `mu`. |
+| `--emit-tcorefn` | Écrit aussi les fichiers `corefn.json` sur disque lors d'une compilation via `mu`. |
+| `--force` | Ignore `.mu-cache` et recompile tous les modules. |
+| `--strict` | Échoue en présence d'avertissements non filtrés. |
+| `--censor-codes CSV` | Codes d'avertissements séparés par des virgules à masquer (répétable). |
+| `--json-errors` | Émet les diagnostics en JSON compatible `purs`. |
+| `--records=maps` | Utilise des records `Map` au lieu des classes de records typés. |
+| `--loop-invariants=off` | Désactive le cache d'invariants de boucle. |
+| `--direct-calls=off` | Désactive les appels statiques directs. |
+| `--int-functions=off` | Désactive les fonctions spécialisées `Int`. |
+| `--ownership=off` | Désactive les workers consommateurs. |
+| `--no-chunk` | Désactive le découpage en helpers `__chunk$N`. |
 
 `--input` configure l'entrée TAST (`output` par défaut) et `--java-output` la
 destination (`<input>/java` par défaut), relativement au dossier appelant. Le
@@ -103,11 +139,20 @@ localement (binding PureScript ou foreign). Un simple réexport est refusé. Ces
 contrôles précèdent la création du dossier de sortie ; l'ABI de `main` reste
 celle du runtime décrit ci-dessous.
 
-### 2. Chargement TAST et optimisation PBO
+### 2. Chargement TAST (`mu` embarqué ou `--from-corefn`) et optimisation PBO
 
+Par défaut, lorsqu'un `spago.yaml` est présent (et qu'aucun TAST pré-généré
+n'est ciblé par `--from-corefn`), [Frontend.Compile](../src/Javapurs/Frontend/Compile.purs)
+découvre les sources via [Frontend.SpagoSources](../src/Javapurs/Frontend/SpagoSources.purs),
+compile les `.purs` en mémoire avec `mu` (cache incrémental dans `output/.mu-cache`)
+et convertit directement l'IR typé vers PBO via [Frontend.MuBridge](../src/Javapurs/Frontend/MuBridge.purs).
+Les fichiers `corefn.json` non-TAST écrits par `purs ide` sont ignorés
+automatiquement.
+
+En mode `--from-corefn` (ou sur une sortie TAST pré-générée sans workspace),
 [Input.readModules](../src/Javapurs/Input.purs) est la frontière stricte de
-Javapurs. Le vocabulaire TAST/`tcorefn` désigne le format enrichi du fork ; le
-chemin consommé reste `output/<Module>/corefn.json` :
+Javapurs. Le vocabulaire TAST/`tcorefn` désigne le format enrichi (`mu` ou fork
+PureScript) ; le chemin consommé reste `output/<Module>/corefn.json` :
 
 1. Lecture des entrées immédiates du dossier ; les fichiers à la racine, notamment
    `cache-db.json`, ne sont pas des modules. Le sous-arbre `java/` en minuscules
@@ -343,7 +388,7 @@ en classes et JAR. Les effets asynchrones doivent eux-mêmes organiser leur
 attente, selon le [contrat de durée de vie](ffi-runtime.md#supervision-parallèle-et-processus).
 
 Les commandes minimales et le classpath sont dans le
-[README](../README.md#compile-and-run-an-application). Pour b8x, les scripts
+[README](../README.md#quick-start). Pour b8x, les scripts
 [build](../../../b8x/bin/build) et [_javapurs](../../../b8x/bin/_javapurs)
 emploient les records Maps, `javac --release 17` et les JAR de
 `run/bak/java/lib/`. Ce sont des choix d'intégration applicative.

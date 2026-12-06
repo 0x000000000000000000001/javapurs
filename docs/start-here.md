@@ -5,12 +5,19 @@ au changement. La [carte du code](code-map.md) indique le module responsable.
 
 ## Prérequis
 
-- Node.js et Bash ; la recette source a été exercée avec Node **24.8.0**.
-- Spago **1.0.3**, les dépendances locales de `spago.yaml` et le **fork PureScript
-  capable de produire le TAST**. Un `purs` standard de même version ne suffit pas.
-- Pour les suites Java, un **JDK complet 17+**. Sélectionner son répertoire avec
-  `JAVA_HOME` ou ses exécutables avec `JAVAC`/`JAVA` ; voir la
-  [résolution des outils](testing.md#build-jdk-cible-et-jvm).
+- **Pour utiliser ou reconstruire le binaire natif autonome** (`bin/javapurs-native`,
+  qui embarque [mu](https://github.com/0x000000000000000000001/mu), PBO et le
+  générateur Java — zéro Node.js, zéro `purs` requis pour compiler des
+  applications) : [`gopurs`](https://github.com/0x000000000000000000001/gopurs),
+  Go et un **JDK complet 17+** (`bash tools/build-native.sh`).
+- **Pour l'hôte Node.js optionnel (`JAVAPURS_JS=1`) et les suites de tests du dépôt** :
+  - Node.js et Bash ; la recette source a été exercée avec Node **24.8.0**.
+  - Spago **1.0.3**, les dépendances locales de `spago.yaml` et le **fork PureScript
+    capable de produire le TAST** (requis pour `./bin/build`, `--from-corefn` et
+    `check-all`). Un `purs` standard de même version ne suffit pas.
+  - Un **JDK complet 17+**. Sélectionner son répertoire avec `JAVA_HOME` ou ses
+    exécutables avec `JAVAC`/`JAVA` ; voir la
+    [résolution des outils](testing.md#build-jdk-cible-et-jvm).
 
 L’[installation source](installation.md) fournit un workspace contenant le fork
 et le backend. Pour utiliser ce workspace, adapter le chemin puis sélectionner

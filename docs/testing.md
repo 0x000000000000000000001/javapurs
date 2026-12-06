@@ -52,7 +52,9 @@ GHC et empreintes dans la [validation M15](#validation-m15).
 
 ### Build JDK, cible et JVM
 
-- **Build du backend :** Spago produit le JavaScript exécuté par Node.
+- **Build du backend :** `bash tools/build-native.sh` produit le binaire natif
+  autonome (`bin/javapurs-native`, défaut) ; `./bin/build` produit via Spago le
+  JavaScript exécuté par Node (`JAVAPURS_JS=1` et suites directes `test/*.mjs`).
 - **Compilation Java :** `javac --release N` fixe le langage, les API et le
   bytecode cible. `JAVAPURS_JAVA_RELEASE` sélectionne **17 par défaut** dans le
   résolveur commun ; la valeur doit être un entier décimal sans zéro initial,
@@ -129,8 +131,8 @@ processus sont bornés à dix minutes par suite. Les workspaces des suites suive
 leur politique habituelle de conservation à l'échec.
 
 La [validation M16](#validation-m16) a exécuté ces trois lignes avec **Temurin
-17.0.20.1+1** et **Homebrew OpenJDK 26.0.2**, sur macOS arm64. Le
-[README](../README.md#java-target-and-runtime) en donne la matrice synthétique.
+17.0.20.1+1** et **Homebrew OpenJDK 26.0.2**, sur macOS arm64 (voir aussi le
+[Quick start du README](../README.md#quick-start) pour la cible JDK 17+).
 
 ## Matrice des tests
 

@@ -1,9 +1,14 @@
 # Installation source et livraison d'une application
 
-Procédure M15, **5 octobre 2026**. Le [README](../README.md#build-the-backend)
-donne la commande d'installation ; cette page précise ses entrées, preuves et
-possibilités de rejeu. Les [preuves M15](testing.md#validation-m15) consignent les
-deux reconstructions isolées et leurs limites.
+Pour le parcours standard sans Node.js ni fork `purs` (binaire natif autonome
+embarquant `mu`, construit avec `bash tools/build-native.sh`), voir le
+[Quick start du README](../README.md#quick-start).
+
+La procédure ci-dessous (M15, **5 octobre 2026**) décrit l'installateur de
+workspace source complet (`tools/install-source.mjs`), qui reconstruit aussi le
+fork PureScript TAST et l'hôte Node.js pour les suites et preuves de rejeu. Les
+[preuves M15](testing.md#validation-m15) consignent les deux reconstructions
+isolées et leurs limites.
 
 ## Références et prérequis
 
@@ -118,7 +123,7 @@ snapshot exporté contient les octets effectivement compilés.
 | Dépendance locale absente | `bin/build` nomme le `spago.yaml` absolu attendu pour PBO ou `foreign-object` ; reprendre le layout ou l'installation source. |
 | Version Spago différente | La recette source indique la version exigée et le binaire trouvé avant tout fetch. |
 | TAST incompatible malgré `purs --version` correct | La sonde nomme le binaire, le JSON produit et la métadonnée manquante/mal formée. Mettre le fork épinglé sur `PATH` et reconstruire dans un output neuf. Ce contrôle porte sur le compilateur sélectionné au build ; il ne certifie pas d'anciens caches applicatifs. |
-| Échec `load TAST from …` à la génération Java | Le [lecteur applicatif](compiler.md#2-chargement-tast-et-optimisation-pbo) vérifie chaque CoreFn, les trois tableaux enrichis, les noms uniques et les imports présents. Reconstruire l'entrée avec le fork sélectionné ; le diagnostic nomme le fichier ou la dépendance fautive et l'ancienne sortie Java est préservée. |
+| Échec `load TAST from …` à la génération Java | Le [lecteur applicatif](compiler.md#2-chargement-tast-mu-embarqué-ou---from-corefn-et-optimisation-pbo) vérifie chaque CoreFn, les trois tableaux enrichis, les noms uniques et les imports présents. Reconstruire l'entrée avec le fork sélectionné (ou utiliser le mode autonome `mu`) ; le diagnostic nomme le fichier ou la dépendance fautive et l'ancienne sortie Java est préservée. |
 | Backend absent/incomplet | Le launcher nomme le module JS introuvable et le `bin/build` à appeler. |
 | Échec Stack, fetch, Spago ou JVM | La phase et le log sont indiqués ; les sources partielles sont conservées. |
 
@@ -131,4 +136,4 @@ Pour **exécuter les deux exemples** : transmettre **`app.jar` et une JVM compat
 Node, PureScript, PBO, Spago, sources, TAST et Java généré servent à la construction.
 Une application utilisant des bibliothèques Java tierces doit aussi livrer ses
 JAR de dépendances et configurer leur classpath ; voir le
-[README](../README.md#compile-and-run-an-application).
+[README](../README.md#quick-start).

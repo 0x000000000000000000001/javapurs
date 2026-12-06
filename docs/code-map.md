@@ -11,7 +11,7 @@ cleanup et la navigation quotidienne.
 src/Main.purs
   └─ Config.parseArgs
       └─ Driver.compile
-          ├─ Input.readModules             corefn.json enrichi
+          ├─ Frontend.Compile / Input      mu en mémoire ou corefn.json TAST (--from-corefn)
           ├─ PBO.buildModules              analyse, optimisation, TAST
           ├─ Pipeline.lowerModule
           │   ├─ CodeGen                   TAST → JavaAst
@@ -21,9 +21,11 @@ src/Main.purs
               └─ Printer                   JavaAst → texte Java
 ```
 
-Le compilateur est un outil Node : `bin/build` construit ses modules JavaScript,
-puis `bin/javapurs` les charge. Le backend lit le TAST enrichi d’une
-application et publie du Java sous `output/java/`.
+Le compilateur existe en **binaire natif autonome** (`bin/javapurs-native`,
+construit via `bash tools/build-native.sh` avec `gopurs` et Go) et en **hôte
+Node.js optionnel** (`./bin/build`, sélectionné par `JAVAPURS_JS=1`). Les deux
+hôtes embarquent `mu`, PBO et la génération Java, et publient les sources Java
+sous `output/java/`.
 
 ## Compilateur
 
@@ -31,8 +33,9 @@ application et publie du Java sous `output/java/`.
 | --- | --- | --- |
 | `src/Main.purs` | Entrée du processus, erreurs et code de sortie. | `Config`, `Driver` |
 | `Javapurs.Config` | Options CLI et types de configuration du pipeline. | `docs/compiler.md` |
-| `Javapurs.Driver` | Orchestration : chargement, validation du `main`, PBO, FFI et émission. | `docs/compiler.md` |
-| `Javapurs.Input` | Lecture et tri des modules TAST `corefn.json`. | `docs/compiler.md` |
+| `Javapurs.Driver` | Orchestration : frontend `mu` ou chargement TAST, validation du `main`, PBO, FFI et émission. | `docs/compiler.md` |
+| `Javapurs.Frontend.*` (`Compile`, `SpagoSources`, `MuBridge`, `MuHost`) | Découverte Spago, compilation PureScript en mémoire via `mu`, pont vers PBO et primitives hôte Go/JS. | `docs/compiler.md` |
+| `Javapurs.Input` | Lecture et tri des modules TAST `corefn.json` (`--from-corefn`). | `docs/compiler.md` |
 | `Javapurs.Pipeline` | Frontière de production après PBO ; ordre `CodeGen` → `Rename` → `Chunk`. | `docs/chunking.md` |
 | `Javapurs.CodeGen` | Assemblage d’un module Java, types, workers et passes post-traduction. | `docs/compiler.md` |
 | `CodeGen.Expr` / `CodeGen.Helpers` / `CodeGen.Context` / `CodeGen.Syntax` | Traduction récursive, helpers purs (calls/locaux/littéraux/accesseurs), environnement lexical et contrats de syntaxe. | `docs/expressions.md` |

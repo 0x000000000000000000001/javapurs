@@ -80,14 +80,12 @@ const matrix = section(testing, "## Matrice des tests").split("### Entrées opti
 const documented = [...new Set([...matrix.matchAll(/\(\.\.\/test\/([^()]+\.mjs)\)/g)].map(match => match[1]))].sort();
 const scripts = readdirSync(join(root, "test")).filter(name => name.endsWith(".mjs")).sort();
 assert.deepEqual(documented, scripts, "Test matrix must list each direct suite");
-const readme = read(join(root, "README.md"));
-assert.ok(readme.includes(`covers all ${scripts.length} scripts`), "README suite count is stale");
-
+const compilerDoc = read(join(root, "docs/compiler.md"));
 const config = read(join(root, "src/Javapurs/Config.purs"));
 const flags = [...new Set([...config.matchAll(/"(--[^"\s]+)"/g)].map(match => match[1]))].sort();
-const options = [...section(readme, "### Compiler options").matchAll(/^\| `(--[^`]+)`/gm)]
+const options = [...section(compilerDoc, "#### Options du compilateur").matchAll(/^\| `(--[^`]+)`/gm)]
   .map(match => match[1].split(" ")[0]).sort();
-assert.deepEqual(options, flags, "README options must match Config");
+assert.deepEqual(options, flags, "Compiler guide options must match Config");
 
 const plan = read(join(root, "todo.md"));
 const lots = [...plan.matchAll(/^- \[([ xX])\] \*\*(M\d{2}) — (\d+) points/gm)]
