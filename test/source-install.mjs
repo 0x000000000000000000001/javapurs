@@ -5,10 +5,13 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { sourceLock } from "../tools/source-tools.mjs";
 
 // Negative installation/build boundaries only. The real source -> JAR check is
 // tools/install-source.mjs, recorded separately with actual tool/source versions.
 const source = fileURLToPath(new URL("../", import.meta.url));
+const backendLock = JSON.parse(readFileSync(join(source, "spago.lock"), "utf8"));
+const localPackages = Object.values(backendLock.workspace.extra_packages).map(pkg => pkg.path).filter(path => typeof path === "string");
 const temp = realpathSync(mkdtempSync(join(tmpdir(), "javapurs-source-tests-")));
 after(() => rmSync(temp, { recursive: true, force: true }));
 const write = (path, text) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
@@ -19,8 +22,11 @@ function fixture() {
   const root = join(directory, "workspace/javapurs/javapurs");
   const bin = join(directory, "bin");
   mkdirSync(bin, { recursive: true });
-  for (const dir of ["bin", "tools"]) cpSync(join(source, dir), join(root, dir), { recursive: true });
-  for (const dep of ["../../purescript-backend-optimizer-javapurs", "../javapurs-foreign-object"]) write(resolve(root, dep, "spago.yaml"), "package: {}\n");
+  cpSync(join(source, "tools"), join(root, "tools"), { recursive: true });
+  mkdirSync(join(root, "bin"));
+  for (const name of ["build", "javapurs", "javapurs.js"]) cpSync(join(source, "bin", name), join(root, "bin", name));
+  cpSync(join(source, "spago.lock"), join(root, "spago.lock"));
+  for (const dep of localPackages) write(resolve(root, dep, "spago.yaml"), "package: {}\n");
   for (const [name, target] of [["node", process.execPath], ["dirname", "/usr/bin/dirname"], ["bash", "/bin/bash"]]) symlinkSync(target, join(bin, name));
   const trace = join(directory, "trace.txt"); write(trace, "");
   script(join(bin, "spago"), `const fs = require('node:fs');
@@ -29,7 +35,7 @@ else fs.appendFileSync(process.env.TRACE, process.cwd() + '\\n');`);
   script(join(bin, "purs"), `const fs = require('node:fs');
 if (process.argv.includes('--version')) console.log('0.15.16');
 else { fs.mkdirSync('output/Probe', { recursive: true }); fs.writeFileSync('output/Probe/corefn.json', process.env.PROBE); }`);
-  const env = { ...process.env, PATH: bin, TRACE: trace, TMPDIR: directory,
+  const env = { ...process.env, PATH: bin, TRACE: trace, TMPDIR: directory, JAVAPURS_JS: "1",
     JAVA: "", JAVAC: "", JAVA_HOME: join(directory, "jdk"), JAVAPURS_JAVA_RELEASE: "17", JAVAPURS_JAVA_RUNTIME: "",
     PROBE: JSON.stringify({ builtWith: "0.15.16", dataDecls: [{}], classDecls: [{}], typeTable: [{}] }) };
   const build = () => spawnSync("/bin/bash", [join(root, "bin/build")], { cwd: directory, env, encoding: "utf8", timeout: 15_000 });
@@ -50,8 +56,18 @@ test("build locates its checkout from another directory and probes the selected 
   assert.ok(!existsSync(join(f.directory, "output")));
 });
 
+test("the source recipe supplies every local package declared by the backend", () => {
+  const declared = [...readFileSync(join(source, "spago.yaml"), "utf8").matchAll(/^      path: "([^"]+)"$/gm)]
+    .map(match => match[1]).sort();
+  assert.deepEqual([...localPackages].sort(), declared, "Spago configuration and lock agree");
+  const workspace = resolve(source, "../..");
+  const supplied = new Set(sourceLock.repositories.map(repository => resolve(workspace, repository.path)));
+  for (const path of declared) assert.ok(supplied.has(resolve(source, path)), `Source recipe is missing ${path}`);
+  assert.equal(sourceLock.packageSet, backendLock.workspace.package_set.address.registry);
+});
+
 test("each absent local package or build executable is named before Spago builds", () => {
-  for (const dep of ["../../purescript-backend-optimizer-javapurs", "../javapurs-foreign-object"]) {
+  for (const dep of localPackages) {
     const f = fixture(), config = resolve(f.root, dep, "spago.yaml");
     rmSync(config);
     const result = f.build(); failed(result, /Missing local package:/);

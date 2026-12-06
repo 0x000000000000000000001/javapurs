@@ -1,10 +1,4 @@
-# Exclude everything from GitHub language stats by default
-* linguist-detectable=false
-
-# Keep JS generated diffs hidden
-*.js linguist-generated
-bin/javapurs.js linguist-generated
-
-# Only include target language
-*.java linguist-detectable=true
-*.java linguist-vendored=false
+# Keep handwritten compiler sources, host FFI and launchers visible in reviews.
+# The tracked runtime is rebuilt by bin/build; charts by tools/gen-readme-charts.mjs.
+/output/** linguist-generated=true
+/docs/assets/*.svg linguist-generated=true

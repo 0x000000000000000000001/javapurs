@@ -12,17 +12,17 @@ import * as Javapurs_Frontend_MuHost from "../Javapurs.Frontend.MuHost/index.js"
 import * as Mu_CoreFn_Types from "../Mu.CoreFn.Types/index.js";
 import * as Mu_Pure from "../Mu.Pure/index.js";
 import * as PureScript_Backend_Optimizer_CoreFn from "../PureScript.Backend.Optimizer.CoreFn/index.js";
-var map = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
-var map1 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
+var map = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var map1 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map2 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
 var map3 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var map4 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var map5 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var map6 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var map4 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
+var map5 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
+var map6 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
 var map7 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map8 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map9 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var map10 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
+var map10 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map11 = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
 var bind = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var map12 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
@@ -38,9 +38,74 @@ var fromFoldable = /* #__PURE__ */ Data_Map_Internal.fromFoldable(PureScript_Bac
 var map21 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map22 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map23 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var typeConverter = function (tyMemo) {
+    var convTypeCompound = function (v) {
+        if (v instanceof Mu_CoreFn_Types.CFArray) {
+            return new PureScript_Backend_Optimizer_CoreFn["Array"](convType(v.value0));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFAdt) {
+            return new PureScript_Backend_Optimizer_CoreFn.ADT(Data_String_Common.joinWith(".")(v.value0), v.value0, map(convType)(v.value1));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFTypeApp) {
+            return new PureScript_Backend_Optimizer_CoreFn.TypeApp(convType(v.value0), map(convType)(v.value1));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFFunc) {
+            return new PureScript_Backend_Optimizer_CoreFn.Func(map(convType)(v.value0), convType(v.value1));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFRow) {
+            return new PureScript_Backend_Optimizer_CoreFn.Row(map1(function (v1) {
+                return new Data_Tuple.Tuple(v1.value0, convType(v1.value1));
+            })(v.value0), map2(convType)(v.value1));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFRecord) {
+            return new PureScript_Backend_Optimizer_CoreFn.Record(convType(v.value0));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFForAll) {
+            return new PureScript_Backend_Optimizer_CoreFn.ForAll(v.value0, convType(v.value1));
+        };
+        if (v instanceof Mu_CoreFn_Types.CFConstrainedType) {
+            return new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(map3(function (v1) {
+                return new Data_Tuple.Tuple(v1.value0, map(convType)(v1.value1));
+            })(v.value0), convType(v.value1));
+        };
+        return convType(v);
+    };
+    var convType = function (t) {
+        if (t instanceof Mu_CoreFn_Types.CFInt) {
+            return PureScript_Backend_Optimizer_CoreFn.Int.value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFNumber) {
+            return PureScript_Backend_Optimizer_CoreFn["Number"].value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFString) {
+            return PureScript_Backend_Optimizer_CoreFn["String"].value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFBoolean) {
+            return PureScript_Backend_Optimizer_CoreFn["Boolean"].value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFChar) {
+            return PureScript_Backend_Optimizer_CoreFn.Char.value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFUnit) {
+            return PureScript_Backend_Optimizer_CoreFn.Unit.value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFAny) {
+            return PureScript_Backend_Optimizer_CoreFn.Any.value;
+        };
+        if (t instanceof Mu_CoreFn_Types.CFTypeLevelString) {
+            return new PureScript_Backend_Optimizer_CoreFn.TypeLevelString(t.value0);
+        };
+        if (t instanceof Mu_CoreFn_Types.CFTypeVar) {
+            return new PureScript_Backend_Optimizer_CoreFn.TypeVar(t.value0);
+        };
+        return Mu_Pure.ptrMemoApply(tyMemo)(convTypeCompound)(t);
+    };
+    return convType;
+};
+var initialTypeMemoCapacity = 256;
 var convUsage = function (curMod) {
     return function (u) {
-        var vu = map(function (v) {
+        var vu = map4(function (v) {
             return {
                 binding: {
                     moduleName: curMod,
@@ -54,7 +119,7 @@ var convUsage = function (curMod) {
                 })()
             };
         })(u.variableUse);
-        var bu = map1(function (b) {
+        var bu = map5(function (b) {
             return {
                 binding: {
                     moduleName: curMod,
@@ -78,7 +143,7 @@ var convModName = function (parts) {
 };
 var convQualified = function (wrap) {
     return function (v) {
-        return new PureScript_Backend_Optimizer_CoreFn.Qualified(map2(convModName)(v.value0), wrap(v.value1));
+        return new PureScript_Backend_Optimizer_CoreFn.Qualified(map6(convModName)(v.value0), wrap(v.value1));
     };
 };
 var convLit = function (f) {
@@ -99,14 +164,14 @@ var convLit = function (f) {
             return new PureScript_Backend_Optimizer_CoreFn.LitBoolean(v.value0);
         };
         if (v instanceof Mu_CoreFn_Types.ArrayLiteral) {
-            return new PureScript_Backend_Optimizer_CoreFn.LitArray(map3(f)(v.value0));
+            return new PureScript_Backend_Optimizer_CoreFn.LitArray(map7(f)(v.value0));
         };
         if (v instanceof Mu_CoreFn_Types.ObjectLiteral) {
-            return new PureScript_Backend_Optimizer_CoreFn.LitRecord(map4(function (v1) {
+            return new PureScript_Backend_Optimizer_CoreFn.LitRecord(map8(function (v1) {
                 return new PureScript_Backend_Optimizer_CoreFn.Prop(v1.value0, f(v1.value1));
             })(v.value0));
         };
-        throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 231, column 13 - line 238, column 85): " + [ v.constructor.name ]);
+        throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 242, column 13 - line 249, column 85): " + [ v.constructor.name ]);
     };
 };
 var convDataDecl = function (convType) {
@@ -114,10 +179,10 @@ var convDataDecl = function (convType) {
         return {
             name: d.name,
             vars: d.typeVars,
-            constructors: map5(function (c) {
+            constructors: map9(function (c) {
                 return {
                     name: c.name,
-                    fields: map6(convType)(c.fields)
+                    fields: map(convType)(c.fields)
                 };
             })(d.constructors)
         };
@@ -130,11 +195,11 @@ var convCtorType = function (v) {
     if (v instanceof Mu_CoreFn_Types.SumType) {
         return PureScript_Backend_Optimizer_CoreFn.SumType.value;
     };
-    throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 147, column 16 - line 149, column 28): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 158, column 16 - line 160, column 28): " + [ v.constructor.name ]);
 };
 var convMeta = function (v) {
     if (v instanceof Mu_CoreFn_Types.IsConstructor) {
-        return new PureScript_Backend_Optimizer_CoreFn.IsConstructor(convCtorType(v.value0), map7(PureScript_Backend_Optimizer_CoreFn.Ident)(v.value1));
+        return new PureScript_Backend_Optimizer_CoreFn.IsConstructor(convCtorType(v.value0), map10(PureScript_Backend_Optimizer_CoreFn.Ident)(v.value1));
     };
     if (v instanceof Mu_CoreFn_Types.IsNewtype) {
         return PureScript_Backend_Optimizer_CoreFn.IsNewtype.value;
@@ -151,17 +216,17 @@ var convMeta = function (v) {
     if (v instanceof Mu_CoreFn_Types.IsSyntheticApp) {
         return PureScript_Backend_Optimizer_CoreFn.IsSyntheticApp.value;
     };
-    throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 137, column 12 - line 144, column 42): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 148, column 12 - line 155, column 42): " + [ v.constructor.name ]);
 };
 var convClassDecl = function (convType) {
     return function (c) {
         return {
             name: c.name,
             vars: c.typeVars,
-            superclasses: map8(function (v) {
-                return new Data_Tuple.Tuple(v.value0, map6(convType)(v.value1));
+            superclasses: map3(function (v) {
+                return new Data_Tuple.Tuple(v.value0, map(convType)(v.value1));
             })(c.superclasses),
-            methods: map9(function (v) {
+            methods: map1(function (v) {
                 return new Data_Tuple.Tuple(v.value0, convType(v.value1));
             })(c.methods)
         };
@@ -172,8 +237,8 @@ var convAnn = function (convType) {
         return function (ann) {
             return {
                 span: PureScript_Backend_Optimizer_CoreFn.emptySpan,
-                meta: map10(convMeta)(ann.meta),
-                type: map11(convType)(ann.typ),
+                meta: map11(convMeta)(ann.meta),
+                type: map2(convType)(ann.typ),
                 sourceUsage: bind(ann.usage)(convUsage(curMod))
             };
         };
@@ -197,7 +262,7 @@ var convBinder = function (convType) {
             if (v instanceof Mu_CoreFn_Types.ConstructorBinder) {
                 return new PureScript_Backend_Optimizer_CoreFn.BinderConstructor(convAnn(convType)(curMod)(v.value0), convQualified(PureScript_Backend_Optimizer_CoreFn.ProperName)(v.value1), convQualified(PureScript_Backend_Optimizer_CoreFn.Ident)(v.value2), map12(go)(v.value3));
             };
-            throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 216, column 8 - line 228, column 22): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 227, column 8 - line 239, column 22): " + [ v.constructor.name ]);
         };
         return go;
     };
@@ -237,7 +302,7 @@ var convExpr = function (convType) {
             if (v instanceof Mu_CoreFn_Types.Let) {
                 return new PureScript_Backend_Optimizer_CoreFn.ExprLet(convAnn(convType)(curMod)(v.value0), map16(convBind(convType)(curMod))(v.value1), go(v.value2));
             };
-            throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 180, column 8 - line 201, column 97): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 191, column 8 - line 212, column 97): " + [ v.constructor.name ]);
         };
         return go;
     };
@@ -253,7 +318,7 @@ var convBind = function (convType) {
                     return new PureScript_Backend_Optimizer_CoreFn.Binding(convAnn(convType)(curMod)(b.ann), b.ident, convExpr(convType)(curMod)(b.expr));
                 })(v.value0));
             };
-            throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 170, column 28 - line 175, column 121): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 181, column 28 - line 186, column 121): " + [ v.constructor.name ]);
         };
     };
 };
@@ -269,13 +334,12 @@ var convAlt = function (convType) {
                         return new PureScript_Backend_Optimizer_CoreFn.Guard(convExpr(convType)(curMod)(v1.value0), convExpr(convType)(curMod)(v1.value1));
                     })(v.value1.value0));
                 };
-                throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 207, column 5 - line 211, column 109): " + [ v.value1.constructor.name ]);
+                throw new Error("Failed pattern match at Javapurs.Frontend.MuBridge (line 218, column 5 - line 222, column 109): " + [ v.value1.constructor.name ]);
             })());
         };
     };
 };
 var muModuleToCoreFn = function (mod) {
-    var tyMemo = Javapurs_Frontend_MuHost.newPtrMemo(256);
     var span = {
         path: mod.modulePath,
         start: mod.sourceSpan.start,
@@ -288,72 +352,12 @@ var muModuleToCoreFn = function (mod) {
         })(v.value1);
     })(mod.reExports);
     var modName = convModName(mod.moduleName);
-    var exports = map7(PureScript_Backend_Optimizer_CoreFn.Ident)(mod.exports);
-    var convTypeCompound = function (v) {
-        if (v instanceof Mu_CoreFn_Types.CFArray) {
-            return new PureScript_Backend_Optimizer_CoreFn["Array"](convType(v.value0));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFAdt) {
-            return new PureScript_Backend_Optimizer_CoreFn.ADT(Data_String_Common.joinWith(".")(v.value0), v.value0, map6(convType)(v.value1));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFTypeApp) {
-            return new PureScript_Backend_Optimizer_CoreFn.TypeApp(convType(v.value0), map6(convType)(v.value1));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFFunc) {
-            return new PureScript_Backend_Optimizer_CoreFn.Func(map6(convType)(v.value0), convType(v.value1));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFRow) {
-            return new PureScript_Backend_Optimizer_CoreFn.Row(map9(function (v1) {
-                return new Data_Tuple.Tuple(v1.value0, convType(v1.value1));
-            })(v.value0), map11(convType)(v.value1));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFRecord) {
-            return new PureScript_Backend_Optimizer_CoreFn.Record(convType(v.value0));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFForAll) {
-            return new PureScript_Backend_Optimizer_CoreFn.ForAll(v.value0, convType(v.value1));
-        };
-        if (v instanceof Mu_CoreFn_Types.CFConstrainedType) {
-            return new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(map8(function (v1) {
-                return new Data_Tuple.Tuple(v1.value0, map6(convType)(v1.value1));
-            })(v.value0), convType(v.value1));
-        };
-        return convType(v);
-    };
-    var convType = function (t) {
-        if (t instanceof Mu_CoreFn_Types.CFInt) {
-            return PureScript_Backend_Optimizer_CoreFn.Int.value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFNumber) {
-            return PureScript_Backend_Optimizer_CoreFn["Number"].value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFString) {
-            return PureScript_Backend_Optimizer_CoreFn["String"].value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFBoolean) {
-            return PureScript_Backend_Optimizer_CoreFn["Boolean"].value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFChar) {
-            return PureScript_Backend_Optimizer_CoreFn.Char.value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFUnit) {
-            return PureScript_Backend_Optimizer_CoreFn.Unit.value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFAny) {
-            return PureScript_Backend_Optimizer_CoreFn.Any.value;
-        };
-        if (t instanceof Mu_CoreFn_Types.CFTypeLevelString) {
-            return new PureScript_Backend_Optimizer_CoreFn.TypeLevelString(t.value0);
-        };
-        if (t instanceof Mu_CoreFn_Types.CFTypeVar) {
-            return new PureScript_Backend_Optimizer_CoreFn.TypeVar(t.value0);
-        };
-        return Mu_Pure.ptrMemoApply(tyMemo)(convTypeCompound)(t);
-    };
+    var exports = map10(PureScript_Backend_Optimizer_CoreFn.Ident)(mod.exports);
+    var convType = typeConverter(Javapurs_Frontend_MuHost.newPtrMemo(initialTypeMemoCapacity));
     var dataDecls = map20(convDataDecl(convType))(mod.dataDecls);
     var decls = map16(convBind(convType)(modName))(mod.decls);
     var foreignMap = fromFoldable(map21(function (v) {
-        return new Data_Tuple.Tuple(v.value1, map11(convType)(v.value0.typ));
+        return new Data_Tuple.Tuple(v.value1, map2(convType)(v.value0.typ));
     })(mod.foreigns));
     var imports = map22(function (v) {
         return new PureScript_Backend_Optimizer_CoreFn.Import(convAnn(convType)(modName)(v.value0), convModName(v.value1));

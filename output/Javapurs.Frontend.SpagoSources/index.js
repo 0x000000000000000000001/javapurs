@@ -60,16 +60,14 @@ var append1 = /* #__PURE__ */ Data_Semigroup.append(Data_Semigroup.semigroupArra
 var pure4 = /* #__PURE__ */ Control_Applicative.pure(Effect.applicativeEffect);
 var lookup = /* #__PURE__ */ Data_Map_Internal.lookup(Data_Ord.ordString);
 var map2 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var fromFoldable = /* #__PURE__ */ Data_Array.fromFoldable(Data_List_Types.foldableList);
-var toUnfoldable = /* #__PURE__ */ Foreign_Object.toUnfoldable(Data_Unfoldable.unfoldableArray);
-var map3 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var map4 = /* #__PURE__ */ Data_Functor.map(Effect.functorEffect);
+var map3 = /* #__PURE__ */ Data_Functor.map(Effect.functorEffect);
 var traverse2 = /* #__PURE__ */ Data_Traversable.traverse(Data_Traversable.traversableArray)(Effect.applicativeEffect);
-var fromFoldable1 = /* #__PURE__ */ Data_Array.fromFoldable(Data_Set.foldableSet);
+var fromFoldable = /* #__PURE__ */ Data_Array.fromFoldable(Data_Set.foldableSet);
+var map4 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map5 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map6 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var map7 = /* #__PURE__ */ Data_Functor.map(Effect.functorEffect);
-var map8 = /* #__PURE__ */ Data_Functor.map(Data_Either.functorEither);
+var fromFoldable1 = /* #__PURE__ */ Data_Array.fromFoldable(Data_List_Types.foldableList);
+var toUnfoldable = /* #__PURE__ */ Foreign_Object.toUnfoldable(Data_Unfoldable.unfoldableArray);
 var unquoteYaml = function (s) {
     var n = Data_String_CodeUnits.length(s);
     var lastCh = Data_String_CodeUnits.takeRight(1)(s);
@@ -313,7 +311,7 @@ var decodeLockFile = function (text) {
                                 });
                             });
                         };
-                        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 228, column 17 - line 233, column 48): " + [ coreObj.constructor.name ]);
+                        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 245, column 17 - line 250, column 48): " + [ coreObj.constructor.name ]);
                     })())(function (coreDeps) {
                         return bind2(getFieldOptional1(obj)("test"))(function (testObj) {
                             return bind3((function () {
@@ -333,7 +331,7 @@ var decodeLockFile = function (text) {
                                         });
                                     });
                                 };
-                                throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 235, column 17 - line 240, column 48): " + [ testObj.constructor.name ]);
+                                throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 252, column 17 - line 257, column 48): " + [ testObj.constructor.name ]);
                             })())(function (testDeps) {
                                 return pure1({
                                     path: path,
@@ -397,7 +395,7 @@ var decodeLockFile = function (text) {
         if (v instanceof Data_Either.Right) {
             return new Data_Either.Right(v.value0);
         };
-        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 211, column 3 - line 213, column 25): " + [ v.constructor.name ]);
+        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 228, column 3 - line 230, column 25): " + [ v.constructor.name ]);
     });
 };
 var collectTransitiveDeps = function (wsPkgs) {
@@ -435,9 +433,9 @@ var collectTransitiveDeps = function (wsPkgs) {
                                     if (v2 instanceof Data_Maybe.Nothing) {
                                         return [  ];
                                     };
-                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 201, column 26 - line 203, column 30): " + [ v2.constructor.name ]);
+                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 218, column 26 - line 220, column 30): " + [ v2.constructor.name ]);
                                 };
-                                throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 199, column 20 - line 203, column 30): " + [ v1.constructor.name ]);
+                                throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 216, column 20 - line 220, column 30): " + [ v1.constructor.name ]);
                             })();
                             var unseen = Data_Array.filter(function (d) {
                                 return !member(d)(nextVisited);
@@ -446,7 +444,7 @@ var collectTransitiveDeps = function (wsPkgs) {
                             $copy_queue = append1(v.value0.tail)(unseen);
                             return;
                         };
-                        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 192, column 5 - line 206, column 44): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 209, column 5 - line 223, column 44): " + [ v.constructor.name ]);
                     };
                     while (!$tco_done) {
                         $tco_result = $tco_loop($tco_var_visited, $copy_queue);
@@ -526,7 +524,7 @@ var resolveDepEntry = function (wsDir) {
                                     if (v2.value0.path instanceof Data_Maybe.Nothing) {
                                         return pure4(Data_Maybe.Nothing.value);
                                     };
-                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 157, column 19 - line 161, column 44): " + [ v2.value0.path.constructor.name ]);
+                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 170, column 19 - line 176, column 44): " + [ v2.value0.path.constructor.name ]);
                                 };
                                 if (v2.value0.pkgType === "registry") {
                                     if (v2.value0.version instanceof Data_Maybe.Just) {
@@ -539,7 +537,7 @@ var resolveDepEntry = function (wsDir) {
                                     if (v2.value0.version instanceof Data_Maybe.Nothing) {
                                         return pure4(Data_Maybe.Nothing.value);
                                     };
-                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 163, column 19 - line 167, column 44): " + [ v2.value0.version.constructor.name ]);
+                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 178, column 19 - line 184, column 44): " + [ v2.value0.version.constructor.name ]);
                                 };
                                 if (v2.value0.pkgType === "git") {
                                     if (v2.value0.rev instanceof Data_Maybe.Just) {
@@ -577,15 +575,59 @@ var resolveDepEntry = function (wsDir) {
                                     if (v2.value0.rev instanceof Data_Maybe.Nothing) {
                                         return pure4(Data_Maybe.Nothing.value);
                                     };
-                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 169, column 19 - line 185, column 44): " + [ v2.value0.rev.constructor.name ]);
+                                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 186, column 19 - line 202, column 44): " + [ v2.value0.rev.constructor.name ]);
                                 };
                                 return pure4(Data_Maybe.Nothing.value);
                             };
-                            throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 152, column 11 - line 186, column 34): " + [ v2.constructor.name ]);
+                            throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 165, column 11 - line 203, column 34): " + [ v2.constructor.name ]);
                         };
-                        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 147, column 7 - line 186, column 34): " + [ v1.constructor.name ]);
+                        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 158, column 7 - line 203, column 34): " + [ v1.constructor.name ]);
                     };
-                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 142, column 3 - line 186, column 34): " + [ v.constructor.name ]);
+                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 151, column 3 - line 203, column 34): " + [ v.constructor.name ]);
+                };
+            };
+        };
+    };
+};
+var discoverPackageSources = function (opts) {
+    return function (wsDir) {
+        return function (yamlExtraPaths) {
+            return function (lock) {
+                return function (selectedWs) {
+                    var wsRoots = map2(function (v) {
+                        return cleanRelPath(wsDir)(v.value1.path);
+                    })(selectedWs);
+                    var wsGlobs = Data_Array.concatMap(function (base) {
+                        return append1([ joinPath(base)("src/**/*.purs") ])((function () {
+                            if (opts.includeTests) {
+                                return [ joinPath(base)("test/**/*.purs") ];
+                            };
+                            return [  ];
+                        })());
+                    })(wsRoots);
+                    var rootDeps = Data_Array.concatMap(function (v) {
+                        return append1(v.value1.coreDeps)((function () {
+                            if (opts.includeTests) {
+                                return v.value1.testDeps;
+                            };
+                            return [  ];
+                        })());
+                    })(selectedWs);
+                    var reachable = collectTransitiveDeps(lock.workspacePackages)(lock.packages)(rootDeps);
+                    return function __do() {
+                        var depEntries = map3(Data_Array.catMaybes)(traverse2(resolveDepEntry(wsDir)(yamlExtraPaths)(lock.workspacePackages)(lock.packages))(fromFoldable(reachable)))();
+                        var depGlobs = map4(function (v) {
+                            return v.glob;
+                        })(depEntries);
+                        var depDirs = map5(function (v) {
+                            return v.root;
+                        })(depEntries);
+                        var files = Javapurs_Frontend_MuHost.expandGlobs(append1(wsGlobs)(depGlobs))();
+                        return {
+                            files: files,
+                            packageDirs: append1(wsRoots)(depDirs)
+                        };
+                    };
                 };
             };
         };
@@ -594,12 +636,12 @@ var resolveDepEntry = function (wsDir) {
 var discoverSpagoProject = function (opts) {
     var wsDir = trimTrailingSlash(opts.workspaceDir);
     var prefix = function (p) {
-        var $154 = wsDir === "" || wsDir === ".";
-        if ($154) {
+        var $162 = wsDir === "" || wsDir === ".";
+        if ($162) {
             return p;
         };
-        var $155 = isAbsPath(p);
-        if ($155) {
+        var $163 = isAbsPath(p);
+        if ($163) {
             return p;
         };
         return wsDir + ("/" + p);
@@ -621,25 +663,25 @@ var discoverSpagoProject = function (opts) {
             return [  ];
         })();
         var lockRes = Javapurs_Frontend_MuHost.readTextFile(lockPath)();
-        var $158 = !lockRes.ok;
-        if ($158) {
-            var $159 = !yamlRes.ok;
-            if ($159) {
+        var $166 = !lockRes.ok;
+        if ($166) {
+            var $167 = !yamlRes.ok;
+            if ($167) {
                 return new Data_Either.Left("javapurs: neither spago.lock nor spago.yaml found in " + (function () {
-                    var $160 = wsDir === "";
-                    if ($160) {
+                    var $168 = wsDir === "";
+                    if ($168) {
                         return ".";
                     };
                     return wsDir;
                 })());
             };
-            var extraDirs = map2(prefix)(fromFoldable(Data_Map_Internal.values(yamlExtraPaths)));
+            var extraDirs = map6(prefix)(fromFoldable1(Data_Map_Internal.values(yamlExtraPaths)));
             var baseGlobs = append1([ prefix("src/**/*.purs") ])(append1((function () {
                 if (opts.includeTests) {
                     return [ prefix("test/**/*.purs") ];
                 };
                 return [  ];
-            })())(map2(function (dir) {
+            })())(map6(function (dir) {
                 return joinPath(dir)("src/**/*.purs");
             })(extraDirs)));
             var files = Javapurs_Frontend_MuHost.expandGlobs(baseGlobs)();
@@ -663,61 +705,28 @@ var discoverSpagoProject = function (opts) {
                     if (v1 instanceof Data_Maybe.Nothing) {
                         return [  ];
                     };
-                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 102, column 15 - line 104, column 30): " + [ v1.constructor.name ]);
+                    throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 100, column 15 - line 102, column 30): " + [ v1.constructor.name ]);
                 };
                 if (opts.packageName instanceof Data_Maybe.Nothing) {
                     return toUnfoldable(v.value0.workspacePackages);
                 };
-                throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 100, column 24 - line 106, column 87): " + [ opts.packageName.constructor.name ]);
+                throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 98, column 24 - line 104, column 87): " + [ opts.packageName.constructor.name ]);
             })();
-            var $168 = Data_Array["null"](selectedWs);
-            if ($168) {
+            var $176 = Data_Array["null"](selectedWs);
+            if ($176) {
                 return new Data_Either.Left("javapurs: no matching workspace package found in " + lockPath);
             };
-            var wsRoots = map3(function (v1) {
-                return cleanRelPath(wsDir)(v1.value1.path);
-            })(selectedWs);
-            var wsGlobs = Data_Array.concatMap(function (base) {
-                return append1([ joinPath(base)("src/**/*.purs") ])((function () {
-                    if (opts.includeTests) {
-                        return [ joinPath(base)("test/**/*.purs") ];
-                    };
-                    return [  ];
-                })());
-            })(wsRoots);
-            var rootDeps = Data_Array.concatMap(function (v1) {
-                return append1(v1.value1.coreDeps)((function () {
-                    if (opts.includeTests) {
-                        return v1.value1.testDeps;
-                    };
-                    return [  ];
-                })());
-            })(selectedWs);
-            var reachable = collectTransitiveDeps(v.value0.workspacePackages)(v.value0.packages)(rootDeps);
-            var depEntries = map4(Data_Array.catMaybes)(traverse2(resolveDepEntry(wsDir)(yamlExtraPaths)(v.value0.workspacePackages)(v.value0.packages))(fromFoldable1(reachable)))();
-            var depGlobs = map5(function (v1) {
-                return v1.glob;
-            })(depEntries);
-            var depDirs = map6(function (v1) {
-                return v1.root;
-            })(depEntries);
-            var files = Javapurs_Frontend_MuHost.expandGlobs(append1(wsGlobs)(depGlobs))();
+            var sources = discoverPackageSources(opts)(wsDir)(yamlExtraPaths)(v.value0)(selectedWs)();
             return new Data_Either.Right({
-                files: files,
-                packageDirs: append1(wsRoots)(depDirs),
+                files: sources.files,
+                packageDirs: sources.packageDirs,
                 censorWarnings: censorWarnings
             });
         };
-        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 96, column 5 - line 132, column 82): " + [ v.constructor.name ]);
+        throw new Error("Failed pattern match at Javapurs.Frontend.SpagoSources (line 94, column 5 - line 109, column 98): " + [ v.constructor.name ]);
     };
 };
-var discoverSpagoSources = function (opts) {
-    return map7(map8(function (v) {
-        return v.files;
-    }))(discoverSpagoProject(opts));
-};
 export {
-    discoverSpagoSources,
     discoverSpagoProject
 };
 //# sourceMappingURL=index.js.map

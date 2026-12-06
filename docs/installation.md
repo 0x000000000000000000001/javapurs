@@ -4,16 +4,18 @@ Pour le parcours standard sans Node.js ni fork `purs` (binaire natif autonome
 embarquant `mu`, construit avec `bash tools/build-native.sh`), voir le
 [Quick start du README](../README.md#quick-start).
 
-La procédure ci-dessous (M15, **5 octobre 2026**) décrit l'installateur de
+La procédure ci-dessous reprend l'installateur de
 workspace source complet (`tools/install-source.mjs`), qui reconstruit aussi le
 fork PureScript TAST et l'hôte Node.js pour les suites et preuves de rejeu. Les
-[preuves M15](testing.md#validation-m15) consignent les deux reconstructions
-isolées et leurs limites.
+[preuves M15](testing.md#validation-m15), du **5 octobre 2026**, consignent les deux
+reconstructions isolées avec les références d'alors. Les références courantes de
+`source-lock.json` ont un contrôle structurel de leur graphe ; leur reconstruction
+Haskell complète n'a pas été rejouée lors du dernier nettoyage.
 
 ## Références et prérequis
 
-[tools/source-lock.json](../tools/source-lock.json) fixe les sept révisions Git
-complètes : fork PureScript, PBO et ports `foreign-object`, `prelude`, `effect`,
+[tools/source-lock.json](../tools/source-lock.json) fixe les huit révisions Git
+complètes : fork PureScript, PBO, Mu et ports `foreign-object`, `prelude`, `effect`,
 `console`, `refs`. Le checkout Javapurs qui lance l'installation est la source du
 backend : sa révision, son état modifié et les SHA-256 des fichiers exportés sont
 consignés dans `installation.json`. Une branche distante mobile ne remplace jamais
@@ -41,8 +43,11 @@ les références des dépendances.
   hermétique ni d'une promesse de binaires/JAR identiques octet pour octet.
 
 Le [lockfile du backend](../spago.lock) conserve le graphe du package set
-**77.10.1**, y compris les dépendances de PBO. Les packages locaux restent des
+**77.10.1**, y compris les dépendances de PBO et Mu. Les packages locaux restent des
 chemins Spago ; leur contenu est fixé par les commits du manifeste source.
+L'installateur prépare `purescript-backend-optimizer/` et `mu/` à la racine du
+workspace, aux chemins partagés attendus par `javapurs/javapurs/spago.yaml`.
+Le précontrôle de build vérifie les dépendances locales déclarées dans `spago.lock`.
 
 ## Parcours exécuté
 
@@ -67,7 +72,7 @@ Les prérequis sont contrôlés avant sa création. L'installation :
    produire des tableaux **non vides** `dataDecls`, `classDecls`, `typeTable`.
    `builtWith`, tailles et empreinte sont consignés dans le log de build et
    `installation.json.tastProbe`.
-5. Exécute `spago build` : Javapurs, PBO et leurs dépendances PureScript sont
+5. Exécute `spago build` : Javapurs, PBO, Mu et leurs dépendances PureScript sont
    reconstruits depuis les sources ; l'empreinte du lockfile doit rester identique.
    Le launcher du workspace pointe sur ce build.
 6. Lance [source-smoke.mjs](../tools/source-smoke.mjs) : exemples Hello et Refs,

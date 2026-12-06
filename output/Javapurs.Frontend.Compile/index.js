@@ -28,78 +28,105 @@ import * as Mu_Api from "../Mu.Api/index.js";
 import * as Mu_Diagnostic from "../Mu.Diagnostic/index.js";
 import * as PureScript_Backend_Optimizer_CoreFn_Sort from "../PureScript.Backend.Optimizer.CoreFn.Sort/index.js";
 var foldl = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
-var member = /* #__PURE__ */ Data_Set.member(Data_Ord.ordString);
-var insert = /* #__PURE__ */ Data_Set.insert(Data_Ord.ordString);
-var lookup = /* #__PURE__ */ Data_Map_Internal.lookup(Data_Ord.ordString);
-var append = /* #__PURE__ */ Data_Semigroup.append(Data_Semigroup.semigroupArray);
-var foldl1 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
-var insert1 = /* #__PURE__ */ Data_Map_Internal.insert(Data_Ord.ordString);
-var member1 = /* #__PURE__ */ Data_Map_Internal.member(Data_Ord.ordString);
-var fromFoldable = /* #__PURE__ */ Data_Set.fromFoldable(Data_Foldable.foldableArray)(Data_Ord.ordString);
-var map = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var foldl2 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
-var map1 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var insert = /* #__PURE__ */ Data_Map_Internal.insert(Data_Ord.ordString);
+var pure = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
 var bind = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
-var bind1 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
 var liftEffect = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
 var throwError = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
-var pure = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
-var bind2 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
-var pure1 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
+var bind1 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
 var liftEffect1 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
-var discard = /* #__PURE__ */ Control_Bind.discard(Control_Bind.discardUnit)(Effect_Aff.bindAff);
-var when = /* #__PURE__ */ Control_Applicative.when(Effect_Aff.applicativeAff);
-var throwError1 = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
-var pure2 = /* #__PURE__ */ Control_Applicative.pure(Effect.applicativeEffect);
+var show = /* #__PURE__ */ Data_Show.show(Data_Show.showInt);
+var foldl1 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
+var member = /* #__PURE__ */ Data_Set.member(Data_Ord.ordString);
+var insert1 = /* #__PURE__ */ Data_Set.insert(Data_Ord.ordString);
+var bind2 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
 var bind3 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
 var liftEffect2 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
-var liftEffect3 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
-var for_ = /* #__PURE__ */ Data_Foldable.for_(Effect.applicativeEffect)(Data_Foldable.foldableArray);
-var throwError2 = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
-var show = /* #__PURE__ */ Data_Show.show(Data_Show.showInt);
-var for_1 = /* #__PURE__ */ Data_Foldable.for_(Effect.applicativeEffect)(Data_Foldable.foldableArray);
-var foldl3 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
-var insert2 = /* #__PURE__ */ Data_Map_Internal.insert(Data_Ord.ordString);
-var member2 = /* #__PURE__ */ Data_Map_Internal.member(Data_Ord.ordString);
+var throwError1 = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
+var pure1 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
 var bind4 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
+var pure2 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
+var liftEffect3 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
+var append1 = /* #__PURE__ */ Data_Semigroup.append(Data_Semigroup.semigroupArray);
+var discard = /* #__PURE__ */ Control_Bind.discard(Control_Bind.discardUnit)(Effect_Aff.bindAff);
+var when = /* #__PURE__ */ Control_Applicative.when(Effect_Aff.applicativeAff);
+var throwError2 = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
 var pure3 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
 var bind5 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
 var liftEffect4 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
-var throwError3 = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
-var bind6 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
+var discard1 = /* #__PURE__ */ Control_Bind.discard(Control_Bind.discardUnit)(Effect_Aff.bindAff);
 var liftEffect5 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
+var for_ = /* #__PURE__ */ Data_Foldable.for_(Effect.applicativeEffect)(Data_Foldable.foldableArray);
+var throwError3 = /* #__PURE__ */ Control_Monad_Error_Class.throwError(Effect_Aff.monadThrowAff);
+var fromFoldable = /* #__PURE__ */ Data_Set.fromFoldable(Data_Foldable.foldableArray)(Data_Ord.ordString);
+var for_1 = /* #__PURE__ */ Data_Foldable.for_(Effect.applicativeEffect)(Data_Foldable.foldableArray);
+var pure4 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
+var lookup = /* #__PURE__ */ Data_Map_Internal.lookup(Data_Ord.ordString);
+var foldl2 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
+var insert2 = /* #__PURE__ */ Data_Map_Internal.insert(Data_Ord.ordString);
+var member1 = /* #__PURE__ */ Data_Map_Internal.member(Data_Ord.ordString);
+var map = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var foldl3 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
+var map1 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var pure5 = /* #__PURE__ */ Control_Applicative.pure(Effect.applicativeEffect);
+var bind6 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
+var bind7 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
+var member2 = /* #__PURE__ */ Data_Map_Internal.member(Data_Ord.ordString);
+var bind8 = /* #__PURE__ */ Control_Bind.bind(Effect_Aff.bindAff);
+var discard2 = /* #__PURE__ */ Control_Bind.discard(Control_Bind.discardUnit)(Effect_Aff.bindAff);
 var liftEffect6 = /* #__PURE__ */ Effect_Class.liftEffect(Effect_Aff.monadEffectAff);
 var lookup1 = /* #__PURE__ */ Data_Map_Internal.lookup(Data_Ord.ordString);
+var pure6 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
 var sortModules = /* #__PURE__ */ PureScript_Backend_Optimizer_CoreFn_Sort.sortModules(Data_List_Types.foldableList);
 var fromFoldable1 = /* #__PURE__ */ Data_List.fromFoldable(Data_Foldable.foldableArray);
-var pure4 = /* #__PURE__ */ Control_Applicative.pure(Effect_Aff.applicativeAff);
-var defaultFrontendConfig = /* #__PURE__ */ (function () {
-    return {
-        workspaceDir: ".",
-        spagoMode: true,
-        spagoTest: false,
-        spagoPackage: Data_Maybe.Nothing.value,
-        sources: [  ],
-        outputDir: "output",
-        emitTcorefn: false,
-        forceBuild: false,
-        jsonErrors: false,
-        censorCodes: [  ],
-        strictWarnings: false,
-        mainModule: Data_Maybe.Nothing.value,
-        pruneToMain: false,
-        quiet: false
+var mergeConvertedModules = function (initial) {
+    return function (modules) {
+        var pairs = Javapurs_Frontend_MuHost.parMap(function (m) {
+            return new Data_Tuple.Tuple(m.modKey, Javapurs_Frontend_MuBridge.muModuleToCoreFn(m.coreModule));
+        })(modules);
+        return foldl(function (acc) {
+            return function (v) {
+                return insert(v.value0)(v.value1)(acc);
+            };
+        })(initial)(pairs);
     };
-})();
+};
+var materializeModules = function (muOpts) {
+    return function (missingKeys) {
+        return function (compiledMap) {
+            var $75 = Data_Array["null"](missingKeys);
+            if ($75) {
+                return pure(compiledMap);
+            };
+            return bind(liftEffect(Mu_Api.openCacheSessionWithHost(Javapurs_Frontend_MuHost.muHost)(muOpts)))(function (eSess) {
+                if (eSess instanceof Data_Either.Left) {
+                    return throwError(Effect_Exception.error(eSess.value0));
+                };
+                if (eSess instanceof Data_Either.Right) {
+                    return bind1(liftEffect1(Mu_Api.materializeFromSessionWithHost(Javapurs_Frontend_MuHost.muHost)(eSess.value0)(missingKeys)(Data_Map_Internal.empty)))(function (matRes) {
+                        if (matRes instanceof Data_Either.Left) {
+                            return throwError(Effect_Exception.error("mu cache materialization failed: " + (show(Data_Array.length(matRes.value0)) + " error(s)")));
+                        };
+                        if (matRes instanceof Data_Either.Right) {
+                            return pure(mergeConvertedModules(compiledMap)(matRes.value0.modules));
+                        };
+                        throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 195, column 9 - line 202, column 76): " + [ matRes.constructor.name ]);
+                    });
+                };
+                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 190, column 5 - line 202, column 76): " + [ eSess.constructor.name ]);
+            });
+        };
+    };
+};
 var dedupPreserve = function (xs) {
-    return (foldl(function (acc) {
+    return (foldl1(function (acc) {
         return function (x) {
-            var $64 = member(x)(acc.seen);
-            if ($64) {
+            var $82 = member(x)(acc.seen);
+            if ($82) {
                 return acc;
             };
             return {
-                seen: insert(x)(acc.seen),
+                seen: insert1(x)(acc.seen),
                 out: Data_Array.snoc(acc.out)(x)
             };
         };
@@ -107,6 +134,86 @@ var dedupPreserve = function (xs) {
         seen: Data_Set.empty,
         out: [  ]
     })(xs)).out;
+};
+var discoverSources = function (config) {
+    return bind2((function () {
+        if (config.spagoMode) {
+            return bind3(liftEffect2(Javapurs_Frontend_SpagoSources.discoverSpagoProject({
+                includeTests: config.spagoTest,
+                packageName: config.spagoPackage,
+                workspaceDir: config.workspaceDir
+            })))(function (res) {
+                if (res instanceof Data_Either.Left) {
+                    return throwError1(Effect_Exception.error(res.value0));
+                };
+                if (res instanceof Data_Either.Right) {
+                    return pure1(res.value0);
+                };
+                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 102, column 7 - line 104, column 32): " + [ res.constructor.name ]);
+            });
+        };
+        return pure1({
+            files: [  ],
+            packageDirs: [  ],
+            censorWarnings: [  ]
+        });
+    })())(function (project) {
+        return bind4((function () {
+            var $87 = Data_Array["null"](config.sources);
+            if ($87) {
+                return pure2([  ]);
+            };
+            return liftEffect3(Javapurs_Frontend_MuHost.expandGlobs(config.sources));
+        })())(function (explicitFiles) {
+            var allFiles = dedupPreserve(append1(project.files)(explicitFiles));
+            return discard(when(Data_Array["null"](allFiles))(throwError2(Effect_Exception.error("javapurs: no PureScript source files found for --spago/--sources"))))(function () {
+                return pure3({
+                    censorWarnings: project.censorWarnings,
+                    packageDirs: project.packageDirs,
+                    files: allFiles
+                });
+            });
+        });
+    });
+};
+var compileSources = function (config) {
+    return function (muOpts) {
+        return function (project) {
+            return bind5(liftEffect4(Mu_Api.compileFilesWithHost(Javapurs_Frontend_MuHost.muHost)(muOpts)(project.files)))(function (muRes) {
+                if (muRes instanceof Data_Either.Left) {
+                    return discard1(liftEffect5((function () {
+                        if (config.jsonErrors) {
+                            return Javapurs_Frontend_MuHost.printLine(Mu_Diagnostic.diagnosticsToPursJson([  ])(muRes.value0));
+                        };
+                        return for_(muRes.value0)(function (d) {
+                            return Javapurs_Frontend_MuHost.printErrLine(Mu_Diagnostic.formatDiagnosticText(d));
+                        });
+                    })()))(function () {
+                        return throwError3(Effect_Exception.error("mu frontend failed with " + (show(Data_Array.length(muRes.value0)) + " error(s)")));
+                    });
+                };
+                if (muRes instanceof Data_Either.Right) {
+                    var censorSet = fromFoldable(append1(config.censorCodes)(project.censorWarnings));
+                    var filteredWarnings = Data_Array.filter(function (w) {
+                        return !member(w.code)(censorSet);
+                    })(muRes.value0.warnings);
+                    return discard1(liftEffect5((function () {
+                        if (config.jsonErrors) {
+                            return Javapurs_Frontend_MuHost.printLine(Mu_Diagnostic.diagnosticsToPursJson(filteredWarnings)([  ]));
+                        };
+                        return for_1(filteredWarnings)(function (w) {
+                            return Javapurs_Frontend_MuHost.printErrLine(Mu_Diagnostic.formatDiagnosticText(w));
+                        });
+                    })()))(function () {
+                        return discard1(when(config.strictWarnings && !Data_Array["null"](filteredWarnings))(throwError2(Effect_Exception.error("mu frontend failed under --strict with " + (show(Data_Array.length(filteredWarnings)) + " warning(s)")))))(function () {
+                            return pure4(muRes.value0);
+                        });
+                    });
+                };
+                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 137, column 3 - line 161, column 15): " + [ muRes.constructor.name ]);
+            });
+        };
+    };
 };
 var bfsDeps = function ($copy_depMap) {
     return function ($copy_visited) {
@@ -122,14 +229,14 @@ var bfsDeps = function ($copy_depMap) {
                     return visited;
                 };
                 if (v instanceof Data_Maybe.Just) {
-                    var $66 = member(v.value0.head)(visited);
-                    if ($66) {
+                    var $94 = member(v.value0.head)(visited);
+                    if ($94) {
                         $tco_var_depMap = depMap;
                         $tco_var_visited = visited;
                         $copy_queue = v.value0.tail;
                         return;
                     };
-                    var visited$prime = insert(v.value0.head)(visited);
+                    var visited$prime = insert1(v.value0.head)(visited);
                     var deps = (function () {
                         var v1 = lookup(v.value0.head)(depMap);
                         if (v1 instanceof Data_Maybe.Nothing) {
@@ -140,14 +247,14 @@ var bfsDeps = function ($copy_depMap) {
                                 return !member(d)(visited$prime);
                             })(v1.value0);
                         };
-                        throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 224, column 16 - line 226, column 73): " + [ v1.constructor.name ]);
+                        throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 244, column 16 - line 246, column 73): " + [ v1.constructor.name ]);
                     })();
                     $tco_var_depMap = depMap;
                     $tco_var_visited = visited$prime;
-                    $copy_queue = append(v.value0.tail)(deps);
+                    $copy_queue = append1(v.value0.tail)(deps);
                     return;
                 };
-                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 216, column 32 - line 228, column 47): " + [ v.constructor.name ]);
+                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 236, column 32 - line 248, column 47): " + [ v.constructor.name ]);
             };
             while (!$tco_done) {
                 $tco_result = $tco_loop($tco_var_depMap, $tco_var_visited, $copy_queue);
@@ -158,13 +265,13 @@ var bfsDeps = function ($copy_depMap) {
 };
 var reachableFromEntries = function (root) {
     return function (entries) {
-        var depMap = foldl1(function (acc) {
+        var depMap = foldl2(function (acc) {
             return function (e) {
-                return insert1(e.name)(e.deps)(acc);
+                return insert2(e.name)(e.deps)(acc);
             };
         })(Data_Map_Internal.empty)(entries);
-        var $72 = !member1(root)(depMap);
-        if ($72) {
+        var $100 = !member1(root)(depMap);
+        if ($100) {
             return fromFoldable(map(function (v) {
                 return v.name;
             })(entries));
@@ -172,18 +279,29 @@ var reachableFromEntries = function (root) {
         return bfsDeps(depMap)(Data_Set.empty)([ root ]);
     };
 };
+var selectModuleEntries = function (config) {
+    return function (entries) {
+        if (config.mainModule instanceof Data_Maybe.Just && (config.pruneToMain && config.mainModule.value0 !== "")) {
+            var keep = reachableFromEntries(config.mainModule.value0)(entries);
+            return Data_Array.filter(function (e) {
+                return member(e.name)(keep);
+            })(entries);
+        };
+        return entries;
+    };
+};
 var reachableNames = function (root) {
     return function (nodes) {
-        var depMap = foldl2(function (acc) {
+        var depMap = foldl3(function (acc) {
             return function (n) {
                 var ds = Data_Array.filter(function (v) {
                     return v !== "";
                 })(Data_String_Common.split(",")(n.depsCsv));
-                return insert1(n.name)(ds)(acc);
+                return insert2(n.name)(ds)(acc);
             };
         })(Data_Map_Internal.empty)(nodes);
-        var $73 = !member1(root)(depMap);
-        if ($73) {
+        var $103 = !member1(root)(depMap);
+        if ($103) {
             return fromFoldable(map1(function (v) {
                 return v.name;
             })(nodes));
@@ -191,182 +309,74 @@ var reachableNames = function (root) {
         return bfsDeps(depMap)(Data_Set.empty)([ root ]);
     };
 };
-var runMuFrontend = function (config) {
-    return bind((function () {
-        if (config.spagoMode) {
-            return bind1(liftEffect(Javapurs_Frontend_SpagoSources.discoverSpagoProject({
-                includeTests: config.spagoTest,
-                packageName: config.spagoPackage,
-                workspaceDir: config.workspaceDir
-            })))(function (res) {
-                if (res instanceof Data_Either.Left) {
-                    return throwError(Effect_Exception.error(res.value0));
-                };
-                if (res instanceof Data_Either.Right) {
-                    return pure(res.value0);
-                };
-                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 82, column 7 - line 84, column 32): " + [ res.constructor.name ]);
+var compileOptions = function (config) {
+    var prePruneFilter = (function () {
+        if (config.mainModule instanceof Data_Maybe.Just && (config.pruneToMain && config.mainModule.value0 !== "")) {
+            return new Data_Maybe.Just({
+                scopeKey: config.mainModule.value0,
+                select: function (nodes) {
+                    return pure5(reachableNames(config.mainModule.value0)(nodes));
+                }
             });
         };
-        return pure({
-            files: [  ],
-            packageDirs: [  ],
-            censorWarnings: [  ]
-        });
-    })())(function (spagoProj) {
-        return bind2((function () {
-            var $78 = Data_Array["null"](config.sources);
-            if ($78) {
-                return pure1([  ]);
-            };
-            return liftEffect1(Javapurs_Frontend_MuHost.expandGlobs(config.sources));
-        })())(function (explicitFiles) {
-            var allFiles = dedupPreserve(append(spagoProj.files)(explicitFiles));
-            return discard(when(Data_Array["null"](allFiles))(throwError1(Effect_Exception.error("javapurs: no PureScript source files found for --spago/--sources"))))(function () {
-                var prePruneFilter = (function () {
-                    if (config.mainModule instanceof Data_Maybe.Just && (config.pruneToMain && config.mainModule.value0 !== "")) {
-                        return new Data_Maybe.Just({
-                            scopeKey: config.mainModule.value0,
-                            select: function (nodes) {
-                                return pure2(reachableNames(config.mainModule.value0)(nodes));
-                            }
-                        });
-                    };
-                    return Data_Maybe.Nothing.value;
-                })();
-                var censorSet = fromFoldable(append(config.censorCodes)(spagoProj.censorWarnings));
-                var cacheDir = config.outputDir + "/.mu-cache";
-                var muOpts = (function () {
-                    var v = Mu_Api.defaultCompileOptions(config.outputDir);
-                    return {
-                        outputDir: v.outputDir,
-                        skipSourceUsage: v.skipSourceUsage,
-                        cacheDir: new Data_Maybe.Just(cacheDir),
-                        emitCoreFnJson: config.emitTcorefn,
-                        quiet: true,
-                        expandGlobs: false,
-                        forceAll: config.forceBuild,
-                        pruneFilter: prePruneFilter
-                    };
-                })();
-                return bind3(liftEffect2(Mu_Api.compileFilesWithHost(Javapurs_Frontend_MuHost.muHost)(muOpts)(allFiles)))(function (muRes) {
-                    if (muRes instanceof Data_Either.Left) {
-                        return discard(liftEffect3((function () {
-                            if (config.jsonErrors) {
-                                return Javapurs_Frontend_MuHost.printLine(Mu_Diagnostic.diagnosticsToPursJson([  ])(muRes.value0));
-                            };
-                            return for_(muRes.value0)(function (d) {
-                                return Javapurs_Frontend_MuHost.printErrLine(Mu_Diagnostic.formatDiagnosticText(d));
-                            });
-                        })()))(function () {
-                            return throwError2(Effect_Exception.error("mu frontend failed with " + (show(Data_Array.length(muRes.value0)) + " error(s)")));
-                        });
-                    };
-                    if (muRes instanceof Data_Either.Right) {
-                        var filteredWarnings = Data_Array.filter(function (w) {
-                            return !member(w.code)(censorSet);
-                        })(muRes.value0.warnings);
-                        return discard(liftEffect3((function () {
-                            if (config.jsonErrors) {
-                                return Javapurs_Frontend_MuHost.printLine(Mu_Diagnostic.diagnosticsToPursJson(filteredWarnings)([  ]));
-                            };
-                            return for_1(filteredWarnings)(function (w) {
-                                return Javapurs_Frontend_MuHost.printErrLine(Mu_Diagnostic.formatDiagnosticText(w));
-                            });
-                        })()))(function () {
-                            return discard(when(config.strictWarnings && !Data_Array["null"](filteredWarnings))(throwError1(Effect_Exception.error("mu frontend failed under --strict with " + (show(Data_Array.length(filteredWarnings)) + " warning(s)")))))(function () {
-                                var targetEntries = (function () {
-                                    if (config.mainModule instanceof Data_Maybe.Just && (config.pruneToMain && config.mainModule.value0 !== "")) {
-                                        var keep = reachableFromEntries(config.mainModule.value0)(muRes.value0.moduleEntries);
-                                        return Data_Array.filter(function (e) {
-                                            return member(e.name)(keep);
-                                        })(muRes.value0.moduleEntries);
-                                    };
-                                    return muRes.value0.moduleEntries;
-                                })();
-                                var targetSet = fromFoldable(map(function (v) {
-                                    return v.name;
-                                })(targetEntries));
-                                var targetOrderedKeys = Data_Array.filter(function (k) {
-                                    return member(k)(targetSet);
-                                })(muRes.value0.orderedKeys);
-                                var targetCompiled = Data_Array.filter(function (m) {
-                                    return member(m.modKey)(targetSet);
-                                })(muRes.value0.compiled);
-                                var compiledPairs = Javapurs_Frontend_MuHost.parMap(function (m) {
-                                    return new Data_Tuple.Tuple(m.modKey, Javapurs_Frontend_MuBridge.muModuleToCoreFn(m.coreModule));
-                                })(targetCompiled);
-                                var compiledMap = foldl3(function (m) {
-                                    return function (v) {
-                                        return insert2(v.value0)(v.value1)(m);
-                                    };
-                                })(Data_Map_Internal.empty)(compiledPairs);
-                                var missingKeys = Data_Array.filter(function (k) {
-                                    return !member2(k)(compiledMap);
-                                })(targetOrderedKeys);
-                                return bind4((function () {
-                                    var $90 = Data_Array["null"](missingKeys);
-                                    if ($90) {
-                                        return pure3(compiledMap);
-                                    };
-                                    return bind5(liftEffect4(Mu_Api.openCacheSessionWithHost(Javapurs_Frontend_MuHost.muHost)(muOpts)))(function (eSess) {
-                                        if (eSess instanceof Data_Either.Left) {
-                                            return throwError3(Effect_Exception.error(eSess.value0));
-                                        };
-                                        if (eSess instanceof Data_Either.Right) {
-                                            return bind6(liftEffect5(Mu_Api.materializeFromSessionWithHost(Javapurs_Frontend_MuHost.muHost)(eSess.value0)(missingKeys)(Data_Map_Internal.empty)))(function (matRes) {
-                                                if (matRes instanceof Data_Either.Left) {
-                                                    return throwError3(Effect_Exception.error("mu cache materialization failed: " + (show(Data_Array.length(matRes.value0)) + " error(s)")));
-                                                };
-                                                if (matRes instanceof Data_Either.Right) {
-                                                    var matPairs = Javapurs_Frontend_MuHost.parMap(function (m) {
-                                                        return new Data_Tuple.Tuple(m.modKey, Javapurs_Frontend_MuBridge.muModuleToCoreFn(m.coreModule));
-                                                    })(matRes.value0.modules);
-                                                    return pure3(foldl3(function (m) {
-                                                        return function (v) {
-                                                            return insert2(v.value0)(v.value1)(m);
-                                                        };
-                                                    })(compiledMap)(matPairs));
-                                                };
-                                                throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 160, column 15 - line 165, column 89): " + [ matRes.constructor.name ]);
-                                            });
-                                        };
-                                        throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 156, column 11 - line 165, column 89): " + [ eSess.constructor.name ]);
-                                    });
-                                })())(function (fullMap) {
-                                    return discard(when(!config.quiet)((function () {
-                                        var totalCount = Data_Array.length(targetOrderedKeys);
-                                        var compiledCount = Data_Map_Internal.size(compiledMap);
-                                        var cachedCount = Data_Array.length(missingKeys);
-                                        return liftEffect6(Effect_Console.error("[javapurs] mu: " + (show(compiledCount) + (" compiled, " + (show(cachedCount) + (" cached (" + (show(totalCount) + (" total)" + (function () {
-                                            if (config.emitTcorefn) {
-                                                return " [+tcorefn]";
-                                            };
-                                            return " [in-memory]";
-                                        })()))))))));
-                                    })()))(function () {
-                                        var orderedMods = Data_Array.mapMaybe(function (k) {
-                                            return lookup1(k)(fullMap);
-                                        })(targetOrderedKeys);
-                                        var sortedMods = sortModules(fromFoldable1(orderedMods));
-                                        return pure4({
-                                            modules: sortedMods,
-                                            packageDirs: spagoProj.packageDirs,
-                                            moduleEntries: targetEntries
-                                        });
-                                    });
-                                });
-                            });
-                        });
-                    };
-                    throw new Error("Failed pattern match at Javapurs.Frontend.Compile (line 117, column 3 - line 184, column 10): " + [ muRes.constructor.name ]);
+        return Data_Maybe.Nothing.value;
+    })();
+    var v = Mu_Api.defaultCompileOptions(config.outputDir);
+    return {
+        outputDir: v.outputDir,
+        skipSourceUsage: v.skipSourceUsage,
+        cacheDir: new Data_Maybe.Just(config.outputDir + "/.mu-cache"),
+        emitCoreFnJson: config.emitTcorefn,
+        quiet: true,
+        expandGlobs: false,
+        forceAll: config.forceBuild,
+        pruneFilter: prePruneFilter
+    };
+};
+var runMuFrontend = function (config) {
+    return bind6(discoverSources(config))(function (project) {
+        var muOpts = compileOptions(config);
+        return bind7(compileSources(config)(muOpts)(project))(function (res) {
+            var targetEntries = selectModuleEntries(config)(res.moduleEntries);
+            var targetSet = fromFoldable(map(function (v) {
+                return v.name;
+            })(targetEntries));
+            var targetOrderedKeys = Data_Array.filter(function (k) {
+                return member(k)(targetSet);
+            })(res.orderedKeys);
+            var targetCompiled = Data_Array.filter(function (m) {
+                return member(m.modKey)(targetSet);
+            })(res.compiled);
+            var compiledMap = mergeConvertedModules(Data_Map_Internal.empty)(targetCompiled);
+            var missingKeys = Data_Array.filter(function (k) {
+                return !member2(k)(compiledMap);
+            })(targetOrderedKeys);
+            return bind8(materializeModules(muOpts)(missingKeys)(compiledMap))(function (fullMap) {
+                return discard2(when(!config.quiet)((function () {
+                    var totalCount = Data_Array.length(targetOrderedKeys);
+                    var compiledCount = Data_Map_Internal.size(compiledMap);
+                    var cachedCount = Data_Array.length(missingKeys);
+                    return liftEffect6(Effect_Console.error("[javapurs] mu: " + (show(compiledCount) + (" compiled, " + (show(cachedCount) + (" cached (" + (show(totalCount) + (" total)" + (function () {
+                        if (config.emitTcorefn) {
+                            return " [+tcorefn]";
+                        };
+                        return " [in-memory]";
+                    })()))))))));
+                })()))(function () {
+                    var orderedMods = Data_Array.mapMaybe(function (k) {
+                        return lookup1(k)(fullMap);
+                    })(targetOrderedKeys);
+                    return pure6({
+                        modules: sortModules(fromFoldable1(orderedMods)),
+                        packageDirs: project.packageDirs,
+                        moduleEntries: targetEntries
+                    });
                 });
             });
         });
     });
 };
 export {
-    defaultFrontendConfig,
     runMuFrontend
 };
 //# sourceMappingURL=index.js.map

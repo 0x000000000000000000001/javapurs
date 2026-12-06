@@ -104,8 +104,16 @@ if [[ "$cf_count" -ne 0 ]]; then
   exit 1
 fi
 
+(
+  cd "$WORK/output"
+  # Populate the module cache using the caller's Go proxy policy. An explicitly
+  # offline environment still fails here with Go's missing-module diagnostic.
+  GOWORK=off GOTOOLCHAIN=local go mod download
+)
+
 mkdir -p "$(dirname "$OUT_BIN")"
 tmp_bin="$(mktemp "$(dirname "$OUT_BIN")/.javapurs-native.XXXXXX")"
+trap 'rm -f -- "$tmp_bin"' EXIT
 (
   cd "$WORK/output"
   GOWORK=off GOPROXY=off GOTOOLCHAIN=local go build -trimpath -ldflags="-s -w" -o "$tmp_bin" ./main

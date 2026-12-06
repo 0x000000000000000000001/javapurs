@@ -26,7 +26,10 @@ export function inspectTool(name, env = process.env) {
 }
 
 export function requireLocalPackages(root) {
-  for (const path of ["../../purescript-backend-optimizer-javapurs", "../javapurs-foreign-object"]) {
+  const lock = JSON.parse(readFileSync(join(root, "spago.lock"), "utf8"));
+  const packages = Object.values(lock.workspace.extra_packages);
+  for (const { path } of packages) {
+    if (typeof path !== "string") continue;
     const config = resolve(root, path, "spago.yaml");
     if (!statSync(config, { throwIfNoEntry: false })?.isFile()) {
       throw new Error(`Missing local package: ${config}. Use tools/install-source.mjs or restore the README workspace layout.`);
