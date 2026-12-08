@@ -246,6 +246,23 @@ var specializationCount = function (instantiations) {
         return Data_Maybe.maybe(0)(Data_Map_Internal.size)(lookup1(name)(instantiations));
     };
 };
+var specKeySuffix = function (key) {
+    var v = Data_String_CodeUnits.stripPrefix("#k_")(key);
+    if (v instanceof Data_Maybe.Just) {
+        var v1 = Data_String_CodePoints.indexOf("_")(v.value0);
+        if (v1 instanceof Data_Maybe.Just) {
+            return Data_String_CodePoints.take(v1.value0)(v.value0);
+        };
+        if (v1 instanceof Data_Maybe.Nothing) {
+            return PureScript_Backend_Optimizer_FfiSupport.hashString(key);
+        };
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 279, column 16 - line 281, column 30): " + [ v1.constructor.name ]);
+    };
+    if (v instanceof Data_Maybe.Nothing) {
+        return PureScript_Backend_Optimizer_FfiSupport.hashString(key);
+    };
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 278, column 21 - line 282, column 28): " + [ v.constructor.name ]);
+};
 var sameLookupResults = function (instantiations) {
     return foldrWithIndex(function (name) {
         return function (misses) {
@@ -266,9 +283,9 @@ var sameLookupResults = function (instantiations) {
                                 };
                             })(true)(misses.value0);
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1566, column 18 - line 1568, column 96): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1600, column 18 - line 1602, column 96): " + [ v.constructor.name ]);
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1564, column 35 - line 1568, column 96): " + [ misses.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1598, column 35 - line 1602, column 96): " + [ misses.constructor.name ]);
                 })();
             };
         };
@@ -408,7 +425,7 @@ var stripRootQuantifiers = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprUpdate) {
         return new PureScript_Backend_Optimizer_CoreFn.ExprUpdate(mapAnn(stripQuantifiers)(v.value0), v.value1, v.value2);
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 629, column 24 - line 639, column 77): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 663, column 24 - line 673, column 77): " + [ v.constructor.name ]);
 };
 var mangleTypeDefault = /* #__PURE__ */ (function () {
     var go = function (inRecord) {
@@ -472,14 +489,14 @@ var mangleTypeDefault = /* #__PURE__ */ (function () {
             };
             if (v instanceof PureScript_Backend_Optimizer_CoreFn.ADT) {
                 return "ADT_" + (Data_String_Common.joinWith("_")(v.value1) + (function () {
-                    var $535 = Data_Array.length(v.value2) === 0;
-                    if ($535) {
+                    var $546 = Data_Array.length(v.value2) === 0;
+                    if ($546) {
                         return "";
                     };
                     return "_" + Data_String_Common.joinWith("_")(map5(go(false))(v.value2));
                 })());
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 221, column 17 - line 240, column 153): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 246, column 17 - line 265, column 153): " + [ v.constructor.name ]);
         };
     };
     return go(false);
@@ -536,8 +553,8 @@ var mangleType = function (v) {
     };
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.ADT) {
         return "ADT_" + (Data_String_Common.joinWith("_")(v.value1) + (function () {
-            var $559 = Data_Array.length(v.value2) === 0;
-            if ($559) {
+            var $570 = Data_Array.length(v.value2) === 0;
+            if ($570) {
                 return "";
             };
             return "_" + Data_String_Common.joinWith("_")(map5(mangleType)(v.value2));
@@ -546,7 +563,7 @@ var mangleType = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.TypeVar) {
         return "Var_" + v.value0;
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 198, column 1 - line 198, column 33): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 223, column 1 - line 223, column 33): " + [ v.constructor.name ]);
 };
 var mangleExpr = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar) {
@@ -615,15 +632,15 @@ var stripStaticConstraints = function (dictArgs) {
         if (v instanceof PureScript_Backend_Optimizer_CoreFn.ConstrainedType) {
             var remainingConstraints = Data_Array.drop(Data_Array.length(dictArgs))(v.value0);
             var newConstraints = Data_Array.mapMaybe(function (v1) {
-                var $624 = isStatic(v1.value0);
-                if ($624) {
+                var $635 = isStatic(v1.value0);
+                if ($635) {
                     return Data_Maybe.Nothing.value;
                 };
                 return new Data_Maybe.Just(v1.value1);
             })(Data_Array.zip(dictArgs)(v.value0));
             var finalConstraints = append2(newConstraints)(remainingConstraints);
-            var $627 = Data_Array.length(finalConstraints) === 0;
-            if ($627) {
+            var $638 = Data_Array.length(finalConstraints) === 0;
+            if ($638) {
                 return stripStaticConstraints(dictArgs)(v.value1);
             };
             return new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(finalConstraints, stripStaticConstraints(dictArgs)(v.value1));
@@ -655,7 +672,7 @@ var hasTypeVariables = function (v) {
             if (v.value1 instanceof Data_Maybe.Just) {
                 return hasTypeVariables(v.value1.value0);
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1408, column 15 - line 1410, column 35): " + [ v.value1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1442, column 15 - line 1444, column 35): " + [ v.value1.constructor.name ]);
         })();
         return Data_Array.any(function (v1) {
             return hasTypeVariables(v1.value1);
@@ -699,8 +716,49 @@ var hasTypeVariables = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.Any) {
         return true;
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1401, column 1 - line 1401, column 40): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1435, column 1 - line 1435, column 40): " + [ v.constructor.name ]);
 };
+var hasPhantomRows = /* #__PURE__ */ (function () {
+    var go = function (inRecord) {
+        return function (v) {
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.Record) {
+                return go(true)(v.value0);
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.Row) {
+                if (inRecord) {
+                    return Data_Array.any(function (v1) {
+                        return go(false)(v1.value1);
+                    })(v.value0) || Data_Maybe.maybe(false)(go(true))(v.value1);
+                };
+                if (Data_Boolean.otherwise) {
+                    return true;
+                };
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn["Array"]) {
+                return go(false)(v.value0);
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.Func) {
+                return Data_Array.any(go(false))(v.value0) || go(false)(v.value1);
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.TypeApp) {
+                return go(false)(v.value0) || Data_Array.any(go(false))(v.value1);
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.ForAll) {
+                return go(false)(v.value1);
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.ConstrainedType) {
+                return Data_Array.any(function (v1) {
+                    return Data_Array.any(go(false))(v1.value1);
+                })(v.value0) || go(false)(v.value1);
+            };
+            if (v instanceof PureScript_Backend_Optimizer_CoreFn.ADT) {
+                return Data_Array.any(go(false))(v.value2);
+            };
+            return false;
+        };
+    };
+    return go(false);
+})();
 var getSpineTypeArgs = /* #__PURE__ */ Data_Array.mapMaybe(function (v) {
     if (v instanceof SpineTypeApp) {
         return new Data_Maybe.Just(v.value0);
@@ -744,7 +802,7 @@ var getExprAnn = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprUpdate) {
         return v.value0;
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 304, column 14 - line 314, column 28): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 338, column 14 - line 348, column 28): " + [ v.constructor.name ]);
 };
 var inferExprType = function (expr) {
     var v = getExprAnn(expr);
@@ -766,8 +824,8 @@ var rebuildSpecializedCall = function (v) {
                         if (v2 instanceof Data_Maybe.Just) {
                             $tco_done = true;
                             return new Data_Maybe.Just((function () {
-                                var $700 = Data_Array["null"](v2.value0.tail);
-                                if ($700) {
+                                var $733 = Data_Array["null"](v2.value0.tail);
+                                if ($733) {
                                     return v1.value1;
                                 };
                                 return new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(v2.value0.tail, v1.value1);
@@ -777,15 +835,15 @@ var rebuildSpecializedCall = function (v) {
                             $copy_v1 = v1.value1;
                             return;
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1393, column 41 - line 1395, column 38): " + [ v2.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1427, column 41 - line 1429, column 38): " + [ v2.constructor.name ]);
                     };
                     if (v1 instanceof PureScript_Backend_Optimizer_CoreFn.Func) {
                         var v2 = Data_Array.uncons(v1.value0);
                         if (v2 instanceof Data_Maybe.Just) {
                             $tco_done = true;
                             return new Data_Maybe.Just((function () {
-                                var $706 = Data_Array["null"](v2.value0.tail);
-                                if ($706) {
+                                var $739 = Data_Array["null"](v2.value0.tail);
+                                if ($739) {
                                     return v1.value1;
                                 };
                                 return new PureScript_Backend_Optimizer_CoreFn.Func(v2.value0.tail, v1.value1);
@@ -795,7 +853,7 @@ var rebuildSpecializedCall = function (v) {
                             $copy_v1 = v1.value1;
                             return;
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1396, column 27 - line 1398, column 40): " + [ v2.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1430, column 27 - line 1432, column 40): " + [ v2.constructor.name ]);
                     };
                     $tco_done = true;
                     return Data_Maybe.Nothing.value;
@@ -829,7 +887,7 @@ var getBindIdents = /* #__PURE__ */ Data_Array.concatMap(function (v) {
             return v1.value1;
         })(v.value0);
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 901, column 33 - line 903, column 51): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 935, column 33 - line 937, column 51): " + [ v.constructor.name ]);
 });
 var extractFuncType = function ($copy_v) {
     var $tco_done = false;
@@ -869,8 +927,8 @@ var etaExpand = function (ann) {
                     var v1 = Data_Array.uncons(v.value0);
                     if (v1 instanceof Data_Maybe.Just) {
                         var resultType = (function () {
-                            var $732 = Data_Array["null"](v1.value0.tail);
-                            if ($732) {
+                            var $765 = Data_Array["null"](v1.value0.tail);
+                            if ($765) {
                                 return v.value1;
                             };
                             return new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(v1.value0.tail, v.value1);
@@ -885,7 +943,7 @@ var etaExpand = function (ann) {
                     if (v1 instanceof Data_Maybe.Nothing) {
                         return steps(v.value1);
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 342, column 56 - line 348, column 28): " + [ v1.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 376, column 56 - line 382, column 28): " + [ v1.constructor.name ]);
                 };
                 if (v instanceof PureScript_Backend_Optimizer_CoreFn.Func) {
                     return Data_Array.mapWithIndex(function (index) {
@@ -895,8 +953,8 @@ var etaExpand = function (ann) {
                                 argType: argType,
                                 functionType: new PureScript_Backend_Optimizer_CoreFn.Func(Data_Array.drop(index)(v.value0), v.value1),
                                 resultType: (function () {
-                                    var $740 = (index + 1 | 0) === Data_Array.length(v.value0);
-                                    if ($740) {
+                                    var $773 = (index + 1 | 0) === Data_Array.length(v.value0);
+                                    if ($773) {
                                         return v.value1;
                                     };
                                     return new PureScript_Backend_Optimizer_CoreFn.Func(Data_Array.drop(index + 1 | 0)(v.value0), v.value1);
@@ -1003,9 +1061,28 @@ var normalizeInstantiation = function (info) {
         };
         return v;
     };
+    var annHasPhantom = function (v) {
+        return Data_Maybe.maybe(false)(hasPhantomRows)(v.type);
+    };
+    var exprHasPhantomRows = function (v) {
+        if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar) {
+            return annHasPhantom(v.value0);
+        };
+        if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprApp) {
+            return annHasPhantom(v.value0) || (exprHasPhantomRows(v.value1) || exprHasPhantomRows(v.value2));
+        };
+        if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprAccessor) {
+            return annHasPhantom(v.value0) || exprHasPhantomRows(v.value1);
+        };
+        return false;
+    };
     var normalizeArgument = function (arg) {
         if (isStatic(arg)) {
-            return stripStaticPhantomRows(arg);
+            var $824 = exprHasPhantomRows(arg);
+            if ($824) {
+                return stripStaticPhantomRows(arg);
+            };
+            return arg;
         };
         if (Data_Boolean.otherwise) {
             return new PureScript_Backend_Optimizer_CoreFn.ExprVar({
@@ -1033,7 +1110,7 @@ var definerModuleOf = function (qualName) {
     if (v instanceof Data_Maybe.Nothing) {
         return "";
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 251, column 28 - line 253, column 16): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 285, column 28 - line 287, column 16): " + [ v.constructor.name ]);
 };
 var defaultToAny = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.TypeVar) {
@@ -1076,15 +1153,15 @@ var compactSpecKey = function (raw) {
     if (Data_Boolean.otherwise) {
         return "#k_" + (PureScript_Backend_Optimizer_FfiSupport.hashString(raw) + ("_" + (PureScript_Backend_Optimizer_FfiSupport.hashString(raw + "#2") + ("_" + PureScript_Backend_Optimizer_FfiSupport.hashString(raw + "#3")))));
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 245, column 1 - line 245, column 35): " + [ raw.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 270, column 1 - line 270, column 35): " + [ raw.constructor.name ]);
 };
 var specializationKey = function (instType) {
     return function (dictArgs) {
         return function (normalArgs) {
             var mangleArgs = function (args) {
                 return show(Data_Array.length(args)) + (":" + show3(map13(function (arg) {
-                    var $807 = isStatic(arg);
-                    if ($807) {
+                    var $851 = isStatic(arg);
+                    if ($851) {
                         return new Data_Maybe.Just(mangleExpr(arg));
                     };
                     return Data_Maybe.Nothing.value;
@@ -1162,7 +1239,7 @@ var collectTypesFromExpr = function (expr) {
                 return insert1(t)(acc);
             })(expr.value0.type)))(expr.value2);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 595, column 33 - line 605, column 161): " + [ expr.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 629, column 33 - line 639, column 161): " + [ expr.constructor.name ]);
     };
 };
 var collectTypesFromBind = function (v) {
@@ -1177,7 +1254,7 @@ var collectTypesFromBind = function (v) {
                 };
             })(v1)(v.value0);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 607, column 1 - line 607, column 65): " + [ v.constructor.name, v1.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 641, column 1 - line 641, column 65): " + [ v.constructor.name, v1.constructor.name ]);
     };
 };
 var collectTypesFromAlt = function (v) {
@@ -1192,7 +1269,7 @@ var collectTypesFromAlt = function (v) {
                 };
             })(v1)(v.value1.value0);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 611, column 1 - line 611, column 75): " + [ v.constructor.name, v1.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 645, column 1 - line 645, column 75): " + [ v.constructor.name, v1.constructor.name ]);
     };
 };
 var collectSpine = /* #__PURE__ */ (function () {
@@ -1239,7 +1316,7 @@ var collectDependencies = /* #__PURE__ */ (function () {
                     };
                 })(acc)(v.value0);
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1538, column 16 - line 1540, column 64): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1572, column 16 - line 1574, column 64): " + [ v.constructor.name ]);
         };
     };
     var goAlt = function (acc) {
@@ -1254,7 +1331,7 @@ var collectDependencies = /* #__PURE__ */ (function () {
                     };
                 })(acc)(v.value1.value0);
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1541, column 41 - line 1543, column 73): " + [ v.value1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1575, column 41 - line 1577, column 73): " + [ v.value1.constructor.name ]);
         };
     };
     var go = function (acc) {
@@ -1296,7 +1373,7 @@ var collectDependencies = /* #__PURE__ */ (function () {
             if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprCase) {
                 return foldl14(goAlt)(foldl15(go)(acc)(v.value1))(v.value2);
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1526, column 12 - line 1537, column 67): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1560, column 12 - line 1571, column 67): " + [ v.constructor.name ]);
         };
     };
     return go(Data_Set.empty);
@@ -1353,12 +1430,12 @@ var collectExpr = function (globalAstMap) {
                         if (v instanceof Data_Maybe.Nothing) {
                             return expr.value0.type;
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 416, column 25 - line 418, column 28): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 450, column 25 - line 452, column 28): " + [ v.constructor.name ]);
                     })();
                     if (trueGenericType instanceof Data_Maybe.Just) {
                         var instTy = erasePhantomRows((function () {
-                            var $955 = hasTypeVariables(trueGenericType.value0);
-                            if ($955) {
+                            var $999 = hasTypeVariables(trueGenericType.value0);
+                            if ($999) {
                                 return defaultToAny(trueGenericType.value0);
                             };
                             return trueGenericType.value0;
@@ -1379,7 +1456,7 @@ var collectExpr = function (globalAstMap) {
                     if (trueGenericType instanceof Data_Maybe.Nothing) {
                         return acc;
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 420, column 7 - line 427, column 23): " + [ trueGenericType.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 454, column 7 - line 461, column 23): " + [ trueGenericType.constructor.name ]);
                 };
                 if (expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar && expr.value1.value0 instanceof Data_Maybe.Nothing) {
                     return acc;
@@ -1401,15 +1478,15 @@ var collectExpr = function (globalAstMap) {
                                 if (v1.value0.value0.type instanceof Data_Maybe.Nothing) {
                                     return Data_Maybe.fromMaybe(PureScript_Backend_Optimizer_CoreFn.Any.value)(v.f_var.value0.type);
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 442, column 49 - line 444, column 54): " + [ v1.value0.value0.type.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 476, column 49 - line 478, column 54): " + [ v1.value0.value0.type.constructor.name ]);
                             };
                             if (v1 instanceof Data_Maybe.Nothing) {
                                 return Data_Maybe.fromMaybe(PureScript_Backend_Optimizer_CoreFn.Any.value)(v.f_var.value0.type);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 441, column 28 - line 445, column 52): " + [ v1.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 475, column 28 - line 479, column 52): " + [ v1.constructor.name ]);
                         })();
-                        var $975 = !hasTypeVariables(genericType);
-                        if ($975) {
+                        var $1019 = !hasTypeVariables(genericType);
+                        if ($1019) {
                             return acc2;
                         };
                         var unifySpine = function ($copy_v1) {
@@ -1484,8 +1561,8 @@ var collectExpr = function (globalAstMap) {
                             return $tco_result;
                         };
                         var instType = stripQuantifiers(PureScript_Backend_Optimizer_Substitute.substituteExprType(subst)(stripForAlls(genericType)));
-                        var $992 = hasTypeVariables(instType);
-                        if ($992) {
+                        var $1036 = hasTypeVariables(instType);
+                        if ($1036) {
                             return acc2;
                         };
                         var cleanSubst = erasePhantomRowsInSubst(subst);
@@ -1530,7 +1607,7 @@ var collectExpr = function (globalAstMap) {
                 if (expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprLet) {
                     return foldl21(collectBind(globalAstMap)(modName))(collectExpr(globalAstMap)(modName)(acc)(expr.value2))(expr.value1);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 412, column 45 - line 493, column 111): " + [ expr.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 446, column 45 - line 527, column 111): " + [ expr.constructor.name ]);
             };
         };
     };
@@ -1554,7 +1631,7 @@ var collectBind = function (v) {
                 if (v3 instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                     return foldl22(collectBinding(v)(v1))(v2)(v3.value0);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 296, column 1 - line 296, column 102): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 330, column 1 - line 330, column 102): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
             };
         };
     };
@@ -1569,7 +1646,7 @@ var collectAlt = function (globalAstMap) {
                 if (v.value1 instanceof PureScript_Backend_Optimizer_CoreFn.Guarded) {
                     return foldl23(collectGuard(globalAstMap)(modName))(acc)(v.value1.value0);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 499, column 62 - line 501, column 73): " + [ v.value1.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 533, column 62 - line 535, column 73): " + [ v.value1.constructor.name ]);
             };
         };
     };
@@ -1643,8 +1720,8 @@ var collectLocalExpr = function (targets) {
                             })();
                             var substFromTypeArgs = buildSubst(genericType)(typeArgs);
                             var finalSubst = unifySpine(genericType)(args)(substFromTypeArgs);
-                            var $1068 = !Data_Map_Internal.isEmpty(finalSubst);
-                            if ($1068) {
+                            var $1112 = !Data_Map_Internal.isEmpty(finalSubst);
+                            if ($1112) {
                                 var stripForAlls = function ($copy_v) {
                                     var $tco_done1 = false;
                                     var $tco_result;
@@ -1662,8 +1739,8 @@ var collectLocalExpr = function (targets) {
                                     return $tco_result;
                                 };
                                 var instType = stripQuantifiers(PureScript_Backend_Optimizer_Substitute.substituteExprType(finalSubst)(stripForAlls(genericType)));
-                                var $1072 = hasTypeVariables(genericType) && (hasTypeVariables(instType) && eq2(instType)(stripForAlls(genericType)));
-                                if ($1072) {
+                                var $1116 = hasTypeVariables(genericType) && (hasTypeVariables(instType) && eq2(instType)(stripForAlls(genericType)));
+                                if ($1116) {
                                     return acc;
                                 };
                                 return insertWith(function (old) {
@@ -1678,8 +1755,8 @@ var collectLocalExpr = function (targets) {
                                     insts: [ finalSubst ]
                                 })(acc);
                             };
-                            var $1073 = eq2(genericType)(PureScript_Backend_Optimizer_CoreFn.Any.value);
-                            if ($1073) {
+                            var $1117 = eq2(genericType)(PureScript_Backend_Optimizer_CoreFn.Any.value);
+                            if ($1117) {
                                 return acc;
                             };
                             return insertWith(function (old) {
@@ -1734,7 +1811,7 @@ var collectLocalExpr = function (targets) {
                                     };
                                 })(a)(v.value1.value0);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 579, column 41 - line 581, column 133): " + [ v.value1.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 613, column 41 - line 615, column 133): " + [ v.value1.constructor.name ]);
                         };
                     })(foldl24(collectLocalExpr(targets)(recs))(acc)(expr.value1))(expr.value2);
                 };
@@ -1748,7 +1825,7 @@ var collectLocalExpr = function (targets) {
                 if (expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar) {
                     return acc;
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 512, column 42 - line 584, column 21): " + [ expr.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 546, column 42 - line 618, column 21): " + [ expr.constructor.name ]);
             };
         };
     };
@@ -1771,7 +1848,7 @@ var collectLocalBind = function (targets) {
                         };
                     })(acc)(v.value0);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 587, column 37 - line 592, column 89): " + [ v.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 621, column 37 - line 626, column 89): " + [ v.constructor.name ]);
             };
         };
     };
@@ -1785,7 +1862,7 @@ var bodySubstitution = function (info) {
         if (v instanceof Data_Maybe.Nothing) {
             return info.subst;
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 822, column 30 - line 824, column 24): " + [ v.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 856, column 30 - line 858, column 24): " + [ v.constructor.name ]);
     };
 };
 var binderIdents = function (v) {
@@ -1823,7 +1900,7 @@ var collectFreeVarsAlt = function (v) {
                 };
             })(Data_Set.empty)(v.value1.value0);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1056, column 12 - line 1058, column 135): " + [ v.value1.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1090, column 12 - line 1092, column 135): " + [ v.value1.constructor.name ]);
     })();
     var bound = foldl33(function (acc) {
         return function (binder) {
@@ -1865,7 +1942,7 @@ var collectFreeVars = function (v) {
                         };
                     })(acc)(b.value0);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1036, column 21 - line 1038, column 95): " + [ b.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1070, column 21 - line 1072, column 95): " + [ b.constructor.name ]);
             };
         })(collectFreeVars(v.value2))(v.value1);
         var bound = foldl13(function (acc) {
@@ -1880,7 +1957,7 @@ var collectFreeVars = function (v) {
                         };
                     })(acc)(b.value0);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1029, column 21 - line 1031, column 82): " + [ b.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1063, column 21 - line 1065, column 82): " + [ b.constructor.name ]);
             };
         })(Data_Set.empty)(v.value1);
         return difference(used)(bound);
@@ -1912,14 +1989,14 @@ var collectFreeVars = function (v) {
             };
         })(collectFreeVars(v.value1))(v.value2);
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1020, column 19 - line 1050, column 117): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1054, column 19 - line 1084, column 117): " + [ v.constructor.name ]);
 };
 var resolveGlobals = function (definerMod) {
     var go = function (bound) {
         return function (v) {
             if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar && v.value1.value0 instanceof Data_Maybe.Nothing) {
-                var $1214 = member3(v.value1.value1)(bound);
-                if ($1214) {
+                var $1258 = member3(v.value1.value1)(bound);
+                if ($1258) {
                     return new PureScript_Backend_Optimizer_CoreFn.ExprVar(v.value0, new PureScript_Backend_Optimizer_CoreFn.Qualified(Data_Maybe.Nothing.value, v.value1.value1));
                 };
                 return new PureScript_Backend_Optimizer_CoreFn.ExprVar(v.value0, new PureScript_Backend_Optimizer_CoreFn.Qualified(new Data_Maybe.Just(definerMod), v.value1.value1));
@@ -1946,7 +2023,7 @@ var resolveGlobals = function (definerMod) {
                                 };
                             })(acc)(v1.value0);
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1449, column 21 - line 1451, column 90): " + [ v1.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1483, column 21 - line 1485, column 90): " + [ v1.constructor.name ]);
                     };
                 })(bound)(v.value1);
                 var binds$prime = map14(function (b) {
@@ -1958,7 +2035,7 @@ var resolveGlobals = function (definerMod) {
                             return new PureScript_Backend_Optimizer_CoreFn.Binding(v1.value0, v1.value1, go(bound$prime)(v1.value2));
                         })(b.value0));
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1456, column 19 - line 1458, column 105): " + [ b.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1490, column 19 - line 1492, column 105): " + [ b.constructor.name ]);
                 })(v.value1);
                 return new PureScript_Backend_Optimizer_CoreFn.ExprLet(v.value0, binds$prime, go(bound$prime)(v.value2));
             };
@@ -1985,7 +2062,7 @@ var resolveGlobals = function (definerMod) {
                                 return new PureScript_Backend_Optimizer_CoreFn.Guard(go(bound$prime)(v2.value0), go(bound$prime)(v2.value1));
                             })(cgGuard.value0));
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1475, column 37 - line 1477, column 111): " + [ cgGuard.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1509, column 37 - line 1511, column 111): " + [ cgGuard.constructor.name ]);
                     };
                     return new PureScript_Backend_Optimizer_CoreFn.CaseAlternative(binders$prime, goGuard(v1.value1));
                 })(v.value2));
@@ -2001,7 +2078,7 @@ var resolveGlobals = function (definerMod) {
             if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprLit) {
                 return new PureScript_Backend_Optimizer_CoreFn.ExprLit(v.value0, map19(go(bound))(v.value1));
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1435, column 14 - line 1486, column 56): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1469, column 14 - line 1520, column 56): " + [ v.constructor.name ]);
         };
     };
     return go;
@@ -2023,7 +2100,7 @@ var collectInstantiations = function (globalAstMap) {
                     if (v1 instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                         return foldl22(collectTopBinding)(acc11)(v1.value0);
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 292, column 25 - line 294, column 58): " + [ v1.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 326, column 25 - line 328, column 58): " + [ v1.constructor.name ]);
                 };
             };
             return foldl21(collectTopBind)(acc)(v.decls);
@@ -2057,7 +2134,7 @@ var rewriteExprUsing = function (lookupBody) {
                                     $tco_done = true;
                                     return Data_Maybe.Nothing.value;
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 735, column 22 - line 737, column 31): " + [ v.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 769, column 22 - line 771, column 31): " + [ v.constructor.name ]);
                             };
                             if (e.value1.value0 instanceof Data_Maybe.Just) {
                                 var fullName = e.value1.value0.value0 + ("." + (function (v) {
@@ -2072,9 +2149,9 @@ var rewriteExprUsing = function (lookupBody) {
                                     $tco_done = true;
                                     return Data_Maybe.Nothing.value;
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 742, column 15 - line 744, column 35): " + [ v.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 776, column 15 - line 778, column 35): " + [ v.constructor.name ]);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 734, column 9 - line 744, column 35): " + [ e.value1.value0.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 768, column 9 - line 778, column 35): " + [ e.value1.value0.constructor.name ]);
                         };
                         if (e instanceof PureScript_Backend_Optimizer_CoreFn.ExprApp && (e.value1 instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar && Data_String_CodeUnits.contains("$Dict")(e.value1.value1.value1))) {
                             $copy_e = e.value2;
@@ -2100,8 +2177,8 @@ var rewriteExprUsing = function (lookupBody) {
                         return [  ];
                     })();
                     var innerSubst = (function () {
-                        var $1327 = Data_Array["null"](boundVars);
-                        if ($1327) {
+                        var $1371 = Data_Array["null"](boundVars);
+                        if ($1371) {
                             return subst;
                         };
                         return foldl34(Data_Function.flip(delete1))(subst)(boundVars);
@@ -2116,7 +2193,7 @@ var rewriteExprUsing = function (lookupBody) {
                     if (v instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                         return new PureScript_Backend_Optimizer_CoreFn.Rec(map15(goBinding)(v.value0));
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 748, column 5 - line 748, column 45): " + [ v.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 782, column 5 - line 782, column 45): " + [ v.constructor.name ]);
                 };
                 var goProp = function (v) {
                     return new PureScript_Backend_Optimizer_CoreFn.Prop(v.value0, go(v.value1));
@@ -2131,7 +2208,7 @@ var rewriteExprUsing = function (lookupBody) {
                     if (v instanceof PureScript_Backend_Optimizer_CoreFn.Guarded) {
                         return new PureScript_Backend_Optimizer_CoreFn.Guarded(map17(goGuard)(v.value0));
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 767, column 5 - line 767, column 57): " + [ v.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 801, column 5 - line 801, column 57): " + [ v.constructor.name ]);
                 };
                 var goAlt = function (v) {
                     return new PureScript_Backend_Optimizer_CoreFn.CaseAlternative(map2(goBinder)(v.value0), goCaseGuard(v.value1));
@@ -2145,7 +2222,7 @@ var rewriteExprUsing = function (lookupBody) {
                             if (expr.value1.value0 instanceof Data_Maybe.Nothing) {
                                 return expr.value1.value1;
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 650, column 22 - line 652, column 28): " + [ expr.value1.value0.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 684, column 22 - line 686, column 28): " + [ expr.value1.value0.constructor.name ]);
                         })();
                         var v = lookup4(qualName)(globalSubst);
                         if (v instanceof Data_Maybe.Just) {
@@ -2160,7 +2237,7 @@ var rewriteExprUsing = function (lookupBody) {
                             })();
                             return new PureScript_Backend_Optimizer_CoreFn.ExprVar(newAnn, expr.value1);
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 653, column 12 - line 663, column 32): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 687, column 12 - line 697, column 32): " + [ v.constructor.name ]);
                     };
                     if (expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprLit) {
                         return new PureScript_Backend_Optimizer_CoreFn.ExprLit(mapAnn(f)(expr.value0), map19(go)(expr.value1));
@@ -2175,8 +2252,8 @@ var rewriteExprUsing = function (lookupBody) {
                         var foldFn = function (b) {
                             return function (acc) {
                                 if (b instanceof PureScript_Backend_Optimizer_CoreFn.NonRec) {
-                                    var $1371 = member3(b.value0.value1)(acc.used);
-                                    if ($1371) {
+                                    var $1415 = member3(b.value0.value1)(acc.used);
+                                    if ($1415) {
                                         return {
                                             used: union1($$delete(b.value0.value1)(acc.used))(collectFreeVars(b.value0.value2)),
                                             binds: Data_Array.cons(b)(acc.binds)
@@ -2207,7 +2284,7 @@ var rewriteExprUsing = function (lookupBody) {
                                     };
                                     return acc;
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 679, column 26 - line 697, column 22): " + [ b.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 713, column 26 - line 731, column 22): " + [ b.constructor.name ]);
                             };
                         };
                         var binds$prime = map14(goBind)(expr.value1);
@@ -2224,8 +2301,8 @@ var rewriteExprUsing = function (lookupBody) {
                             used: collectFreeVars(e$prime),
                             binds: [  ]
                         })(binds$prime);
-                        var $1395 = Data_Array.length(filtered.binds) === 0;
-                        if ($1395) {
+                        var $1439 = Data_Array.length(filtered.binds) === 0;
+                        if ($1439) {
                             return e$prime;
                         };
                         return new PureScript_Backend_Optimizer_CoreFn.ExprLet(mapAnn(f)(expr.value0), filtered.binds, e$prime);
@@ -2243,7 +2320,7 @@ var rewriteExprUsing = function (lookupBody) {
                             if (v instanceof Data_Maybe.Nothing) {
                                 return new PureScript_Backend_Optimizer_CoreFn.ExprCase(mapAnn(f)(expr.value0), exprs$prime, map16(goAlt)(expr.value2));
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 710, column 15 - line 712, column 75): " + [ v.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 744, column 15 - line 746, column 75): " + [ v.constructor.name ]);
                         };
                         return new PureScript_Backend_Optimizer_CoreFn.ExprCase(mapAnn(f)(expr.value0), exprs$prime, map16(goAlt)(expr.value2));
                     };
@@ -2263,7 +2340,7 @@ var rewriteExprUsing = function (lookupBody) {
                             if (v1 instanceof Data_Maybe.Nothing) {
                                 return new PureScript_Backend_Optimizer_CoreFn.ExprAccessor(mapAnn(f)(expr.value0), e$prime, expr.value2);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 721, column 15 - line 723, column 63): " + [ v1.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 755, column 15 - line 757, column 63): " + [ v1.constructor.name ]);
                         };
                         if (v instanceof Data_Maybe.Just && v.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitArray) {
                             return new PureScript_Backend_Optimizer_CoreFn.ExprAccessor(mapAnn(f)(expr.value0), e$prime, expr.value2);
@@ -2273,7 +2350,7 @@ var rewriteExprUsing = function (lookupBody) {
                     if (expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprUpdate) {
                         return new PureScript_Backend_Optimizer_CoreFn.ExprUpdate(mapAnn(f)(expr.value0), go(expr.value1), map18(goProp)(expr.value2));
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 647, column 15 - line 727, column 84): " + [ expr.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 681, column 15 - line 761, column 84): " + [ expr.constructor.name ]);
                 };
                 return go;
             };
@@ -2297,7 +2374,7 @@ var substituteVars = function (subst) {
                     return new PureScript_Backend_Optimizer_CoreFn.Guard(substituteVars(v)(v2.value0), substituteVars(v)(v2.value1));
                 })(v1.value0));
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 815, column 3 - line 815, column 85): " + [ v.constructor.name, v1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 849, column 3 - line 849, column 85): " + [ v.constructor.name, v1.constructor.name ]);
         };
     };
     var go = function (v) {
@@ -2309,7 +2386,7 @@ var substituteVars = function (subst) {
             if (v1 instanceof Data_Maybe.Nothing) {
                 return new PureScript_Backend_Optimizer_CoreFn.ExprVar(v.value0, new PureScript_Backend_Optimizer_CoreFn.Qualified(Data_Maybe.Nothing.value, v.value1.value1));
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 780, column 7 - line 782, column 57): " + [ v1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 814, column 7 - line 816, column 57): " + [ v1.constructor.name ]);
         };
         if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar) {
             return new PureScript_Backend_Optimizer_CoreFn.ExprVar(v.value0, v.value1);
@@ -2336,7 +2413,7 @@ var substituteVars = function (subst) {
                             };
                         })(acc)(v1.value0);
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 791, column 21 - line 793, column 90): " + [ v1.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 825, column 21 - line 827, column 90): " + [ v1.constructor.name ]);
                 };
             })(Data_Set.empty)(v.value1);
             var subst$prime = filterKeys(function (k) {
@@ -2351,7 +2428,7 @@ var substituteVars = function (subst) {
                         return new PureScript_Backend_Optimizer_CoreFn.Binding(v1.value0, v1.value1, substituteVars(subst$prime)(v1.value2));
                     })(b.value0));
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 800, column 23 - line 802, column 117): " + [ b.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 834, column 23 - line 836, column 117): " + [ b.constructor.name ]);
             })(v.value1), substituteVars(subst$prime)(v.value2));
         };
         if (v instanceof PureScript_Backend_Optimizer_CoreFn.ExprConstructor) {
@@ -2381,7 +2458,7 @@ var substituteVars = function (subst) {
                 return new PureScript_Backend_Optimizer_CoreFn.Prop(v1.value0, go(v1.value1));
             })(v.value2));
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 778, column 8 - line 813, column 95): " + [ v.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 812, column 8 - line 847, column 95): " + [ v.constructor.name ]);
     };
     return go;
 };
@@ -2395,8 +2472,8 @@ var staticCaseAliases = function (exprs) {
                 return acc;
             };
         })(Data_Map_Internal.empty)(Data_Array.zip(v.value0)(exprs));
-        var $1521 = Data_Map_Internal.isEmpty(aliases);
-        if ($1521) {
+        var $1565 = Data_Map_Internal.isEmpty(aliases);
+        if ($1565) {
             return new PureScript_Backend_Optimizer_CoreFn.CaseAlternative(v.value0, v.value1);
         };
         var rewrite = substituteVars(aliases);
@@ -2409,7 +2486,7 @@ var staticCaseAliases = function (exprs) {
                     return new PureScript_Backend_Optimizer_CoreFn.Guard(rewrite(v1.value0), rewrite(v1.value1));
                 })(v.value1.value0));
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1364, column 19 - line 1366, column 120): " + [ v.value1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1398, column 19 - line 1400, column 120): " + [ v.value1.constructor.name ]);
         })();
         return new PureScript_Backend_Optimizer_CoreFn.CaseAlternative(v.value0, guard$prime);
     };
@@ -2484,7 +2561,7 @@ var monomorphizeExprWith = function (modName) {
                         if (v.value1 instanceof SpineTypeApp) {
                             return new PureScript_Backend_Optimizer_CoreFn.ExprTypeApp(v.value0, fn, v.value1.value0);
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1335, column 44 - line 1337, column 43): " + [ v.value1.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1369, column 44 - line 1371, column 43): " + [ v.value1.constructor.name ]);
                     };
                 };
                 if (rootExpr instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar) {
@@ -2496,7 +2573,7 @@ var monomorphizeExprWith = function (modName) {
                         if (v instanceof Data_Maybe.Nothing) {
                             return new PureScript_Backend_Optimizer_CoreFn.ExprVar(rootExpr.value0, rootExpr.value1);
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1078, column 18 - line 1080, column 37): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1112, column 18 - line 1114, column 37): " + [ v.constructor.name ]);
                     };
                     return new PureScript_Backend_Optimizer_CoreFn.ExprVar(rootExpr.value0, rootExpr.value1);
                 };
@@ -2513,7 +2590,7 @@ var monomorphizeExprWith = function (modName) {
                             if (v2.value1 instanceof SpineTypeApp) {
                                 return new SpineTypeApp(v2.value1.value0);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1087, column 66 - line 1089, column 41): " + [ v2.value1.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1121, column 66 - line 1123, column 41): " + [ v2.value1.constructor.name ]);
                         })());
                     })(v1.spine);
                     var spine$prime = map22(function (v2) {
@@ -2526,8 +2603,8 @@ var monomorphizeExprWith = function (modName) {
                         return transformedExpr;
                     };
                     if (f_var$prime instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar && f_var$prime.value1.value0 instanceof Data_Maybe.Just) {
-                        var $1583 = lookup10(unwrap(f_var$prime.value1.value0.value0) + ("." + f_var$prime.value1.value1));
-                        if ($1583 instanceof Data_Maybe.Just) {
+                        var $1627 = lookup10(unwrap(f_var$prime.value1.value0.value0) + ("." + f_var$prime.value1.value1));
+                        if ($1627 instanceof Data_Maybe.Just) {
                             var stripForAlls = function ($copy_v3) {
                                 var $tco_done1 = false;
                                 var $tco_result;
@@ -2547,15 +2624,15 @@ var monomorphizeExprWith = function (modName) {
                             var genericType = Data_Maybe.fromMaybe(PureScript_Backend_Optimizer_CoreFn.Any.value)(f_var$prime.value0.type);
                             var subst = buildSubst(genericType)(typeArgs);
                             var instType = stripQuantifiers(PureScript_Backend_Optimizer_Substitute.substituteExprType(subst)(stripForAlls(genericType)));
-                            var $1587 = hasTypeVariables(instType);
-                            if ($1587) {
+                            var $1631 = hasTypeVariables(instType);
+                            if ($1631) {
                                 return transformedExpr;
                             };
                             var cleanInstType = erasePhantomRows(instType);
                             var v3 = partitionArgs(genericType)(args$prime);
                             var specKey = specializationKey(cleanInstType)(v3.dictArgs)(v3.normalArgs);
-                            var $1589 = $1583.value0(specKey);
-                            if ($1589) {
+                            var $1633 = $1627.value0(specKey);
+                            if ($1633) {
                                 var stripForAlls2 = function ($copy_v4) {
                                     var $tco_done2 = false;
                                     var $tco_result;
@@ -2575,7 +2652,7 @@ var monomorphizeExprWith = function (modName) {
                                 var substFn = function (t) {
                                     return stripStaticConstraints(v3.dictArgs)(PureScript_Backend_Optimizer_Substitute.substituteExprType(subst)(stripForAlls2(t)));
                                 };
-                                var specializedName = f_var$prime.value1.value1 + ("__" + PureScript_Backend_Optimizer_FfiSupport.hashString(specKey));
+                                var specializedName = f_var$prime.value1.value1 + ("__" + specKeySuffix(specKey));
                                 var newAnn = {
                                     meta: f_var$prime.value0.meta,
                                     sourceUsage: f_var$prime.value0.sourceUsage,
@@ -2610,8 +2687,8 @@ var monomorphizeExprWith = function (modName) {
                         };
                     })(localDicts)(rootExpr.value1);
                     var needsLocalMono = function (v) {
-                        var $1614 = Data_String_CodePoints.take(8)(v.value1) === "$pgfail_";
-                        if ($1614) {
+                        var $1658 = Data_String_CodePoints.take(8)(v.value1) === "$pgfail_";
+                        if ($1658) {
                             return false;
                         };
                         if (v.value0.type instanceof Data_Maybe.Nothing) {
@@ -2629,13 +2706,13 @@ var monomorphizeExprWith = function (modName) {
                         if (v.value0.type instanceof Data_Maybe.Just) {
                             return hasTypeVariables(v.value0.type.value0);
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1145, column 14 - line 1150, column 41): " + [ v.value0.type.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1179, column 14 - line 1184, column 41): " + [ v.value0.type.constructor.name ]);
                     };
                     var boundIds = foldl13(function (acc) {
                         return function (v) {
                             if (v instanceof PureScript_Backend_Optimizer_CoreFn.NonRec) {
-                                var $1628 = needsLocalMono(v.value0);
-                                if ($1628) {
+                                var $1672 = needsLocalMono(v.value0);
+                                if ($1672) {
                                     return insert2(v.value0.value1)(acc);
                                 };
                                 return acc;
@@ -2643,28 +2720,28 @@ var monomorphizeExprWith = function (modName) {
                             if (v instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                                 return foldl9(function (a) {
                                     return function (v1) {
-                                        var $1634 = needsLocalMono(v1);
-                                        if ($1634) {
+                                        var $1678 = needsLocalMono(v1);
+                                        if ($1678) {
                                             return insert2(v1.value1)(a);
                                         };
                                         return a;
                                     };
                                 })(acc)(v.value0);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1152, column 33 - line 1154, column 108): " + [ v.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1186, column 33 - line 1188, column 108): " + [ v.constructor.name ]);
                         };
                     })(Data_Set.empty)(rootExpr.value1);
                     var localInstMap = collectLocalExpr(boundIds)(Data_Set.empty)(Data_Map_Internal.empty)(new PureScript_Backend_Optimizer_CoreFn.ExprLet(rootExpr.value0, rootExpr.value1, rootExpr.value2));
-                    var $1639 = Data_Map_Internal.isEmpty(localInstMap);
-                    if ($1639) {
+                    var $1683 = Data_Map_Internal.isEmpty(localInstMap);
+                    if ($1683) {
                         return new PureScript_Backend_Optimizer_CoreFn.ExprLet(rootExpr.value0, map14(monomorphizeBindLocal(modName)(lookup10)(newLocalDicts))(rootExpr.value1), monomorphizeExprWith(modName)(lookup10)(newLocalDicts)(rootExpr.value2));
                     };
                     var injectType = function (ty) {
                         return function (expr) {
                             var stripped = stripQuantifiers(ty);
                             if (stripped instanceof PureScript_Backend_Optimizer_CoreFn.Func && expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprAbs) {
-                                var $1642 = Data_Array.length(stripped.value0) > 1;
-                                if ($1642) {
+                                var $1686 = Data_Array.length(stripped.value0) > 1;
+                                if ($1686) {
                                     var nextTy = new PureScript_Backend_Optimizer_CoreFn.Func(Data_Array.drop(1)(stripped.value0), stripped.value1);
                                     return new PureScript_Backend_Optimizer_CoreFn.ExprAbs({
                                         span: expr.value0.span,
@@ -2673,8 +2750,8 @@ var monomorphizeExprWith = function (modName) {
                                         type: new Data_Maybe.Just(stripped)
                                     }, expr.value1, injectType(nextTy)(expr.value2));
                                 };
-                                var $1643 = Data_Array.length(stripped.value0) === 1;
-                                if ($1643) {
+                                var $1687 = Data_Array.length(stripped.value0) === 1;
+                                if ($1687) {
                                     return new PureScript_Backend_Optimizer_CoreFn.ExprAbs({
                                         span: expr.value0.span,
                                         meta: expr.value0.meta,
@@ -2716,7 +2793,7 @@ var monomorphizeExprWith = function (modName) {
                                         var specExpr = rewriteExpr(Data_Map_Internal.empty)(Data_Map_Internal.empty)(Data_Map_Internal.empty)(substType)(stripRootQuantifiers(fixedExpr));
                                         var instType = stripQuantifiers(PureScript_Backend_Optimizer_Substitute.substituteExprType(substType)(stripQuantifiers(v.value0.genericType)));
                                         var specKey = compactSpecKey(mangleTypeDefault(instType));
-                                        var mangledId = unwrap(bind8.value0.value1) + ("__" + PureScript_Backend_Optimizer_FfiSupport.hashString(specKey));
+                                        var mangledId = unwrap(bind8.value0.value1) + ("__" + specKeySuffix(specKey));
                                         var newBind = new PureScript_Backend_Optimizer_CoreFn.Binding(mapAnn(function (t) {
                                             return PureScript_Backend_Optimizer_Substitute.substituteExprType(substType)(stripQuantifiers(t));
                                         })(fixedAnn), mangledId, specExpr);
@@ -2743,7 +2820,7 @@ var monomorphizeExprWith = function (modName) {
                                         polyMap: acc.polyMap
                                     };
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1184, column 17 - line 1204, column 88): " + [ v.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1218, column 17 - line 1238, column 88): " + [ v.constructor.name ]);
                             };
                             if (bind8 instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                                 var specs = foldl39(function (accRec) {
@@ -2761,7 +2838,7 @@ var monomorphizeExprWith = function (modName) {
                                                 var specExpr = rewriteExpr(Data_Map_Internal.empty)(Data_Map_Internal.empty)(Data_Map_Internal.empty)(substType)(stripRootQuantifiers(fixedExpr));
                                                 var instType = stripQuantifiers(PureScript_Backend_Optimizer_Substitute.substituteExprType(substType)(stripQuantifiers(v1.value0.genericType)));
                                                 var specKey = compactSpecKey(mangleTypeDefault(instType));
-                                                var mangledId = unwrap(v.value1) + ("__" + PureScript_Backend_Optimizer_FfiSupport.hashString(specKey));
+                                                var mangledId = unwrap(v.value1) + ("__" + specKeySuffix(specKey));
                                                 var newBind = new PureScript_Backend_Optimizer_CoreFn.Binding(mapAnn(function (t) {
                                                     return PureScript_Backend_Optimizer_Substitute.substituteExprType(substType)(stripQuantifiers(t));
                                                 })(fixedAnn), mangledId, specExpr);
@@ -2783,14 +2860,14 @@ var monomorphizeExprWith = function (modName) {
                                         if (v1 instanceof Data_Maybe.Nothing) {
                                             return accRec;
                                         };
-                                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1209, column 21 - line 1228, column 40): " + [ v1.constructor.name ]);
+                                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1243, column 21 - line 1262, column 40): " + [ v1.constructor.name ]);
                                     };
                                 })({
                                     newBinds: [  ],
                                     polyMap: acc.polyMap
                                 })(bind8.value0);
-                                var $1671 = Data_Array.length(specs.newBinds) > 0;
-                                if ($1671) {
+                                var $1715 = Data_Array.length(specs.newBinds) > 0;
+                                if ($1715) {
                                     return {
                                         binds: Data_Array.snoc(acc.binds)(new PureScript_Backend_Optimizer_CoreFn.Rec(append6(specs.newBinds)(bind8.value0))),
                                         polyMap: specs.polyMap
@@ -2801,7 +2878,7 @@ var monomorphizeExprWith = function (modName) {
                                     polyMap: acc.polyMap
                                 };
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1182, column 13 - line 1236, column 83): " + [ bind8.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1216, column 13 - line 1270, column 83): " + [ bind8.constructor.name ]);
                         };
                     })({
                         binds: [  ],
@@ -2819,7 +2896,7 @@ var monomorphizeExprWith = function (modName) {
                                 return new PureScript_Backend_Optimizer_CoreFn.Guard(go(v1.value0), go(v1.value1));
                             })(v.value0));
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1310, column 11 - line 1310, column 65): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1344, column 11 - line 1344, column 65): " + [ v.constructor.name ]);
                     };
                     var goBind = function (v) {
                         if (v instanceof PureScript_Backend_Optimizer_CoreFn.NonRec) {
@@ -2830,7 +2907,7 @@ var monomorphizeExprWith = function (modName) {
                                 return new PureScript_Backend_Optimizer_CoreFn.Binding(v1.value0, v1.value1, go(v1.value2));
                             })(v.value0));
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1307, column 11 - line 1307, column 82): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1341, column 11 - line 1341, column 82): " + [ v.constructor.name ]);
                     };
                     var goAlt = function (v) {
                         return new PureScript_Backend_Optimizer_CoreFn.CaseAlternative(v.value0, goCaseGuard(v.value1));
@@ -2846,7 +2923,7 @@ var monomorphizeExprWith = function (modName) {
                                     if (v.value1 instanceof SpineTypeApp) {
                                         return new SpineTypeApp(v.value1.value0);
                                     };
-                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1247, column 77 - line 1249, column 51): " + [ v.value1.constructor.name ]);
+                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1281, column 77 - line 1283, column 51): " + [ v.value1.constructor.name ]);
                                 })());
                             })(spineRec.spine);
                             var spine = map22(function (v) {
@@ -2857,8 +2934,8 @@ var monomorphizeExprWith = function (modName) {
                                 return fallback;
                             };
                             if (spineRec.f_var instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar && spineRec.f_var.value1.value0 instanceof Data_Maybe.Nothing) {
-                                var $1706 = lookup6(spineRec.f_var.value1.value1)(processBinds.polyMap);
-                                if ($1706 instanceof Data_Maybe.Just) {
+                                var $1750 = lookup6(spineRec.f_var.value1.value1)(processBinds.polyMap);
+                                if ($1750 instanceof Data_Maybe.Just) {
                                     var unifySpine = function ($copy_v1) {
                                         return function ($copy_v2) {
                                             return function ($copy_v3) {
@@ -2922,7 +2999,7 @@ var monomorphizeExprWith = function (modName) {
                                     var substType = unifySpine(genericType)(args)(substFromTypeArgs);
                                     var instType = stripQuantifiers(PureScript_Backend_Optimizer_Substitute.substituteExprType(substType)(stripQuantifiers(genericType)));
                                     var specKey = compactSpecKey(mangleTypeDefault(instType));
-                                    var v1 = lookup7(specKey)($1706.value0);
+                                    var v1 = lookup7(specKey)($1750.value0);
                                     if (v1 instanceof Data_Maybe.Just) {
                                         var valueSpine = Data_Array.filter(function (v2) {
                                             if (v2.value1 instanceof SpineApp) {
@@ -2931,7 +3008,7 @@ var monomorphizeExprWith = function (modName) {
                                             if (v2.value1 instanceof SpineTypeApp) {
                                                 return false;
                                             };
-                                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1290, column 78 - line 1292, column 58): " + [ v2.value1.constructor.name ]);
+                                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1324, column 78 - line 1326, column 58): " + [ v2.value1.constructor.name ]);
                                         })(transformedSpine);
                                         var newVar = new PureScript_Backend_Optimizer_CoreFn.ExprVar(mapAnn(function (v2) {
                                             return defaultToAny(instType);
@@ -2941,7 +3018,7 @@ var monomorphizeExprWith = function (modName) {
                                     if (v1 instanceof Data_Maybe.Nothing) {
                                         return fallback;
                                     };
-                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1286, column 27 - line 1295, column 48): " + [ v1.constructor.name ]);
+                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1320, column 27 - line 1329, column 48): " + [ v1.constructor.name ]);
                                 };
                                 return v(true);
                             };
@@ -2974,7 +3051,7 @@ var monomorphizeExprWith = function (modName) {
                         if (expr instanceof PureScript_Backend_Optimizer_CoreFn.ExprVar) {
                             return expr;
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1241, column 21 - line 1305, column 32): " + [ expr.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1275, column 21 - line 1339, column 32): " + [ expr.constructor.name ]);
                     };
                     var rewrittenBinds = map14(goBind)(processBinds.binds);
                     var rewrittenE = go(rootExpr.value2);
@@ -2983,10 +3060,10 @@ var monomorphizeExprWith = function (modName) {
                 if (rootExpr instanceof PureScript_Backend_Optimizer_CoreFn.ExprCase) {
                     var exprs$prime = map12(monomorphizeExprWith(modName)(lookup10)(localDicts))(rootExpr.value1);
                     return new PureScript_Backend_Optimizer_CoreFn.ExprCase(rootExpr.value0, exprs$prime, map16((function () {
-                        var $1945 = monomorphizeAlt(modName)(lookup10)(localDicts);
-                        var $1946 = staticCaseAliases(exprs$prime);
-                        return function ($1947) {
-                            return $1945($1946($1947));
+                        var $1989 = monomorphizeAlt(modName)(lookup10)(localDicts);
+                        var $1990 = staticCaseAliases(exprs$prime);
+                        return function ($1991) {
+                            return $1989($1990($1991));
                         };
                     })())(rootExpr.value2));
                 };
@@ -3014,7 +3091,7 @@ var monomorphizeCaseGuard = function (v) {
                 if (v3 instanceof PureScript_Backend_Optimizer_CoreFn.Guarded) {
                     return new PureScript_Backend_Optimizer_CoreFn.Guarded(map17(monomorphizeGuard(v)(v1)(v2))(v3.value0));
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1372, column 1 - line 1372, column 114): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1406, column 1 - line 1406, column 114): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
             };
         };
     };
@@ -3038,7 +3115,7 @@ var monomorphizeBindLocal = function (v) {
                 if (v3 instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                     return new PureScript_Backend_Optimizer_CoreFn.Rec(map15(monomorphizeBindingLocal(v)(v1)(v2))(v3.value0));
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1343, column 1 - line 1343, column 104): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1377, column 1 - line 1377, column 104): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
             };
         };
     };
@@ -3071,7 +3148,7 @@ var monomorphizeBind = function (v) {
                 if (v3 instanceof PureScript_Backend_Optimizer_CoreFn.Rec) {
                     return [ new PureScript_Backend_Optimizer_CoreFn.Rec(map15(monomorphizeBinding(v)(v1)(v2))(v3.value0)) ];
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1009, column 1 - line 1009, column 107): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1043, column 1 - line 1043, column 107): " + [ v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name ]);
             };
         };
     };
@@ -3086,8 +3163,8 @@ var specializeTracked = function (modName) {
                     if (v instanceof Data_Maybe.Nothing) {
                         return Effect_Unsafe.unsafePerformEffect(function __do() {
                             Effect_Ref.modify_(function (seen) {
-                                var $1818 = member4(name)(seen);
-                                if ($1818) {
+                                var $1862 = member4(name)(seen);
+                                if ($1862) {
                                     return seen;
                                 };
                                 return insert5(name)(Data_Maybe.Nothing.value)(seen);
@@ -3097,8 +3174,8 @@ var specializeTracked = function (modName) {
                     };
                     if (v instanceof Data_Maybe.Just) {
                         return new Data_Maybe.Just(function (key) {
-                            var $1819 = member(key)(v.value0);
-                            if ($1819) {
+                            var $1863 = member(key)(v.value0);
+                            if ($1863) {
                                 return true;
                             };
                             return Effect_Unsafe.unsafePerformEffect(function __do() {
@@ -3116,13 +3193,13 @@ var specializeTracked = function (modName) {
                                     if (v1 instanceof Data_Maybe.Nothing) {
                                         return insert5(name)(new Data_Maybe.Just(Data_Set.singleton(key)))(seen);
                                     };
-                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1594, column 33 - line 1598, column 71): " + [ v1.constructor.name ]);
+                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1628, column 33 - line 1632, column 71): " + [ v1.constructor.name ]);
                                 })(observed)();
                                 return false;
                             });
                         });
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1587, column 19 - line 1599, column 21): " + [ v.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1621, column 19 - line 1633, column 21): " + [ v.constructor.name ]);
                 };
                 var expr = $foreign.evaluateTracked(function (v) {
                     return monomorphizeExprWith(modName)(lookup10)(Data_Map_Internal.empty)(original);
@@ -3140,8 +3217,8 @@ var applyStaticArgs = function (dictArgs) {
                 return function (ann) {
                     return function (id) {
                         return function (e) {
-                            var $1827 = prefix === "norm";
-                            if ($1827) {
+                            var $1871 = prefix === "norm";
+                            if ($1871) {
                                 return new PureScript_Backend_Optimizer_CoreFn.ExprAbs(ann, unwrap(id) + "_unused", e);
                             };
                             return e;
@@ -3167,8 +3244,8 @@ var applyStaticArgs = function (dictArgs) {
                                     return new Data_Maybe.Just({
                                         argType: Data_Maybe.fromMaybe(PureScript_Backend_Optimizer_CoreFn.Any.value)(inferExprType(arg)),
                                         resultType: (function () {
-                                            var $1832 = Data_Array["null"](v1.value0.tail);
-                                            if ($1832) {
+                                            var $1876 = Data_Array["null"](v1.value0.tail);
+                                            if ($1876) {
                                                 return v.value1;
                                             };
                                             return new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(v1.value0.tail, v.value1);
@@ -3178,7 +3255,7 @@ var applyStaticArgs = function (dictArgs) {
                                 if (v1 instanceof Data_Maybe.Nothing) {
                                     return consumeType(v.value1);
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 879, column 43 - line 884, column 36): " + [ v1.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 913, column 43 - line 918, column 36): " + [ v1.constructor.name ]);
                             };
                             if (v instanceof PureScript_Backend_Optimizer_CoreFn.Func) {
                                 var v1 = Data_Array.uncons(v.value0);
@@ -3186,8 +3263,8 @@ var applyStaticArgs = function (dictArgs) {
                                     return new Data_Maybe.Just({
                                         argType: v1.value0.head,
                                         resultType: (function () {
-                                            var $1838 = Data_Array["null"](v1.value0.tail);
-                                            if ($1838) {
+                                            var $1882 = Data_Array["null"](v1.value0.tail);
+                                            if ($1882) {
                                                 return v.value1;
                                             };
                                             return new PureScript_Backend_Optimizer_CoreFn.Func(v1.value0.tail, v.value1);
@@ -3197,7 +3274,7 @@ var applyStaticArgs = function (dictArgs) {
                                 if (v1 instanceof Data_Maybe.Nothing) {
                                     return consumeType(v.value1);
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 885, column 30 - line 890, column 35): " + [ v1.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 919, column 30 - line 924, column 35): " + [ v1.constructor.name ]);
                             };
                             return Data_Maybe.Nothing.value;
                         };
@@ -3233,8 +3310,8 @@ var applyStaticArgs = function (dictArgs) {
                         };
                     };
                     if (v instanceof Data_Maybe.Just) {
-                        var $1846 = isStatic(v.value0.head.value1);
-                        if ($1846) {
+                        var $1890 = isStatic(v.value0.head.value1);
+                        if ($1890) {
                             if (e instanceof PureScript_Backend_Optimizer_CoreFn.ExprAbs) {
                                 var rest = goCollect(v.value0.tail)(e.value2);
                                 return {
@@ -3267,7 +3344,7 @@ var applyStaticArgs = function (dictArgs) {
                             expr: new PureScript_Backend_Optimizer_CoreFn.ExprAbs(ann, freshId, rest.expr)
                         };
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 836, column 22 - line 866, column 73): " + [ v.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 870, column 22 - line 900, column 73): " + [ v.constructor.name ]);
                 };
             };
             var args = append7(map29(Data_Tuple.Tuple.create("dict"))(dictArgs))(map29(Data_Tuple.Tuple.create("norm"))(normalArgs));
@@ -3289,16 +3366,16 @@ var monomorphizeUsing = function (lookupOwn) {
                                 var v2 = lookupOwn(qualName);
                                 if (v2 instanceof Data_Maybe.Just) {
                                     return Data_Array.mapMaybe(function (v3) {
-                                        var $1868 = hasTypeVariables(v3.value1.instType);
-                                        if ($1868) {
+                                        var $1912 = hasTypeVariables(v3.value1.instType);
+                                        if ($1912) {
                                             return Data_Maybe.Nothing.value;
                                         };
                                         var definerMod = (function () {
                                             var v4 = Data_String_Common.split(".")(qualName);
                                             return Data_String_Common.joinWith(".")(Data_Maybe.fromMaybe([  ])(Data_Array.init(v4)));
                                         })();
-                                        var $1870 = modNameStr === definerMod;
-                                        if ($1870) {
+                                        var $1914 = modNameStr === definerMod;
+                                        if ($1914) {
                                             var stripForAlls = function ($copy_v4) {
                                                 var $tco_done = false;
                                                 var $tco_result;
@@ -3318,7 +3395,7 @@ var monomorphizeUsing = function (lookupOwn) {
                                             var substFn = function (t) {
                                                 return stripStaticConstraints(v3.value1.dictArgs)(PureScript_Backend_Optimizer_Substitute.substituteExprType(v3.value1.subst)(stripForAlls(t)));
                                             };
-                                            var newName = v2.value0.value1 + ("__" + PureScript_Backend_Optimizer_FfiSupport.hashString(v3.value0));
+                                            var newName = v2.value0.value1 + ("__" + specKeySuffix(v3.value0));
                                             var finalTy = substFn(Data_Maybe.fromMaybe(v3.value1.instType)(v2.value0.value0.type));
                                             var exprWithDicts = applyStaticArgs(v3.value1.dictArgs)(v3.value1.normalArgs)(stripRootQuantifiers(v2.value0.value2));
                                             var resolvedExpr = resolveGlobals(definerMod)(Data_Set.empty)(exprWithDicts);
@@ -3342,14 +3419,14 @@ var monomorphizeUsing = function (lookupOwn) {
                                 if (v2 instanceof Data_Maybe.Nothing) {
                                     return [  ];
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 945, column 28 - line 989, column 26): " + [ v2.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 979, column 28 - line 1023, column 26): " + [ v2.constructor.name ]);
                             })();
                             return processBinding;
                         };
                         if (v1 instanceof Data_Maybe.Nothing) {
                             return [  ];
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 942, column 36 - line 992, column 20): " + [ v1.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 976, column 36 - line 1026, column 20): " + [ v1.constructor.name ]);
                     };
                     var processDecl = function (bind8) {
                         var originalBinds = monomorphizeBind(modNameStr)(lookup10)(Data_Map_Internal.empty)(bind8);
@@ -3362,7 +3439,7 @@ var monomorphizeUsing = function (lookupOwn) {
                                     return getInjectedBindsFor(modNameStr + ("." + v1.value1));
                                 })(bind8.value0);
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 997, column 25 - line 999, column 132): " + [ bind8.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1031, column 25 - line 1033, column 132): " + [ bind8.constructor.name ]);
                         })();
                         return append5(originalBinds)(injectedBinds);
                     };
@@ -3428,7 +3505,7 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                         if (v instanceof Data_Maybe.Just) {
                             return v.value0.reused;
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1695, column 19 - line 1697, column 30): " + [ v.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1729, column 19 - line 1731, column 30): " + [ v.constructor.name ]);
                     };
                     var mergeResult = function (acc) {
                         return function (v) {
@@ -3447,7 +3524,7 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                                     };
                                 };
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1741, column 21 - line 1749, column 12): " + [ v.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1775, column 21 - line 1783, column 12): " + [ v.constructor.name ]);
                         };
                     };
                     var finish = function (instantiations) {
@@ -3509,7 +3586,7 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                                                         return rewriteExprUsing(lookupBody)(Data_Map_Internal.empty)(Data_Map_Internal.empty)(bodySubst)(stripRootQuantifiers(resolvedExpr));
                                                     });
                                                 };
-                                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1713, column 47 - line 1721, column 114): " + [ previous.constructor.name ]);
+                                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1747, column 47 - line 1755, column 114): " + [ previous.constructor.name ]);
                                             })();
                                             var dependencies = (function () {
                                                 if (previous instanceof Data_Maybe.Just) {
@@ -3524,7 +3601,7 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                                                         return new Data_Tuple.Tuple(name, specializationCount(specializationMap)(name));
                                                     })(toUnfoldable2(collectDependencies(v1.value0))));
                                                 };
-                                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1722, column 28 - line 1725, column 188): " + [ previous.constructor.name ]);
+                                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1756, column 28 - line 1759, column 188): " + [ previous.constructor.name ]);
                                             })();
                                             var v2 = specializeTracked(definerMod)(specializationMap)(v1.value0);
                                             var entry = {
@@ -3556,8 +3633,8 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                             };
                             if (v2 instanceof Data_Maybe.Just) {
                                 return Data_Array.mapMaybe(function (v3) {
-                                    var $1934 = hasTypeVariables(v3.value1.instType) || Data_Set.isEmpty(v3.value1.callers);
-                                    if ($1934) {
+                                    var $1978 = hasTypeVariables(v3.value1.instType) || Data_Set.isEmpty(v3.value1.callers);
+                                    if ($1978) {
                                         return Data_Maybe.Nothing.value;
                                     };
                                     return new Data_Maybe.Just(function (v4) {
@@ -3565,11 +3642,11 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                                     });
                                 })(toUnfoldable3(v1.value1));
                             };
-                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1665, column 13 - line 1673, column 56): " + [ v2.constructor.name ]);
+                            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Monomorphize (line 1699, column 13 - line 1707, column 56): " + [ v2.constructor.name ]);
                         })(toUnfoldable4(v.instantiations));
                         return bind8(runJobs(jobs))(function (results) {
-                            var $1940 = Data_Array.all(settledResult)(results);
-                            if ($1940) {
+                            var $1984 = Data_Array.all(settledResult)(results);
+                            if ($1984) {
                                 return pure5(new Control_Monad_Rec_Class.Done(finish(v.instantiations)(v.prepared)));
                             };
                             var collected = Data_Array.foldl(mergeResult)({
@@ -3579,8 +3656,8 @@ var transitiveCollectEligibleWithReads = function (dictMonadRec) {
                             })(results);
                             var callers2 = countCallers(collected.instantiations);
                             return pure6((function () {
-                                var $1941 = v.callers === callers2;
-                                if ($1941) {
+                                var $1985 = v.callers === callers2;
+                                if ($1985) {
                                     return new Control_Monad_Rec_Class.Done(finish(v.instantiations)(collected.prepared));
                                 };
                                 return new Control_Monad_Rec_Class.Loop({
@@ -3621,11 +3698,11 @@ var transitiveCollectWith1 = /* #__PURE__ */ transitiveCollectWith(Control_Monad
 var transitiveCollect = function (globalAstMap) {
     return function (initialMap) {
         return unwrap1(transitiveCollectWith1((function () {
-            var $1948 = map31(function (job) {
+            var $1992 = map31(function (job) {
                 return job(Data_Unit.unit);
             });
-            return function ($1949) {
-                return Data_Identity.Identity($1948($1949));
+            return function ($1993) {
+                return Data_Identity.Identity($1992($1993));
             };
         })())(globalAstMap)(initialMap));
     };

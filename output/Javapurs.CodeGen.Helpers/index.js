@@ -24,8 +24,8 @@ var elem = /* #__PURE__ */ Data_Array.elem(Data_Eq.eqString);
 var map = /* #__PURE__ */ Data_Functor.map(Data_Maybe.functorMaybe);
 var eq1 = /* #__PURE__ */ Data_Eq.eq(/* #__PURE__ */ Data_Maybe.eqMaybe(Data_Eq.eqString));
 var map1 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
-var show = /* #__PURE__ */ Data_Show.show(Data_Show.showInt);
 var map2 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
+var show = /* #__PURE__ */ Data_Show.show(Data_Show.showInt);
 var notEq = /* #__PURE__ */ Data_Eq.notEq(Javapurs_CodeGen_Context.eqPosition);
 var bind = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var bind1 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
@@ -76,7 +76,7 @@ var translateFields = function (value) {
 var translateLiteral = function (value) {
     return function (v) {
         if (v instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-            return new Javapurs_JavaAst.JavaRaw(show(v.value0));
+            return new Javapurs_JavaAst.JavaRaw(Javapurs_Literals.intLiteral(v.value0));
         };
         if (v instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
             return new Javapurs_JavaAst.JavaRaw(Javapurs_Literals.numberLiteral(v.value0));

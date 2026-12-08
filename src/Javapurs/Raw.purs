@@ -23,12 +23,19 @@ isClosedValue :: String -> Boolean
 isClosedValue code
   | Array.elem code [ "true", "false", "null", "Double.NaN", "Double.POSITIVE_INFINITY", "Double.NEGATIVE_INFINITY" ] = true
   | numeric code = true
+  | narrowedInt code = true
   | String.take 1 code == "'" && String.take 1 (String.drop (String.length code - 1) code) == "'" && String.length code <= 4 = true
   | String.take 11 code == "new Object[" && String.drop (String.length code - 1) code == "]" && numeric (String.take (String.length code - 12) (String.drop 11 code)) = true
   | otherwise = false
 
 numeric :: String -> Boolean
 numeric = Regex.test (unsafeRegex "^[+-]?[0-9]+(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?$" noFlags)
+
+-- Match only the decimal narrowing emitted by Literals.intLiteral. Arbitrary
+-- casts remain opaque: their operand can read locals or invoke a function.
+narrowedInt :: String -> Boolean
+narrowedInt code = code == String.trim code
+  && Regex.test (unsafeRegex "^\\(\\(int\\) -?(?:0|[1-9][0-9]*)L\\)$" noFlags) code
 
 -- | Compatibility for hand-written AST fixtures with raw local reads. Protect
 -- | quoted text, comments and qualified member names. This is token substitution,

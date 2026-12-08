@@ -18,7 +18,7 @@ import Data.Either (Either(..))
 import Data.Map as Map
 import Data.Tuple (Tuple(..))
 import Javapurs.Chunk.Captures (CaptureBarrier, Captures, analyzeCaptures, combineCaptures, noCaptures, withoutBindings)
-import Javapurs.Chunk.Extraction (ChunkedValue, LocalTypes, ResultForm(..), nodeCost)
+import Javapurs.Chunk.Extraction (ChunkedValue, LocalTypes, ResultForm(..), nodeCost, scopeCost)
 import Javapurs.Chunk.Types (Chunk, ChunkedStatement)
 import Javapurs.JavaAst (JavaExpr, JavaParamType(..))
 import Javapurs.Naming (loopSnapshotName)
@@ -44,7 +44,7 @@ valueWithChildren :: JavaExpr -> Array ChunkedValue -> Chunk ChunkedValue
 valueWithChildren expr values = pure (valueResult expr (nodeCost (map _.cost values)) (combineCaptures (map _.captures values)))
 
 bindingValue :: JavaExpr -> Array String -> ChunkedValue -> Chunk ChunkedValue
-bindingValue expr names value = pure (valueResult expr (nodeCost [ value.cost ]) (withoutBindings names value.captures))
+bindingValue expr names value = pure (valueResult expr (scopeCost (nodeCost [ value.cost ])) (withoutBindings names value.captures))
 
 -- | Only final per-iteration snapshots are available as helper parameters.
 -- | The mutable loop storage and memoized IntSuppliers never enter LocalTypes.

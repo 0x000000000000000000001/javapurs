@@ -24,7 +24,7 @@ import Data.Tuple (Tuple(..))
 import Javapurs.CodeGen.Context (CodegenEnv, LoopContext, Position(..), Translation, TranslationContext, asExpression)
 import Javapurs.CodeGen.Syntax (Application, isEffectNode, unwrapTcoExpr)
 import Javapurs.JavaAst (JavaExpr(..), children)
-import Javapurs.Literals (charLiteral, numberLiteral)
+import Javapurs.Literals (charLiteral, intLiteral, numberLiteral)
 import Javapurs.Naming (constructorClassName, lazyGetterName, loopSnapshotName, modulePrefix, sanitizeName)
 import Javapurs.RecordShapes (recordShapeOf)
 import PureScript.Backend.Optimizer.Codegen.Tco (TcoExpr)
@@ -91,7 +91,7 @@ translateGlobal env (Qualified qualifier (Ident name)) =
 
 translateLiteral :: (TcoExpr -> JavaExpr) -> Literal TcoExpr -> JavaExpr
 translateLiteral value = case _ of
-  LitInt n -> JavaRaw (show n)
+  LitInt n -> JavaRaw (intLiteral n)
   LitNumber n -> JavaRaw (numberLiteral n)
   LitString s -> JavaString s
   -- Char shares the one-character String representation used by Java FFI.

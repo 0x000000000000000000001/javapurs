@@ -77,7 +77,7 @@ var closedValue = function (expr) {
 var bindingValue = function (expr) {
     return function (names) {
         return function (value) {
-            return pure(valueResult(expr)(Javapurs_Chunk_Extraction.nodeCost([ value.cost ]))(Javapurs_Chunk_Captures.withoutBindings(names)(value.captures)));
+            return pure(valueResult(expr)(Javapurs_Chunk_Extraction.scopeCost(Javapurs_Chunk_Extraction.nodeCost([ value.cost ])))(Javapurs_Chunk_Captures.withoutBindings(names)(value.captures)));
         };
     };
 };

@@ -53,7 +53,6 @@ var member = /* #__PURE__ */ Data_Set.member(Data_Ord.ordString);
 var pure1 = /* #__PURE__ */ Control_Applicative.pure(Data_Maybe.applicativeMaybe);
 var bind2 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var pure2 = /* #__PURE__ */ Control_Applicative.pure(Data_Maybe.applicativeMaybe);
-var show = /* #__PURE__ */ Data_Show.show(Data_Show.showInt);
 var foldMap = /* #__PURE__ */ Data_Foldable.foldMap(Data_Foldable.foldableArray)(Data_Monoid.monoidArray);
 var bind3 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var bind4 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
@@ -72,6 +71,7 @@ var discard4 = /* #__PURE__ */ Control_Bind.discard(Control_Bind.discardUnit)(Da
 var bind5 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var notEq = /* #__PURE__ */ Data_Eq.notEq(Javapurs_Ownership_Model.eqFieldType);
 var bind6 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
+var show = /* #__PURE__ */ Data_Show.show(Data_Show.showInt);
 var bind7 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var bind8 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var bind9 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
@@ -213,7 +213,7 @@ var nullaryScalar = function (context) {
 var literalScalar = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
         return new Data_Maybe.Just({
-            expr: new Javapurs_JavaAst.JavaRaw(show(v.value0)),
+            expr: new Javapurs_JavaAst.JavaRaw(Javapurs_Literals.intLiteral(v.value0)),
             ty: Javapurs_Ownership_Model.ScalarInt.value,
             reads: [  ]
         });

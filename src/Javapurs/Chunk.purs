@@ -165,7 +165,7 @@ rebuildValue expression = case expression of
     valueWithChildren (JavaCall selectorInfo.expr (map _.expr argInfos)) (Array.cons selectorInfo argInfos)
   JavaFunction body -> do
     value <- chunkValue body
-    valueWithChild (JavaFunction value.expr) value
+    bindingValue (JavaFunction value.expr) [] value
   JavaAbs params body -> do
     value <- withLocalTypes (genericLocals params) (chunkValue body)
     bindingValue (JavaAbs params value.expr) params value

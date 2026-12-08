@@ -47,7 +47,7 @@ var renameIdentifiers = function (rename) {
                     $copy_index = index + 1 | 0;
                     return;
                 };
-                throw new Error("Failed pattern match at Javapurs.Raw (line 57, column 3 - line 60, column 41): " + [ index.constructor.name ]);
+                throw new Error("Failed pattern match at Javapurs.Raw (line 64, column 3 - line 67, column 41): " + [ index.constructor.name ]);
             };
             while (!$tco_done) {
                 $tco_result = $tco_loop($copy_index);
@@ -78,7 +78,7 @@ var renameIdentifiers = function (rename) {
                         $copy_index = index + 1 | 0;
                         return;
                     };
-                    throw new Error("Failed pattern match at Javapurs.Raw (line 51, column 3 - line 55, column 46): " + [ quote.constructor.name, index.constructor.name ]);
+                    throw new Error("Failed pattern match at Javapurs.Raw (line 58, column 3 - line 62, column 46): " + [ quote.constructor.name, index.constructor.name ]);
                 };
                 while (!$tco_done1) {
                     $tco_result = $tco_loop($tco_var_quote, $copy_index);
@@ -101,7 +101,7 @@ var renameIdentifiers = function (rename) {
                         $tco_done2 = true;
                         return index;
                     };
-                    throw new Error("Failed pattern match at Javapurs.Raw (line 47, column 3 - line 49, column 24): " + [ predicate.constructor.name, index.constructor.name ]);
+                    throw new Error("Failed pattern match at Javapurs.Raw (line 54, column 3 - line 56, column 24): " + [ predicate.constructor.name, index.constructor.name ]);
                 };
                 while (!$tco_done2) {
                     $tco_result = $tco_loop($tco_var_predicate, $copy_index);
@@ -175,7 +175,7 @@ var renameIdentifiers = function (rename) {
                             $copy_parts = new Data_List_Types.Cons(Data_String_CodeUnits.singleton($$char), parts);
                             return;
                         };
-                        throw new Error("Failed pattern match at Javapurs.Raw (line 62, column 3 - line 81, column 112): " + [ index.constructor.name, previous.constructor.name, parts.constructor.name ]);
+                        throw new Error("Failed pattern match at Javapurs.Raw (line 69, column 3 - line 88, column 112): " + [ index.constructor.name, previous.constructor.name, parts.constructor.name ]);
                     };
                     while (!$tco_done3) {
                         $tco_result = $tco_loop($tco_var_index, $tco_var_previous, $copy_parts);
@@ -188,11 +188,17 @@ var renameIdentifiers = function (rename) {
     };
 };
 var numeric = /* #__PURE__ */ Data_String_Regex.test(/* #__PURE__ */ Data_String_Regex_Unsafe.unsafeRegex("^[+-]?[0-9]+(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?$")(Data_String_Regex_Flags.noFlags));
+var narrowedInt = function (code) {
+    return code === Data_String_Common.trim(code) && Data_String_Regex.test(Data_String_Regex_Unsafe.unsafeRegex("^\\(\\(int\\) -?(?:0|[1-9][0-9]*)L\\)$")(Data_String_Regex_Flags.noFlags))(code);
+};
 var isClosedValue = function (code) {
     if (elem1(code)([ "true", "false", "null", "Double.NaN", "Double.POSITIVE_INFINITY", "Double.NEGATIVE_INFINITY" ])) {
         return true;
     };
     if (numeric(code)) {
+        return true;
+    };
+    if (narrowedInt(code)) {
         return true;
     };
     if (Data_String_CodePoints.take(1)(code) === "'" && (Data_String_CodePoints.take(1)(Data_String_CodePoints.drop(Data_String_CodePoints.length(code) - 1 | 0)(code)) === "'" && Data_String_CodePoints.length(code) <= 4)) {

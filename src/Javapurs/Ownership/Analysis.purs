@@ -20,7 +20,7 @@ import Data.Set as Set
 import Data.Traversable (traverse)
 import Data.Tuple (Tuple(..))
 import Javapurs.JavaAst (JavaExpr(..))
-import Javapurs.Literals (charLiteral, numberLiteral)
+import Javapurs.Literals (charLiteral, intLiteral, numberLiteral)
 import Javapurs.Naming (constructorClassName, modulePrefix, safeCtorName)
 import Javapurs.Operators (translateOperator1, translateOperator2)
 import Javapurs.Ownership.Candidates (adtName, ctorNames, nullaryCtorNames, qualify, scalarJavaType, spine, strip)
@@ -108,7 +108,7 @@ nullaryScalar context ctor = do
 
 literalScalar :: Literal NeutralExpr -> Maybe Scalar
 literalScalar = case _ of
-  LitInt value -> Just { expr: JavaRaw (show value), ty: ScalarInt, reads: [] }
+  LitInt value -> Just { expr: JavaRaw (intLiteral value), ty: ScalarInt, reads: [] }
   LitNumber value -> Just { expr: JavaRaw (numberLiteral value), ty: ScalarObject, reads: [] }
   LitString value -> Just { expr: JavaString value, ty: ScalarObject, reads: [] }
   LitChar value -> Just { expr: charLiteral value, ty: ScalarObject, reads: [] }

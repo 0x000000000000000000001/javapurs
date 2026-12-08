@@ -96,7 +96,7 @@ nodeCost costs = 1 + sum costs
 textCost :: String -> Int
 textCost text = 1 + String.length text / 16
 
--- | Supplier-backed scopes cause javac to copy enclosing scopes repeatedly.
+-- | Nested Supplier scopes and lambdas make javac repeat scope/type attribution.
 -- | Saturation avoids exponential costs/Int overflow; it does not cap tree size.
 -- | A loop's own statement block uses nodeCost instead of this weight.
 scopeCost :: Int -> Int

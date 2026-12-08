@@ -6,6 +6,7 @@ import { Tuple } from "../output/Data.Tuple/index.js";
 import { chunkFile } from "../output/Javapurs.Chunk/index.js";
 import { printFile } from "../output/Javapurs.Printer/index.js";
 import { renameExpr } from "../output/Javapurs.Rename/index.js";
+import { intLiteral } from "../output/Javapurs.Literals/index.js";
 import { intFunctionSource, tcoLoopSource } from "../output/Javapurs.Runtime/index.js";
 
 // Build the backend first, then run: node test/chunk.mjs
@@ -32,6 +33,17 @@ const closedBlock = chunk([assign("closedBlock", block([
 ], local("y99")))]);
 assert.ok(helpers(closedBlock).some(helper => helper.value1.length === 0),
   "a large block with only internally bound locals must be extracted");
+
+// Folded Int values outside JVM's range use a narrowing constant. They must
+// remain closed for extraction, including when a parent also captures a local.
+const narrowedInts = chunk([
+  assign("closed", array(raw(intLiteral(4294967288)))),
+  assign("captured", abs(["n"], array(add(raw(intLiteral(2147483648)), local("n"))))),
+]);
+assert.ok(helpers(narrowedInts).some(helper => helper.value1.length === 0),
+  "arrays of narrowing constants can be split into closed helpers");
+assert.ok(helpers(narrowedInts).some(helper => helper.value1.length === 1),
+  "narrowing constants do not hide the surrounding local capture");
 
 // An inner helper reads three locals. Its call must still advertise all three
 // captures when the enclosing array is extracted again (the former regression).
@@ -99,6 +111,20 @@ for (let i = 0; i < 80; i++) {
 }
 const scopes = chunk([assign("scopes", abs(["n"], nestedBlocks))]);
 
+// Nested callbacks can fit the flat node budget while making javac repeatedly
+// attribute their conditional bodies. Keep effects delayed and captures intact
+// when moving those bodies across helper boundaries.
+function callbackChain(depth, value) {
+  if (depth === 0) return add(local(value), local("bias"));
+  const next = `next${depth}`;
+  return new A.JavaTernary(local("take"),
+    apply(call("ChunkRuntime.next", [local(value)]),
+      abs([next], callbackChain(depth - 1, next))),
+    new A.JavaThrow("nested callback failure"));
+}
+const callbacks = chunk([assign("callbacks", abs(["take", "seed", "bias"], callbackChain(12, "seed")))]);
+assert.ok(helpers(callbacks).length > 0, "deep callback bodies need helpers even below the flat node budget");
+
 const loopBody = (id, result) => new A.JavaTernary(
   new A.JavaBinaryOp(">", int(local("__final_n")), raw(0)),
   block([new A.JavaLocalAssign("values", array(local("__final_n")))],
@@ -138,9 +164,9 @@ assert.equal(helpers(atParameterLimit).length, 1);
 assert.equal(helpers(atParameterLimit)[0].value1.length, 64, "all 64 captures reach the helper");
 assert.equal(helpers(overParameterLimit).length, 0, "65 captures retain the original body");
 
-const fixtures = { ClosedBlock: closedBlock, Nested: nested, Scoped: scoped, Typed: typed,
+const fixtures = { ClosedBlock: closedBlock, NarrowedInts: narrowedInts, Nested: nested, Scoped: scoped, Typed: typed,
   RawCapture: rawCapture, Recursive: recursive, Mutation: mutation, Effects: effects, ShortCircuit: shortCircuit,
-  Scopes: scopes, Loops: loops, AtBudget: atBudget, OverBudget: overBudget,
+  Scopes: scopes, Callbacks: callbacks, Loops: loops, AtBudget: atBudget, OverBudget: overBudget,
   AtParameterLimit: atParameterLimit, OverParameterLimit: overParameterLimit };
 const sources = {
   ...Object.fromEntries(Object.entries(fixtures).map(([name, file]) => [`${name}.java`, printFile(name)(file)])),
@@ -154,6 +180,10 @@ public final class ChunkRuntime {
   static final IllegalStateException failure = new IllegalStateException("expected");
   public static Object note(Object value) { events.add((Integer)value); return new Object[]{value}; }
   public static Object identity(Object value) { return value; }
+  public static Object next(Object value) {
+    events.add((Integer)value);
+    return (Function<Object,Object>) callback -> apply(callback, (Integer)value + 1);
+  }
   public static Object fail() { throw failure; }
   static Object apply(Object fn, Object value) { return ((Function<Object,Object>)fn).apply(value); }
   static void equal(Object actual, Object expected) {
@@ -166,6 +196,8 @@ public final class ChunkRuntime {
   }
   public static void main(String[] args) {
     equal(ClosedBlock.closedBlock, 109);
+    elements(NarrowedInts.closed, 300, -8);
+    elements(apply(NarrowedInts.captured, 7), 300, -2147483641);
     Object[] nested = (Object[])apply(apply(Nested.nested, 2), 5);
     equal(nested.length, 70);
     for (Object row : nested) elements(row, 30, 10);
@@ -196,6 +228,16 @@ public final class ChunkRuntime {
     try { apply(ShortCircuit.shortCircuit, true); throw new AssertionError("missing failure"); }
     catch (IllegalStateException ex) { if (ex != failure) throw ex; }
     equal(apply(Scopes.scopes, 3), 240);
+    events.clear();
+    Object callbacks = apply(apply(Callbacks.callbacks, true), 3);
+    equal(events.size(), 0);
+    equal(apply(callbacks, 7), 22);
+    equal(events.size(), 12);
+    for (int i = 0; i < 12; i++) equal(events.get(i), 3 + i);
+    events.clear();
+    try { apply(apply(apply(Callbacks.callbacks, false), 3), 7); throw new AssertionError("missing callback failure"); }
+    catch (RuntimeException ex) { equal(ex.getMessage(), "nested callback failure"); }
+    equal(events.size(), 0);
     equal(apply(Loops.loop, 5), 0);
     equal(apply(Loops.memoized, 5), 400);
     elements(AtBudget.result, 255, 42);
@@ -208,7 +250,7 @@ public final class ChunkRuntime {
       equal(atLimit[i], i % 64);
       equal(overLimit[i], i % 65);
     }
-    System.out.println("Chunk: 15 fixtures passed");
+    System.out.println("Chunk: 17 fixtures passed");
   }
 }
 `,
@@ -222,6 +264,6 @@ await withJavaFixture("javapurs-chunk-", {
   compileTimeout: 120_000,
   runTimeout: 30_000,
 }, ({ output }) => {
-  assert.equal(output.trim(), "Chunk: 15 fixtures passed");
+  assert.equal(output.trim(), "Chunk: 17 fixtures passed");
   process.stdout.write(output);
 });

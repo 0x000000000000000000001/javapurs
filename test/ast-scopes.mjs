@@ -5,6 +5,7 @@ import { Just, Nothing } from "../output/Data.Maybe/index.js";
 import { Tuple } from "../output/Data.Tuple/index.js";
 import { renameExpr, renameWith } from "../output/Javapurs.Rename/index.js";
 import { isClosedValue } from "../output/Javapurs.Raw/index.js";
+import { intLiteral } from "../output/Javapurs.Literals/index.js";
 import { hasAnyContinue, hasDirectContinue, hasTargetContinue } from "../output/Javapurs.ControlFlow/index.js";
 import { translateOperator2 } from "../output/Javapurs.Operators/index.js";
 import { chunkFile } from "../output/Javapurs.Chunk/index.js";
@@ -56,6 +57,18 @@ assert.equal(isClosedValue("1-e"), false, "a subtraction can read the local e");
 assert.equal(isClosedValue("new Object[1-e]"), false, "array dimensions can capture too");
 for (const literal of ["0", "-2147483648", "1.0e-7", "-0.0", "Double.NaN", "new Object[300]"]) {
   assert.equal(isClosedValue(literal), true, `${literal}: generated closed form`);
+}
+for (const value of [2147483648, 4294967288, -2147483649, 2 ** 40, -(2 ** 40)]) {
+  assert.equal(isClosedValue(intLiteral(value)), true, `${value}: generated narrowing constant is closed`);
+}
+for (const expression of [
+  "((int) capture)", "((int) captureL)", "((int) 2147483648L + capture)",
+  "((int) 2147483648L) + capture", "((int) 2147483648L)\n+ capture",
+  "((int) 2147483648L); mutate()", "((int) 1.0L)", "((int) 1e10L)",
+  "((int) 0xFFFFFFFFL)", "((int) 01L)", "((int) +2147483648L)",
+  "((int) 2147483648l)", "((int) 2147483648L)\n",
+]) {
+  assert.equal(isClosedValue(expression), false, `${expression}: only the emitted decimal narrowing form is allowed`);
 }
 
 // Field/method names, record labels and types are metadata, not local reads.

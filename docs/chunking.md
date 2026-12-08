@@ -129,7 +129,7 @@ Les fonctions de coût et les constantes appartiennent à `Chunk.Extraction`.
 | Budget de valeur | `maxChunkCost = 256` ; extraction seulement si le coût est **strictement supérieur**. |
 | Coût ordinaire | `nodeCost = 1 + somme(coûts des enfants reconstruits)`. |
 | Texte | `textCost = 1 + longueur / 16`, division entière. |
-| Scope imbriqué | `scopeCost coût = 4 * min (257, coût)`. Appliqué aux lets, groupes récursifs et blocs ordinaires. |
+| Scope imbriqué | `scopeCost coût = 4 * min (257, coût)`. Appliqué aux lets, groupes récursifs, blocs ordinaires et abstractions Function/Supplier/Int. |
 | Signature du helper | `maxChunkParams = 64`, indépendamment du coût. Object/int utilisent chacun un slot parmi les 255 autorisés par la JVM pour une méthode statique. |
 | Appel de remplacement | `1 + nombre de paramètres`, avec les captures de **tous** ses arguments. |
 | Remplissage d'un grand tableau | `filledArrayCost taille = 1 + taille * 8`, estimation de l'allocation et des copies indexées produites. |
@@ -152,6 +152,14 @@ les opérations plates. Le `min (257, coût)` borne la contribution pondérée e
 évite une croissance exponentielle du compteur ; il ne borne pas physiquement
 la taille d'un arbre opaque. Le bloc directement contenu dans le corps d'une
 boucle utilise le coût ordinaire : il est déjà rendu dans la méthode de boucle.
+
+Les lambdas imbriquées reçoivent la même pondération. Dans
+`Options.Applicative.Internal`, un helper de 10 Ko contenant neuf callbacks
+imbriqués et leurs branches restait plus de 60 secondes dans l'attribution
+de `javac`. Extraire son corps médian avec ses trois captures ramenait cette
+phase à 1,5 seconde. La pondération déclenche les extractions existantes avant
+d'atteindre cette forme ; les contrôles de captures, types et arité restent
+les mêmes. Elle ne modifie ni les corps ni le moment d'exécution des callbacks.
 
 Les budgets sont des heuristiques validées par les fixtures, pas une promesse
 universelle de heap ou de temps. Le temps historique de BigFunction dans le
@@ -194,9 +202,10 @@ node test/big-function.mjs
 ./bin/test DerivingTraversable
 ```
 
-`chunk.mjs` contient **15 fixtures** : blocs fermés, captures imbriquées et
+`chunk.mjs` contient **17 fixtures** : blocs fermés, constantes Int avec narrowing, captures imbriquées et
 appels de helpers, branches sœurs, types effectifs, Java brut, récursion,
-mutation, tableaux à effets, court-circuit, scopes profonds, boucles, puis les
+mutation, tableaux à effets, court-circuit, scopes profonds, callbacks imbriqués
+avec captures et effets différés, boucles, puis les
 quatre frontières 256/257 unités et 64/65 captures. Les quatre nouvelles
 frontières ont été exécutées sur l'implémentation de départ avant le refactoring.
 

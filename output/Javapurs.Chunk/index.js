@@ -293,7 +293,7 @@ var rebuildValue = function (expression) {
     };
     if (expression instanceof Javapurs_JavaAst.JavaFunction) {
         return bind8(chunkValue(expression.value0))(function (value) {
-            return Javapurs_Chunk_Value.valueWithChild(new Javapurs_JavaAst.JavaFunction(value.expr))(value);
+            return Javapurs_Chunk_Value.bindingValue(new Javapurs_JavaAst.JavaFunction(value.expr))([  ])(value);
         });
     };
     if (expression instanceof Javapurs_JavaAst.JavaAbs) {

@@ -97,6 +97,17 @@ var map7 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorFn);
 var map8 = /* #__PURE__ */ Data_Functor.map(Data_Array_NonEmpty_Internal.functorNonEmptyArray);
 var map9 = /* #__PURE__ */ Data_Functor.map(Data_Lazy.functorLazy);
 var foldl1 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
+var any = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any1 = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any2 = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any3 = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var member = /* #__PURE__ */ Data_Map_Internal.member(PureScript_Backend_Optimizer_Syntax.ordLevel);
+var notEq = /* #__PURE__ */ Data_Eq.notEq(PureScript_Backend_Optimizer_Syntax.eqLevel);
+var any4 = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any5 = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any6 = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any7 = /* #__PURE__ */ Data_Foldable.any(PureScript_Backend_Optimizer_Syntax.foldableBackendSyntax)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any8 = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
 var lookup1 = /* #__PURE__ */ Data_Map_Internal.lookup(Data_Ord.ordInt);
 var bind1 = /* #__PURE__ */ Control_Bind.bind(Data_Maybe.bindMaybe);
 var pure = /* #__PURE__ */ Control_Applicative.pure(Data_Maybe.applicativeMaybe);
@@ -109,15 +120,9 @@ var foldl3 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
 var foldl4 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
 var foldl5 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
 var foldl6 = /* #__PURE__ */ Data_Foldable.foldl(Data_Foldable.foldableArray);
-var any = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any1 = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any2 = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any3 = /* #__PURE__ */ Data_Foldable.any(Data_Array_NonEmpty_Internal.foldableNonEmptyArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any4 = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any5 = /* #__PURE__ */ Data_Foldable.any(Data_Foldable.foldableArray)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any6 = /* #__PURE__ */ Data_Foldable.any(PureScript_Backend_Optimizer_Syntax.foldableBackendOperator)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var any7 = /* #__PURE__ */ Data_Foldable.any(PureScript_Backend_Optimizer_CoreFn.foldableLiteral)(Data_HeytingAlgebra.heytingAlgebraBoolean);
-var member = /* #__PURE__ */ Data_Set.member(/* #__PURE__ */ PureScript_Backend_Optimizer_CoreFn.ordQualified(PureScript_Backend_Optimizer_CoreFn.ordIdent));
+var any9 = /* #__PURE__ */ Data_Foldable.any(PureScript_Backend_Optimizer_Syntax.foldableBackendOperator)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var any10 = /* #__PURE__ */ Data_Foldable.any(PureScript_Backend_Optimizer_CoreFn.foldableLiteral)(Data_HeytingAlgebra.heytingAlgebraBoolean);
+var member1 = /* #__PURE__ */ Data_Set.member(/* #__PURE__ */ PureScript_Backend_Optimizer_CoreFn.ordQualified(PureScript_Backend_Optimizer_CoreFn.ordIdent));
 var eq14 = /* #__PURE__ */ Data_Eq.eq(PureScript_Backend_Optimizer_Analysis.eqComplexity);
 var eq15 = /* #__PURE__ */ Data_Eq.eq(PureScript_Backend_Optimizer_Analysis.eqCapture);
 var map10 = /* #__PURE__ */ Data_Functor.map(PureScript_Backend_Optimizer_Syntax.functorBackendSyntax);
@@ -148,7 +153,7 @@ var map23 = /* #__PURE__ */ Data_Functor.map(Data_Array_NonEmpty_Internal.functo
 var foldr3 = /* #__PURE__ */ Data_Foldable.foldr(Data_Array_NonEmpty_Internal.foldableNonEmptyArray);
 var map24 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map25 = /* #__PURE__ */ Data_Functor.map(Data_Tuple.functorTuple);
-var notEq2 = /* #__PURE__ */ Data_Eq.notEq(/* #__PURE__ */ Data_Maybe.eqMaybe(PureScript_Backend_Optimizer_CoreFn.eqModuleName));
+var notEq3 = /* #__PURE__ */ Data_Eq.notEq(/* #__PURE__ */ Data_Maybe.eqMaybe(PureScript_Backend_Optimizer_CoreFn.eqModuleName));
 var map26 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map27 = /* #__PURE__ */ Data_Functor.map(Data_Functor.functorArray);
 var map28 = /* #__PURE__ */ Data_Functor.map(PureScript_Backend_Optimizer_CoreFn.functorProp);
@@ -1078,7 +1083,7 @@ var genericInlineDirective_ = {
         if (x instanceof Data_Generic_Rep.Inr && (x.value0 instanceof Data_Generic_Rep.Inr && x.value0.value0 instanceof Data_Generic_Rep.Inr)) {
             return new InlineArity(x.value0.value0.value0);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2602, column 1 - line 2602, column 42): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2613, column 1 - line 2613, column 42): " + [ x.constructor.name ]);
     },
     from: function (x) {
         if (x instanceof InlineDefault) {
@@ -1093,7 +1098,7 @@ var genericInlineDirective_ = {
         if (x instanceof InlineArity) {
             return new Data_Generic_Rep.Inr(new Data_Generic_Rep.Inr(new Data_Generic_Rep.Inr(x.value0)));
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2602, column 1 - line 2602, column 42): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2613, column 1 - line 2613, column 42): " + [ x.constructor.name ]);
     }
 };
 var genericInlineAccessor_ = {
@@ -1107,7 +1112,7 @@ var genericInlineAccessor_ = {
         if (x instanceof Data_Generic_Rep.Inr && x.value0 instanceof Data_Generic_Rep.Inr) {
             return InlineRef.value;
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2601, column 1 - line 2601, column 41): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2612, column 1 - line 2612, column 41): " + [ x.constructor.name ]);
     },
     from: function (x) {
         if (x instanceof InlineProp) {
@@ -1119,7 +1124,7 @@ var genericInlineAccessor_ = {
         if (x instanceof InlineRef) {
             return new Data_Generic_Rep.Inr(new Data_Generic_Rep.Inr(Data_Generic_Rep.NoArguments.value));
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2601, column 1 - line 2601, column 41): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2612, column 1 - line 2612, column 41): " + [ x.constructor.name ]);
     }
 };
 var genericExternImpl_ = {
@@ -1133,7 +1138,7 @@ var genericExternImpl_ = {
         if (x instanceof Data_Generic_Rep.Inr && x.value0 instanceof Data_Generic_Rep.Inr) {
             return new ExternCtor(x.value0.value0.value0, x.value0.value0.value1.value0, x.value0.value0.value1.value1.value0, x.value0.value0.value1.value1.value1.value0, x.value0.value0.value1.value1.value1.value1);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2599, column 1 - line 2599, column 37): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2610, column 1 - line 2610, column 37): " + [ x.constructor.name ]);
     },
     from: function (x) {
         if (x instanceof ExternExpr) {
@@ -1145,7 +1150,7 @@ var genericExternImpl_ = {
         if (x instanceof ExternCtor) {
             return new Data_Generic_Rep.Inr(new Data_Generic_Rep.Inr(new Data_Generic_Rep.Product(x.value0, new Data_Generic_Rep.Product(x.value1, new Data_Generic_Rep.Product(x.value2, new Data_Generic_Rep.Product(x.value3, x.value4))))));
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2599, column 1 - line 2599, column 37): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2610, column 1 - line 2610, column 37): " + [ x.constructor.name ]);
     }
 };
 var genericEvalRef_ = {
@@ -1156,7 +1161,7 @@ var genericEvalRef_ = {
         if (x instanceof Data_Generic_Rep.Inr) {
             return new EvalLocal(x.value0.value0, x.value0.value1);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2600, column 1 - line 2600, column 34): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2611, column 1 - line 2611, column 34): " + [ x.constructor.name ]);
     },
     from: function (x) {
         if (x instanceof EvalExtern) {
@@ -1165,7 +1170,7 @@ var genericEvalRef_ = {
         if (x instanceof EvalLocal) {
             return new Data_Generic_Rep.Inr(new Data_Generic_Rep.Product(x.value0, x.value1));
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2600, column 1 - line 2600, column 34): " + [ x.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2611, column 1 - line 2611, column 34): " + [ x.constructor.name ]);
     }
 };
 var eqUnpackOp = function (dictEq) {
@@ -1214,7 +1219,7 @@ var eqInlineDirective = {
 };
 var eqMaybe = /* #__PURE__ */ Data_Maybe.eqMaybe(eqInlineDirective);
 var eq20 = /* #__PURE__ */ Data_Eq.eq(eqMaybe);
-var notEq3 = /* #__PURE__ */ Data_Eq.notEq(eqMaybe);
+var notEq4 = /* #__PURE__ */ Data_Eq.notEq(eqMaybe);
 var eqInlineAccessor = {
     eq: function (x) {
         return function (y) {
@@ -1515,13 +1520,13 @@ var substituteNeutralTypesMaybe = function (subst) {
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.Lit) {
                 if (v.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitArray) {
-                    return map(function ($3832) {
-                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.Lit.create(PureScript_Backend_Optimizer_CoreFn.LitArray.create($3832)));
+                    return map(function ($3952) {
+                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.Lit.create(PureScript_Backend_Optimizer_CoreFn.LitArray.create($3952)));
                     })(mapChanged(go)(v.value0.value0));
                 };
                 if (v.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitRecord) {
-                    return map1(function ($3833) {
-                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.Lit.create(PureScript_Backend_Optimizer_CoreFn.LitRecord.create($3833)));
+                    return map1(function ($3953) {
+                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.Lit.create(PureScript_Backend_Optimizer_CoreFn.LitRecord.create($3953)));
                     })(mapChanged(function (v1) {
                         return map2(PureScript_Backend_Optimizer_CoreFn.Prop.create(v1.value0))(go(v1.value1));
                     })(v.value0.value0));
@@ -1532,14 +1537,14 @@ var substituteNeutralTypesMaybe = function (subst) {
                 var scope = PureScript_Backend_Optimizer_TypeSubstitution.underForAllAvoidLazy(function (v1) {
                     return typeNames(v);
                 })(subst)(v.value0.value0)(v.value0.value1);
-                var $1409 = Data_Map_Internal.isEmpty(scope.substitution) && eq12(scope.vars)(v.value0.value0);
-                if ($1409) {
+                var $1438 = Data_Map_Internal.isEmpty(scope.substitution) && eq12(scope.vars)(v.value0.value0);
+                if ($1438) {
                     return Data_Maybe.Nothing.value;
                 };
                 var ty$prime = PureScript_Backend_Optimizer_TypeSubstitution.substituteMaybe(scope.substitution)(scope.body);
                 var body$prime = substituteNeutralTypesMaybe(scope.substitution)(v.value1);
-                var $1410 = eq12(scope.vars)(v.value0.value0);
-                if ($1410) {
+                var $1439 = eq12(scope.vars)(v.value0.value0);
+                if ($1439) {
                     if (ty$prime instanceof Data_Maybe.Nothing && body$prime instanceof Data_Maybe.Nothing) {
                         return Data_Maybe.Nothing.value;
                     };
@@ -1573,9 +1578,9 @@ var substituteNeutralTypesMaybe = function (subst) {
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.Abs) {
                 return map3((function () {
-                    var $3834 = PureScript_Backend_Optimizer_Syntax.Abs.create(v.value0);
-                    return function ($3835) {
-                        return NeutralExpr($3834($3835));
+                    var $3954 = PureScript_Backend_Optimizer_Syntax.Abs.create(v.value0);
+                    return function ($3955) {
+                        return NeutralExpr($3954($3955));
                     };
                 })())(go(v.value1));
             };
@@ -1589,9 +1594,9 @@ var substituteNeutralTypesMaybe = function (subst) {
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.UncurriedAbs) {
                 return map3((function () {
-                    var $3836 = PureScript_Backend_Optimizer_Syntax.UncurriedAbs.create(v.value0);
-                    return function ($3837) {
-                        return NeutralExpr($3836($3837));
+                    var $3956 = PureScript_Backend_Optimizer_Syntax.UncurriedAbs.create(v.value0);
+                    return function ($3957) {
+                        return NeutralExpr($3956($3957));
                     };
                 })())(go(v.value1));
             };
@@ -1605,9 +1610,9 @@ var substituteNeutralTypesMaybe = function (subst) {
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.UncurriedEffectAbs) {
                 return map3((function () {
-                    var $3838 = PureScript_Backend_Optimizer_Syntax.UncurriedEffectAbs.create(v.value0);
-                    return function ($3839) {
-                        return NeutralExpr($3838($3839));
+                    var $3958 = PureScript_Backend_Optimizer_Syntax.UncurriedEffectAbs.create(v.value0);
+                    return function ($3959) {
+                        return NeutralExpr($3958($3959));
                     };
                 })())(go(v.value1));
             };
@@ -1628,9 +1633,9 @@ var substituteNeutralTypesMaybe = function (subst) {
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.CtorSaturated) {
                 return map4((function () {
-                    var $3840 = PureScript_Backend_Optimizer_Syntax.CtorSaturated.create(v.value0)(v.value1)(v.value2)(v.value3);
-                    return function ($3841) {
-                        return NeutralExpr($3840($3841));
+                    var $3960 = PureScript_Backend_Optimizer_Syntax.CtorSaturated.create(v.value0)(v.value1)(v.value2)(v.value3);
+                    return function ($3961) {
+                        return NeutralExpr($3960($3961));
                     };
                 })())(mapChanged(function (v1) {
                     return map5(Data_Tuple.Tuple.create(v1.value0))(go(v1.value1));
@@ -1663,13 +1668,13 @@ var substituteNeutralTypesMaybe = function (subst) {
                 return new Data_Maybe.Just(new PureScript_Backend_Optimizer_Syntax.EffectBind(v.value0, v.value1, Data_Maybe.fromMaybe(v.value2)(v2), Data_Maybe.fromMaybe(v.value3)(v1)));
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectPure) {
-                return map3(function ($3842) {
-                    return NeutralExpr(PureScript_Backend_Optimizer_Syntax.EffectPure.create($3842));
+                return map3(function ($3962) {
+                    return NeutralExpr(PureScript_Backend_Optimizer_Syntax.EffectPure.create($3962));
                 })(go(v.value0));
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
-                return map3(function ($3843) {
-                    return NeutralExpr(PureScript_Backend_Optimizer_Syntax.EffectDefer.create($3843));
+                return map3(function ($3963) {
+                    return NeutralExpr(PureScript_Backend_Optimizer_Syntax.EffectDefer.create($3963));
                 })(go(v.value0));
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
@@ -1683,9 +1688,9 @@ var substituteNeutralTypesMaybe = function (subst) {
             if (v instanceof PureScript_Backend_Optimizer_Syntax.PrimOp) {
                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1) {
                     return map3((function () {
-                        var $3844 = PureScript_Backend_Optimizer_Syntax.Op1.create(v.value0.value0);
-                        return function ($3845) {
-                            return NeutralExpr(PureScript_Backend_Optimizer_Syntax.PrimOp.create($3844($3845)));
+                        var $3964 = PureScript_Backend_Optimizer_Syntax.Op1.create(v.value0.value0);
+                        return function ($3965) {
+                            return NeutralExpr(PureScript_Backend_Optimizer_Syntax.PrimOp.create($3964($3965)));
                         };
                     })())(go(v.value0.value1));
                 };
@@ -1701,13 +1706,13 @@ var substituteNeutralTypesMaybe = function (subst) {
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.PrimEffect) {
                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.EffectRefNew) {
-                    return map3(function ($3846) {
-                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.PrimEffect.create(PureScript_Backend_Optimizer_Syntax.EffectRefNew.create($3846)));
+                    return map3(function ($3966) {
+                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.PrimEffect.create(PureScript_Backend_Optimizer_Syntax.EffectRefNew.create($3966)));
                     })(go(v.value0.value0));
                 };
                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.EffectRefRead) {
-                    return map3(function ($3847) {
-                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.PrimEffect.create(PureScript_Backend_Optimizer_Syntax.EffectRefRead.create($3847)));
+                    return map3(function ($3967) {
+                        return NeutralExpr(PureScript_Backend_Optimizer_Syntax.PrimEffect.create(PureScript_Backend_Optimizer_Syntax.EffectRefRead.create($3967)));
                     })(go(v.value0.value0));
                 };
                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.EffectRefWrite) {
@@ -1761,16 +1766,16 @@ var simplifyCondIsTag = function (v) {
                 if (Data_Boolean.otherwise) {
                     return Data_Maybe.Nothing.value;
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2224, column 1 - line 2224, column 81): " + [ v.constructor.name, v1.constructor.name, def.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2235, column 1 - line 2235, column 81): " + [ v.constructor.name, v1.constructor.name, def.constructor.name ]);
             };
-            var $1518 = untypedExpr(v1.value0);
-            if ($1518 instanceof ExprSyntax && ($1518.value1 instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && ($1518.value1.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1 && $1518.value1.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIsTag))) {
-                var $1519 = untypedExpr(v1.value1);
-                if ($1519 instanceof ExprSyntax && ($1519.value1 instanceof PureScript_Backend_Optimizer_Syntax.Lit && ($1519.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$1519.value1.value0.value0))) {
-                    var $1520 = untypedExpr(def);
-                    if ($1520 instanceof ExprSyntax && ($1520.value1 instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && ($1520.value1.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1 && $1520.value1.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIsTag))) {
-                        var $1521 = eq21($1518.value1.value0.value1)($1520.value1.value0.value1);
-                        if ($1521) {
+            var $1547 = untypedExpr(v1.value0);
+            if ($1547 instanceof ExprSyntax && ($1547.value1 instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && ($1547.value1.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1 && $1547.value1.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIsTag))) {
+                var $1548 = untypedExpr(v1.value1);
+                if ($1548 instanceof ExprSyntax && ($1548.value1 instanceof PureScript_Backend_Optimizer_Syntax.Lit && ($1548.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$1548.value1.value0.value0))) {
+                    var $1549 = untypedExpr(def);
+                    if ($1549 instanceof ExprSyntax && ($1549.value1 instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && ($1549.value1.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1 && $1549.value1.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIsTag))) {
+                        var $1550 = eq21($1547.value1.value0.value1)($1549.value1.value0.value1);
+                        if ($1550) {
                             return new Data_Maybe.Just(def);
                         };
                         return v2(true);
@@ -1793,12 +1798,12 @@ var shouldUnpackUpdate = function (ident) {
                     return Data_Maybe.Nothing.value;
                 };
                 if (v1 instanceof ExprSyntax && v1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Update) {
-                    var $1542 = lookup(level)(v.usages);
-                    if ($1542 instanceof Data_Maybe.Just) {
-                        var $1543 = $1542.value0.total === ($1542.value0.access + $1542.value0.update | 0);
-                        if ($1543) {
-                            var analysis = PureScript_Backend_Optimizer_Analysis.updated(level)(append1(analysisOf(v1.value1.value0))(foldr(function ($3848) {
-                                return append2(analysisOf1(PureScript_Backend_Optimizer_CoreFn.propValue($3848)));
+                    var $1571 = lookup(level)(v.usages);
+                    if ($1571 instanceof Data_Maybe.Just) {
+                        var $1572 = $1571.value0.total === ($1571.value0.access + $1571.value0.update | 0);
+                        if ($1572) {
+                            var analysis = PureScript_Backend_Optimizer_Analysis.updated(level)(append1(analysisOf(v1.value1.value0))(foldr(function ($3968) {
+                                return append2(analysisOf1(PureScript_Backend_Optimizer_CoreFn.propValue($3968)));
                             })(PureScript_Backend_Optimizer_Analysis.complex(PureScript_Backend_Optimizer_Analysis.NonTrivial.value)(PureScript_Backend_Optimizer_Analysis.bound(level)(v)))(v1.value1.value1)));
                             return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteUnpackOp(ident, level, new UnpackUpdate(v1.value1.value0, v1.value1.value1), body)));
                         };
@@ -1821,12 +1826,12 @@ var shouldUnpackRecord = function (ident) {
                     return Data_Maybe.Nothing.value;
                 };
                 if (v1 instanceof ExprSyntax && (v1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Lit && v1.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitRecord)) {
-                    var $1551 = lookup(level)(v.usages);
-                    if ($1551 instanceof Data_Maybe.Just) {
-                        var $1552 = $1551.value0.total === ($1551.value0.access + $1551.value0.update | 0);
-                        if ($1552) {
-                            var analysis = foldr(function ($3849) {
-                                return append2(analysisOf1(PureScript_Backend_Optimizer_CoreFn.propValue($3849)));
+                    var $1580 = lookup(level)(v.usages);
+                    if ($1580 instanceof Data_Maybe.Just) {
+                        var $1581 = $1580.value0.total === ($1580.value0.access + $1580.value0.update | 0);
+                        if ($1581) {
+                            var analysis = foldr(function ($3969) {
+                                return append2(analysisOf1(PureScript_Backend_Optimizer_CoreFn.propValue($3969)));
                             })(PureScript_Backend_Optimizer_Analysis.complex(PureScript_Backend_Optimizer_Analysis.NonTrivial.value)(PureScript_Backend_Optimizer_Analysis.bound(level)(v)))(v1.value1.value0.value0);
                             return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteUnpackOp(ident, level, new UnpackRecord(v1.value1.value0.value0), body)));
                         };
@@ -1849,12 +1854,12 @@ var shouldUnpackCtor = function (ident) {
                     return Data_Maybe.Nothing.value;
                 };
                 if (v1 instanceof ExprSyntax && v1.value1 instanceof PureScript_Backend_Optimizer_Syntax.CtorSaturated) {
-                    var $1560 = lookup(level)(v.usages);
-                    if ($1560 instanceof Data_Maybe.Just) {
-                        var $1561 = $1560.value0.total === ($1560.value0.access + $1560["value0"]["case"] | 0);
-                        if ($1561) {
-                            var analysis = foldr1(function ($3850) {
-                                return append2(analysisOf1(Data_Tuple.snd($3850)));
+                    var $1589 = lookup(level)(v.usages);
+                    if ($1589 instanceof Data_Maybe.Just) {
+                        var $1590 = $1589.value0.total === ($1589.value0.access + $1589["value0"]["case"] | 0);
+                        if ($1590) {
+                            var analysis = foldr1(function ($3970) {
+                                return append2(analysisOf1(Data_Tuple.snd($3970)));
                             })(PureScript_Backend_Optimizer_Analysis.complex(PureScript_Backend_Optimizer_Analysis.NonTrivial.value)(PureScript_Backend_Optimizer_Analysis.bound(level)(v)))(v1.value1.value4);
                             return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteUnpackOp(ident, level, new UnpackData(v1.value1.value0, v1.value1.value1, v1.value1.value2, v1.value1.value3, v1.value1.value4), body)));
                         };
@@ -1877,12 +1882,12 @@ var shouldUnpackArray = function (ident) {
                     return Data_Maybe.Nothing.value;
                 };
                 if (v1 instanceof ExprSyntax && (v1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Lit && v1.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitArray)) {
-                    var $1572 = lookup(level)(v.usages);
-                    if ($1572 instanceof Data_Maybe.Just) {
-                        var $1573 = $1572.value0.total === $1572.value0.access;
-                        if ($1573) {
-                            var analysis = foldr2(function ($3851) {
-                                return append2(analysisOf1($3851));
+                    var $1601 = lookup(level)(v.usages);
+                    if ($1601 instanceof Data_Maybe.Just) {
+                        var $1602 = $1601.value0.total === $1601.value0.access;
+                        if ($1602) {
+                            var analysis = foldr2(function ($3971) {
+                                return append2(analysisOf1($3971));
                             })(PureScript_Backend_Optimizer_Analysis.complex(PureScript_Backend_Optimizer_Analysis.NonTrivial.value)(PureScript_Backend_Optimizer_Analysis.bound(level)(v)))(v1.value1.value0.value0);
                             return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteUnpackOp(ident, level, new UnpackArray(v1.value1.value0.value0), body)));
                         };
@@ -1933,14 +1938,16 @@ var shouldInlineExternLiteral = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_CoreFn.LitRecord) {
         return Data_Array["null"](v.value0);
     };
-    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2567, column 29 - line 2574, column 30): " + [ v.constructor.name ]);
+    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2578, column 29 - line 2585, column 30): " + [ v.constructor.name ]);
 };
 var shouldInlineExternAppArg = function (v) {
-    return function (v1) {
-        if (v1 instanceof SemLam) {
-            return lessThanOrEq2(v.captured)(PureScript_Backend_Optimizer_Analysis.CaptureBranch.value) && (v.total > 0 && v.call === v.total);
-        };
-        return false;
+    return function ($3972) {
+        return (function (v1) {
+            if (v1 instanceof SemLam) {
+                return lessThanOrEq2(v.captured)(PureScript_Backend_Optimizer_Analysis.CaptureBranch.value) && (v.total > 0 && v.call === v.total);
+            };
+            return false;
+        })(unwrapSemTyped($3972));
     };
 };
 var shouldInlineExternApp = function (v) {
@@ -1979,16 +1986,16 @@ var shouldEtaReduce = function (level1) {
                 return Data_Maybe.Nothing.value;
             };
             if (v instanceof ExprSyntax && v.value1 instanceof PureScript_Backend_Optimizer_Syntax.Abs) {
-                var $1612 = untypedExpr(v.value1.value1);
-                if ($1612 instanceof ExprSyntax && $1612.value1 instanceof PureScript_Backend_Optimizer_Syntax.App) {
-                    var $1613 = untypedExpr($1612.value1.value0);
-                    if ($1613 instanceof ExprSyntax && $1613.value1 instanceof PureScript_Backend_Optimizer_Syntax.Local) {
-                        var $1614 = eq10(level1)($1613.value1.value1);
-                        if ($1614) {
-                            var $1615 = Data_Array_NonEmpty.length(v.value1.value0) === Data_Array_NonEmpty.length($1612.value1.value1);
-                            if ($1615) {
-                                var $1616 = and(Data_Array_NonEmpty.zipWith(isSameArg)(v.value1.value0)($1612.value1.value1));
-                                if ($1616) {
+                var $1641 = untypedExpr(v.value1.value1);
+                if ($1641 instanceof ExprSyntax && $1641.value1 instanceof PureScript_Backend_Optimizer_Syntax.App) {
+                    var $1642 = untypedExpr($1641.value1.value0);
+                    if ($1642 instanceof ExprSyntax && $1642.value1 instanceof PureScript_Backend_Optimizer_Syntax.Local) {
+                        var $1643 = eq10(level1)($1642.value1.value1);
+                        if ($1643) {
+                            var $1644 = Data_Array_NonEmpty.length(v.value1.value0) === Data_Array_NonEmpty.length($1641.value1.value1);
+                            if ($1644) {
+                                var $1645 = and(Data_Array_NonEmpty.zipWith(isSameArg)(v.value1.value0)($1641.value1.value1));
+                                if ($1645) {
                                     return new Data_Maybe.Just(binding);
                                 };
                                 return v1(true);
@@ -2015,14 +2022,14 @@ var shouldDistributeBranches = function (ident) {
                     return Data_Maybe.Nothing.value;
                 };
                 if (v1 instanceof ExprSyntax && v1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                    var $1631 = v.size <= 128;
-                    if ($1631) {
-                        var $1632 = eq13(v1.value0.result)(PureScript_Backend_Optimizer_Analysis.KnownNeutral.value);
-                        if ($1632) {
-                            var $1633 = lookup(level)(v.usages);
-                            if ($1633 instanceof Data_Maybe.Just) {
-                                var $1634 = $1633.value0.total === ($1633.value0.access + $1633["value0"]["case"] | 0);
-                                if ($1634) {
+                    var $1660 = v.size <= 128;
+                    if ($1660) {
+                        var $1661 = eq13(v1.value0.result)(PureScript_Backend_Optimizer_Analysis.KnownNeutral.value);
+                        if ($1661) {
+                            var $1662 = lookup(level)(v.usages);
+                            if ($1662 instanceof Data_Maybe.Just) {
+                                var $1663 = $1662.value0.total === ($1662.value0.access + $1662["value0"]["case"] | 0);
+                                if ($1663) {
                                     var analysis = append1(analysisOf(a))(PureScript_Backend_Optimizer_Analysis.bound(level)(analysisOf(body)));
                                     return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteDistBranchesLet(ident, level, v1.value1.value0, v1.value1.value1, body)));
                                 };
@@ -2043,14 +2050,14 @@ var shouldDistributeBranchUncurriedApps = function (analysis1) {
     return function (branches) {
         return function (def) {
             return function (spine) {
-                var $1640 = Data_Array.all(function ($3852) {
+                var $1669 = Data_Array.all(function ($3973) {
                     return (function (v) {
                         return lessThanOrEq(v)(PureScript_Backend_Optimizer_Analysis.Deref.value);
                     })((function (v) {
                         return v.complexity;
-                    })(unwrap(analysisOf1($3852))));
+                    })(unwrap(analysisOf1($3973))));
                 })(spine);
-                if ($1640) {
+                if ($1669) {
                     var analysis = append1(analysis1)(foldMap1(analysisOf1)(spine));
                     return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteDistBranchesOp(branches, def, new DistUncurriedApp(spine))));
                 };
@@ -2064,8 +2071,8 @@ var shouldDistributeBranchPrimOp2R = function (analysis1) {
         return function (def) {
             return function (lhs) {
                 return function (op2) {
-                    var $1641 = lessThanOrEq((unwrap1(analysisOf(lhs))).complexity)(PureScript_Backend_Optimizer_Analysis.Deref.value);
-                    if ($1641) {
+                    var $1670 = lessThanOrEq((unwrap1(analysisOf(lhs))).complexity)(PureScript_Backend_Optimizer_Analysis.Deref.value);
+                    if ($1670) {
                         var analysis = PureScript_Backend_Optimizer_Analysis.bump(append1(analysis1)(analysisOf(lhs)));
                         return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteDistBranchesOp(branches, def, new DistPrimOp2R(lhs, op2))));
                     };
@@ -2080,8 +2087,8 @@ var shouldDistributeBranchPrimOp2L = function (analysis1) {
         return function (def) {
             return function (op2) {
                 return function (rhs) {
-                    var $1642 = lessThanOrEq((unwrap1(analysisOf(rhs))).complexity)(PureScript_Backend_Optimizer_Analysis.Deref.value);
-                    if ($1642) {
+                    var $1671 = lessThanOrEq((unwrap1(analysisOf(rhs))).complexity)(PureScript_Backend_Optimizer_Analysis.Deref.value);
+                    if ($1671) {
                         var analysis = PureScript_Backend_Optimizer_Analysis.bump(append1(analysis1)(analysisOf(rhs)));
                         return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteDistBranchesOp(branches, def, new DistPrimOp2L(op2, rhs))));
                     };
@@ -2105,14 +2112,14 @@ var shouldDistributeBranchApps = function (analysis1) {
     return function (branches) {
         return function (def) {
             return function (spine) {
-                var $1643 = Data_Array_NonEmpty.all(function ($3853) {
+                var $1672 = Data_Array_NonEmpty.all(function ($3974) {
                     return (function (v) {
                         return lessThanOrEq(v)(PureScript_Backend_Optimizer_Analysis.Deref.value);
                     })((function (v) {
                         return v.complexity;
-                    })(unwrap(analysisOf1($3853))));
+                    })(unwrap(analysisOf1($3974))));
                 })(spine);
-                if ($1643) {
+                if ($1672) {
                     var analysis = append1(analysis1)(foldMap2(analysisOf1)(spine));
                     return new Data_Maybe.Just(new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(analysis), new RewriteDistBranchesOp(branches, def, new DistApp(spine))));
                 };
@@ -2144,7 +2151,7 @@ var rewriteInline = function (ident) {
                     if (v instanceof Data_Maybe.Nothing) {
                         return s2;
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2298, column 19 - line 2303, column 11): " + [ v.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2309, column 19 - line 2314, column 11): " + [ v.constructor.name ]);
                 })();
                 return new ExprRewrite(PureScript_Backend_Optimizer_Analysis.withRewrite(PureScript_Backend_Optimizer_Analysis.bound(level)(powAnalysis)), new RewriteInline(ident, level, binding, body));
             };
@@ -2236,6 +2243,130 @@ var neutralSpine = /* #__PURE__ */ (function () {
     };
     return foldl1(go);
 })();
+var mentionsLevel = function (target) {
+    var goUnpack = function (v) {
+        if (v instanceof UnpackRecord) {
+            return any(function (v1) {
+                return go(v1.value1);
+            })(v.value0);
+        };
+        if (v instanceof UnpackUpdate) {
+            return go(v.value0) || any(function (v1) {
+                return go(v1.value1);
+            })(v.value1);
+        };
+        if (v instanceof UnpackArray) {
+            return any1(go)(v.value0);
+        };
+        if (v instanceof UnpackData) {
+            return any2(function ($3975) {
+                return go(Data_Tuple.snd($3975));
+            })(v.value4);
+        };
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2874, column 14 - line 2878, column 66): " + [ v.constructor.name ]);
+    };
+    var goDist = function (v) {
+        if (v instanceof DistApp) {
+            return any3(go)(v.value0);
+        };
+        if (v instanceof DistUncurriedApp) {
+            return any1(go)(v.value0);
+        };
+        if (v instanceof DistAccessor) {
+            return false;
+        };
+        if (v instanceof DistPrimOp1) {
+            return false;
+        };
+        if (v instanceof DistPrimOp2L) {
+            return go(v.value1);
+        };
+        if (v instanceof DistPrimOp2R) {
+            return go(v.value0);
+        };
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2880, column 12 - line 2886, column 33): " + [ v.constructor.name ]);
+    };
+    var go = function (v) {
+        if (v instanceof ExprSyntax) {
+            if (!v.value0.rewrite) {
+                return member(target)(v.value0.usages);
+            };
+            if (Data_Boolean.otherwise) {
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.Local) {
+                    return eq10(v.value1.value1)(target);
+                };
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.Let) {
+                    return go(v.value1.value2) || notEq(v.value1.value1)(target) && go(v.value1.value3);
+                };
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.LetRec) {
+                    return notEq(v.value1.value0)(target) && (any4(function ($3976) {
+                        return go(Data_Tuple.snd($3976));
+                    })(v.value1.value1) || go(v.value1.value2));
+                };
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.Abs) {
+                    return !any5((function () {
+                        var $3977 = eq10(target);
+                        return function ($3978) {
+                            return $3977(Data_Tuple.snd($3978));
+                        };
+                    })())(v.value1.value0) && go(v.value1.value1);
+                };
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.UncurriedAbs) {
+                    return !any6((function () {
+                        var $3979 = eq10(target);
+                        return function ($3980) {
+                            return $3979(Data_Tuple.snd($3980));
+                        };
+                    })())(v.value1.value0) && go(v.value1.value1);
+                };
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.UncurriedEffectAbs) {
+                    return !any6((function () {
+                        var $3981 = eq10(target);
+                        return function ($3982) {
+                            return $3981(Data_Tuple.snd($3982));
+                        };
+                    })())(v.value1.value0) && go(v.value1.value1);
+                };
+                if (v.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectBind) {
+                    return go(v.value1.value2) || notEq(v.value1.value1)(target) && go(v.value1.value3);
+                };
+                return any7(go)(v.value1);
+            };
+        };
+        if (v instanceof ExprRewrite) {
+            if (v.value1 instanceof RewriteInline) {
+                return go(v.value1.value2) || notEq(v.value1.value1)(target) && go(v.value1.value3);
+            };
+            if (v.value1 instanceof RewriteUncurry) {
+                return !any5((function () {
+                    var $3983 = eq10(target);
+                    return function ($3984) {
+                        return $3983(Data_Tuple.snd($3984));
+                    };
+                })())(v.value1.value2) && go(v.value1.value3) || notEq(v.value1.value1)(target) && go(v.value1.value4);
+            };
+            if (v.value1 instanceof RewriteStop) {
+                return false;
+            };
+            if (v.value1 instanceof RewriteUnpackOp) {
+                return goUnpack(v.value1.value2) || notEq(v.value1.value1)(target) && go(v.value1.value3);
+            };
+            if (v.value1 instanceof RewriteDistBranchesLet) {
+                return any8(function (v1) {
+                    return go(v1.value0) || go(v1.value1);
+                })(v.value1.value2) || (go(v.value1.value3) || notEq(v.value1.value1)(target) && go(v.value1.value4));
+            };
+            if (v.value1 instanceof RewriteDistBranchesOp) {
+                return any8(function (v1) {
+                    return go(v1.value0) || go(v1.value1);
+                })(v.value1.value0) || (go(v.value1.value1) || goDist(v.value1.value2));
+            };
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2863, column 25 - line 2872, column 85): " + [ v.value1.constructor.name ]);
+        };
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2851, column 8 - line 2872, column 85): " + [ v.constructor.name ]);
+    };
+    return go;
+};
 var memberResolved = /* #__PURE__ */ (function () {
     var go = function ($copy_v) {
         var $tco_done = false;
@@ -2268,8 +2399,8 @@ var lookupLocal = function (v) {
         return lookup1(v1)(v.locals);
     };
 };
-var liftString = function ($3854) {
-    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitString.create($3854));
+var liftString = function ($3985) {
+    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitString.create($3985));
 };
 var liftOp2 = function (op) {
     return function (a) {
@@ -2283,14 +2414,14 @@ var liftOp1 = function (op) {
         return new NeutPrimOp(new PureScript_Backend_Optimizer_Syntax.Op1(op, a));
     };
 };
-var liftNumber = function ($3855) {
-    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitNumber.create($3855));
+var liftNumber = function ($3986) {
+    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitNumber.create($3986));
 };
-var liftInt = function ($3856) {
-    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitInt.create($3856));
+var liftInt = function ($3987) {
+    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitInt.create($3987));
 };
-var liftBoolean = function ($3857) {
-    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitBoolean.create($3857));
+var liftBoolean = function ($3988) {
+    return NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitBoolean.create($3988));
 };
 var knownInstanceDictionary = /* #__PURE__ */ (function () {
     var go = function ($copy_v) {
@@ -2395,7 +2526,7 @@ var isNotTypeApp = function (v) {
     };
     return true;
 };
-var isKnownEffect = function ($3858) {
+var isKnownEffect = function ($3989) {
     return (function (v) {
         if (v instanceof Data_Maybe.Just && v.value0 instanceof PureScript_Backend_Optimizer_Syntax.PrimEffect) {
             return true;
@@ -2410,7 +2541,7 @@ var isKnownEffect = function ($3858) {
             return true;
         };
         return false;
-    })(syntaxOf($3858));
+    })(syntaxOf(untypedExpr($3989)));
 };
 var isIdentityImplementation = function (expr) {
     var stripTyped = function ($copy_v) {
@@ -2472,6 +2603,29 @@ var isEffectSemantics = function ($copy_v) {
     };
     return $tco_result;
 };
+var isDeadEliminableSem = function ($3990) {
+    return (function (v) {
+        if (v instanceof SemLam) {
+            return true;
+        };
+        if (v instanceof SemMkFn) {
+            return true;
+        };
+        if (v instanceof SemMkEffectFn) {
+            return true;
+        };
+        if (v instanceof SemEffectBind) {
+            return true;
+        };
+        if (v instanceof SemEffectPure) {
+            return true;
+        };
+        if (v instanceof SemEffectDefer) {
+            return true;
+        };
+        return false;
+    })(unwrapSemTyped($3990));
+};
 var isAssocPrimOp = function (v) {
     if (v instanceof PureScript_Backend_Optimizer_Syntax.OpIntNum && v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpAdd) {
         return true;
@@ -2514,7 +2668,7 @@ var isAliasNeutral = function ($copy_v) {
     };
     return $tco_result;
 };
-var isAbs = function ($3859) {
+var isAbs = function ($3991) {
     return (function (v) {
         if (v instanceof Data_Maybe.Just && v.value0 instanceof PureScript_Backend_Optimizer_Syntax.Abs) {
             return true;
@@ -2529,15 +2683,15 @@ var isAbs = function ($3859) {
             return true;
         };
         return false;
-    })(syntaxOf($3859));
+    })(syntaxOf(untypedExpr($3991)));
 };
 var instantiateNeutralType = function (v) {
     return function (v1) {
         if (v1 instanceof PureScript_Backend_Optimizer_Syntax.Typed && v1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ForAll) {
             return bind1(Data_Array.uncons(v1.value0.value0))(function (v2) {
                 var rest = (function () {
-                    var $1777 = Data_Array["null"](v2.tail);
-                    if ($1777) {
+                    var $1895 = Data_Array["null"](v2.tail);
+                    if ($1895) {
                         return v1.value0.value1;
                     };
                     return new PureScript_Backend_Optimizer_CoreFn.ForAll(v2.tail, v1.value0.value1);
@@ -2719,8 +2873,8 @@ var instantiateForValueCall = function (v) {
                         if (pat instanceof PureScript_Backend_Optimizer_CoreFn.Row && act instanceof PureScript_Backend_Optimizer_CoreFn.Row) {
                             var s1 = foldl3(function (acc) {
                                 return function (v2) {
-                                    var $1886 = v2.value0.value0 === v2.value1.value0;
-                                    if ($1886) {
+                                    var $2004 = v2.value0.value0 === v2.value1.value0;
+                                    if ($2004) {
                                         return unifyType(v2.value0.value1)(v2.value1.value1)(acc);
                                     };
                                     return acc;
@@ -2874,7 +3028,7 @@ var hasEagerUnsafeEffect = /* #__PURE__ */ (function () {
             return PureScript_Backend_Optimizer_CoreFn.eqQualifiedIdent(v.value0)(unsafePerformEffectQual);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.App) {
-            return go(v.value0) || any(go)(v.value1);
+            return go(v.value0) || any3(go)(v.value1);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.UncurriedApp) {
             return go(v.value0) || any1(go)(v.value1);
@@ -2883,12 +3037,12 @@ var hasEagerUnsafeEffect = /* #__PURE__ */ (function () {
             return go(v.value2) || go(v.value3);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.LetRec) {
-            return any2(function ($3860) {
-                return go(Data_Tuple.snd($3860));
+            return any4(function ($3992) {
+                return go(Data_Tuple.snd($3992));
             })(v.value1) || go(v.value2);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-            return any3(function (v1) {
+            return any8(function (v1) {
                 return go(v1.value0) || go(v1.value1);
             })(v.value0) || go(v.value1);
         };
@@ -2905,20 +3059,20 @@ var hasEagerUnsafeEffect = /* #__PURE__ */ (function () {
             return go(v.value0);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.Update) {
-            return go(v.value0) || any4(function (v1) {
+            return go(v.value0) || any(function (v1) {
                 return go(v1.value1);
             })(v.value1);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.CtorSaturated) {
-            return any5(function ($3861) {
-                return go(Data_Tuple.snd($3861));
+            return any2(function ($3993) {
+                return go(Data_Tuple.snd($3993));
             })(v.value4);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.PrimOp) {
-            return any6(go)(v.value0);
+            return any9(go)(v.value0);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.Lit) {
-            return any7(go)(v.value0);
+            return any10(go)(v.value0);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.Abs) {
             return false;
@@ -2958,18 +3112,18 @@ var hasEagerUnsafeEffect = /* #__PURE__ */ (function () {
                 return go(v.value1.value3);
             };
             if (v.value1 instanceof RewriteDistBranchesLet) {
-                return any3(function (v1) {
+                return any8(function (v1) {
                     return go(v1.value0) || go(v1.value1);
                 })(v.value1.value2) || (go(v.value1.value3) || go(v.value1.value4));
             };
             if (v.value1 instanceof RewriteDistBranchesOp) {
-                return any3(function (v1) {
+                return any8(function (v1) {
                     return go(v1.value0) || go(v1.value1);
                 })(v.value1.value0) || go(v.value1.value1);
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2462, column 25 - line 2470, column 78): " + [ v.value1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2473, column 25 - line 2481, column 78): " + [ v.value1.constructor.name ]);
         };
-        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2460, column 8 - line 2470, column 78): " + [ v.constructor.name ]);
+        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2471, column 8 - line 2481, column 78): " + [ v.constructor.name ]);
     };
     return go;
 })();
@@ -2980,12 +3134,12 @@ var shouldInlineLet = function (level) {
             var v1 = analysisOf(b);
             var v2 = lookup(level)(v1.usages);
             if (v2 instanceof Data_Maybe.Nothing) {
-                return !(member(unsafePerformEffectQual)(v.deps) && hasEagerUnsafeEffect(a));
+                return !(member1(unsafePerformEffectQual)(v.deps) && hasEagerUnsafeEffect(a));
             };
             if (v2 instanceof Data_Maybe.Just) {
                 return eq14(v.complexity)(PureScript_Backend_Optimizer_Analysis.Trivial.value) || (eq15(v2.value0.captured)(PureScript_Backend_Optimizer_Analysis.CaptureNone.value) && v2.value0.total === 1 || (lessThanOrEq2(v2.value0.captured)(PureScript_Backend_Optimizer_Analysis.CaptureBranch.value) && (lessThanOrEq(v.complexity)(PureScript_Backend_Optimizer_Analysis.Deref.value) && v.size < 5) || (eq14(v.complexity)(PureScript_Backend_Optimizer_Analysis.Deref.value) && v2.value0.call === v2.value0.total || (eq14(v.complexity)(PureScript_Backend_Optimizer_Analysis.KnownSize.value) && v2.value0.total === 1 || (isAbs(a) && (v2.value0.total === 1 || (Data_Map_Internal.isEmpty(v.usages) || v.size < 16)) || isKnownEffect(a) && v2.value0.total === 1)))));
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2501, column 3 - line 2511, column 43): " + [ v2.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2512, column 3 - line 2522, column 43): " + [ v2.constructor.name ]);
         };
     };
 };
@@ -3000,8 +3154,8 @@ var guardFailOver = function (dictFoldable) {
                     };
                     return Data_Maybe.Nothing.value;
                 };
-                var v = findMap(function ($3862) {
-                    return toFail(f($3862));
+                var v = findMap(function ($3994) {
+                    return toFail(f($3994));
                 })(as);
                 if (v instanceof Data_Maybe.Just) {
                     return v.value0;
@@ -3009,7 +3163,7 @@ var guardFailOver = function (dictFoldable) {
                 if (v instanceof Data_Maybe.Nothing) {
                     return k(as);
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2812, column 3 - line 2814, column 20): " + [ v.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2823, column 3 - line 2825, column 20): " + [ v.constructor.name ]);
             };
         };
     };
@@ -3056,7 +3210,7 @@ var foldBackendExpr = function (foldSyntax) {
                         if (v.value1.value2 instanceof UnpackData) {
                             return foldSyntax(new PureScript_Backend_Optimizer_Syntax.Let(v.value1.value0, v.value1.value1, foldSyntax(new PureScript_Backend_Optimizer_Syntax.CtorSaturated(v.value1.value2.value0, v.value1.value2.value1, v.value1.value2.value2, v.value1.value2.value3, map14(map15(go))(v.value1.value2.value4))), go(v.value1.value3)));
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2742, column 11 - line 2750, column 117): " + [ v.value1.value2.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2753, column 11 - line 2761, column 117): " + [ v.value1.value2.constructor.name ]);
                     };
                     if (v.value1 instanceof RewriteDistBranchesLet) {
                         return foldSyntax(new PureScript_Backend_Optimizer_Syntax.Let(v.value1.value0, v.value1.value1, foldSyntax(new PureScript_Backend_Optimizer_Syntax.Branch(map16(map17(go))(v.value1.value2), go(v.value1.value3))), go(v.value1.value4)));
@@ -3081,12 +3235,12 @@ var foldBackendExpr = function (foldSyntax) {
                         if (v.value1.value2 instanceof DistPrimOp2R) {
                             return foldSyntax(new PureScript_Backend_Optimizer_Syntax.PrimOp(new PureScript_Backend_Optimizer_Syntax.Op2(v.value1.value2.value1, go(v.value1.value2.value0), branches$prime)));
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2755, column 11 - line 2767, column 63): " + [ v.value1.value2.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2766, column 11 - line 2778, column 63): " + [ v.value1.value2.constructor.name ]);
                     };
-                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2734, column 7 - line 2767, column 63): " + [ v.value1.constructor.name ]);
+                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2745, column 7 - line 2778, column 63): " + [ v.value1.constructor.name ]);
                 })());
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2730, column 8 - line 2767, column 63): " + [ v.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2741, column 8 - line 2778, column 63): " + [ v.constructor.name ]);
         };
         return go;
     };
@@ -3177,8 +3331,8 @@ var $lazy_makeLet = /* #__PURE__ */ $runtime_lazy("makeLet", "PureScript.Backend
             return isTrivialLit(v.value0);
         };
         if (v instanceof NeutData) {
-            return Data_Array.all(function ($3863) {
-                return isTrivialSem(Data_Tuple.snd($3863));
+            return Data_Array.all(function ($3995) {
+                return isTrivialSem(Data_Tuple.snd($3995));
             })(v.value4);
         };
         return false;
@@ -3188,8 +3342,8 @@ var $lazy_makeLet = /* #__PURE__ */ $runtime_lazy("makeLet", "PureScript.Backend
             return Data_Array.all(isTrivialSem)(v.value0);
         };
         if (v instanceof PureScript_Backend_Optimizer_CoreFn.LitRecord) {
-            return Data_Array.all(function ($3864) {
-                return isTrivialSem(PureScript_Backend_Optimizer_CoreFn.propValue($3864));
+            return Data_Array.all(function ($3996) {
+                return isTrivialSem(PureScript_Backend_Optimizer_CoreFn.propValue($3996));
             })(v.value0);
         };
         return true;
@@ -3212,8 +3366,8 @@ var $lazy_makeLet = /* #__PURE__ */ $runtime_lazy("makeLet", "PureScript.Backend
                 if (binding instanceof NeutLit && isTrivialLit(binding.value0)) {
                     return k(binding);
                 };
-                if (binding instanceof NeutData && Data_Array.all(function ($3865) {
-                    return isTrivialSem(Data_Tuple.snd($3865));
+                if (binding instanceof NeutData && Data_Array.all(function ($3997) {
+                    return isTrivialSem(Data_Tuple.snd($3997));
                 })(binding.value4)) {
                     return k(binding);
                 };
@@ -3348,7 +3502,7 @@ var evalPrimOpOrdNumber = function (op) {
 var evalPrimOpOrd = function (dictOrd) {
     var Eq0 = dictOrd.Eq0();
     var eq22 = Data_Eq.eq(Eq0);
-    var notEq4 = Data_Eq.notEq(Eq0);
+    var notEq5 = Data_Eq.notEq(Eq0);
     var greaterThan2 = Data_Ord.greaterThan(dictOrd);
     var greaterThanOrEq2 = Data_Ord.greaterThanOrEq(dictOrd);
     var lessThan2 = Data_Ord.lessThan(dictOrd);
@@ -3360,7 +3514,7 @@ var evalPrimOpOrd = function (dictOrd) {
                     return eq22(x)(y);
                 };
                 if (op instanceof PureScript_Backend_Optimizer_Syntax.OpNotEq) {
-                    return notEq4(x)(y);
+                    return notEq5(x)(y);
                 };
                 if (op instanceof PureScript_Backend_Optimizer_Syntax.OpGt) {
                     return greaterThan2(x)(y);
@@ -3579,39 +3733,39 @@ var evalPrimOpNumInt = function (op) {
                 };
                 throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 1361, column 1 - line 1361, column 105): " + [ op.constructor.name, x.constructor.name, y.constructor.name ]);
             };
-            var $2251 = deref(x);
-            if ($2251 instanceof NeutLit && $2251.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                var $2252 = deref(y);
-                if ($2252 instanceof NeutLit && $2252.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+            var $2369 = deref(x);
+            if ($2369 instanceof NeutLit && $2369.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                var $2370 = deref(y);
+                if ($2370 instanceof NeutLit && $2370.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
                     if (op instanceof PureScript_Backend_Optimizer_Syntax.OpAdd) {
-                        var res = $2251.value0.value0 + $2252.value0.value0 | 0;
-                        var $2254 = $2252.value0.value0 > 0 && res < $2251.value0.value0 || $2252.value0.value0 < 0 && res > $2251.value0.value0;
-                        if ($2254) {
+                        var res = $2369.value0.value0 + $2370.value0.value0 | 0;
+                        var $2372 = $2370.value0.value0 > 0 && res < $2369.value0.value0 || $2370.value0.value0 < 0 && res > $2369.value0.value0;
+                        if ($2372) {
                             return Data_Maybe.Nothing.value;
                         };
                         return new Data_Maybe.Just(liftInt(res));
                     };
                     if (op instanceof PureScript_Backend_Optimizer_Syntax.OpMultiply) {
-                        var res = $2251.value0.value0 * $2252.value0.value0 | 0;
-                        var $2255 = $2251.value0.value0 !== div(res)($2252.value0.value0);
-                        if ($2255) {
+                        var res = $2369.value0.value0 * $2370.value0.value0 | 0;
+                        var $2373 = $2369.value0.value0 !== div(res)($2370.value0.value0);
+                        if ($2373) {
                             return Data_Maybe.Nothing.value;
                         };
                         return new Data_Maybe.Just(liftInt(res));
                     };
                     if (op instanceof PureScript_Backend_Optimizer_Syntax.OpSubtract) {
-                        var res = $2251.value0.value0 - $2252.value0.value0 | 0;
-                        var $2256 = $2252.value0.value0 > 0 && res > $2251.value0.value0 || $2252.value0.value0 < 0 && res < $2251.value0.value0;
-                        if ($2256) {
+                        var res = $2369.value0.value0 - $2370.value0.value0 | 0;
+                        var $2374 = $2370.value0.value0 > 0 && res > $2369.value0.value0 || $2370.value0.value0 < 0 && res < $2369.value0.value0;
+                        if ($2374) {
                             return Data_Maybe.Nothing.value;
                         };
                         return new Data_Maybe.Just(liftInt(res));
                     };
                     if (op instanceof PureScript_Backend_Optimizer_Syntax.OpDivide) {
-                        return new Data_Maybe.Just(liftInt(div($2251.value0.value0)($2252.value0.value0)));
+                        return new Data_Maybe.Just(liftInt(div($2369.value0.value0)($2370.value0.value0)));
                     };
                     if (op instanceof PureScript_Backend_Optimizer_Syntax.OpMod) {
-                        return new Data_Maybe.Just(liftInt(mod($2251.value0.value0)($2252.value0.value0)));
+                        return new Data_Maybe.Just(liftInt(mod($2369.value0.value0)($2370.value0.value0)));
                     };
                     throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 1365, column 7 - line 1381, column 37): " + [ op.constructor.name ]);
                 };
@@ -3630,22 +3784,22 @@ var evalPrimOpNumNumber = function (op) {
                 };
                 throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 1347, column 1 - line 1347, column 108): " + [ op.constructor.name, x.constructor.name, y.constructor.name ]);
             };
-            var $2267 = deref(x);
-            if ($2267 instanceof NeutLit && $2267.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
-                var $2268 = deref(y);
-                if ($2268 instanceof NeutLit && $2268.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
+            var $2385 = deref(x);
+            if ($2385 instanceof NeutLit && $2385.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
+                var $2386 = deref(y);
+                if ($2386 instanceof NeutLit && $2386.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
                     return new Data_Maybe.Just(liftNumber((function () {
                         if (op instanceof PureScript_Backend_Optimizer_Syntax.OpAdd) {
-                            return $2267.value0.value0 + $2268.value0.value0;
+                            return $2385.value0.value0 + $2386.value0.value0;
                         };
                         if (op instanceof PureScript_Backend_Optimizer_Syntax.OpMultiply) {
-                            return $2267.value0.value0 * $2268.value0.value0;
+                            return $2385.value0.value0 * $2386.value0.value0;
                         };
                         if (op instanceof PureScript_Backend_Optimizer_Syntax.OpSubtract) {
-                            return $2267.value0.value0 - $2268.value0.value0;
+                            return $2385.value0.value0 - $2386.value0.value0;
                         };
                         if (op instanceof PureScript_Backend_Optimizer_Syntax.OpDivide) {
-                            return $2267.value0.value0 / $2268.value0.value0;
+                            return $2385.value0.value0 / $2386.value0.value0;
                         };
                         if (op instanceof PureScript_Backend_Optimizer_Syntax.OpMod) {
                             return 0.0;
@@ -3697,9 +3851,9 @@ var evalRef = function (v) {
                         }));
                     };
                     if (ref instanceof EvalExtern) {
-                        var $2286 = v.evalExternSpine(v)(ref.value0)(spine$prime);
-                        if ($2286 instanceof Data_Maybe.Just) {
-                            return $2286.value0;
+                        var $2404 = v.evalExternSpine(v)(ref.value0)(spine$prime);
+                        if ($2404 instanceof Data_Maybe.Just) {
+                            return $2404.value0;
                         };
                         return v1(true);
                     };
@@ -3728,52 +3882,52 @@ var evalPrimOp = function (env) {
                                             return new NeutFail(v16.value0);
                                         };
                                         return floatLet(v.value1)((function () {
-                                            var $3866 = PureScript_Backend_Optimizer_Syntax.Op1.create(v.value0);
-                                            return function ($3867) {
-                                                return NeutPrimOp.create($3866($3867));
+                                            var $3998 = PureScript_Backend_Optimizer_Syntax.Op1.create(v.value0);
+                                            return function ($3999) {
+                                                return NeutPrimOp.create($3998($3999));
                                             };
                                         })());
                                     };
                                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpNumberNegate) {
-                                        var $2298 = deref(v.value1);
-                                        if ($2298 instanceof NeutLit && $2298.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
-                                            return liftNumber($foreign.negateNumber($2298.value0.value0));
+                                        var $2416 = deref(v.value1);
+                                        if ($2416 instanceof NeutLit && $2416.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
+                                            return liftNumber($foreign.negateNumber($2416.value0.value0));
                                         };
                                         return v13(true);
                                     };
                                     return v13(true);
                                 };
                                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntNegate) {
-                                    var $2303 = deref(v.value1);
-                                    if ($2303 instanceof NeutLit && $2303.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                        return liftInt(-$2303.value0.value0 | 0);
+                                    var $2421 = deref(v.value1);
+                                    if ($2421 instanceof NeutLit && $2421.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                        return liftInt(-$2421.value0.value0 | 0);
                                     };
                                     return v11(true);
                                 };
                                 return v11(true);
                             };
                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpArrayLength) {
-                                var $2308 = deref(v.value1);
-                                if ($2308 instanceof NeutLit && $2308.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitArray) {
-                                    return liftInt(Data_Array.length($2308.value0.value0));
+                                var $2426 = deref(v.value1);
+                                if ($2426 instanceof NeutLit && $2426.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitArray) {
+                                    return liftInt(Data_Array.length($2426.value0.value0));
                                 };
                                 return v9(true);
                             };
                             return v9(true);
                         };
                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIsTag) {
-                            var $2313 = deref(v.value1);
-                            if ($2313 instanceof NeutData) {
-                                return liftBoolean(eq(v.value0.value0)($2313.value0));
+                            var $2431 = deref(v.value1);
+                            if ($2431 instanceof NeutData) {
+                                return liftBoolean(eq(v.value0.value0)($2431.value0));
                             };
                             return v7(true);
                         };
                         return v7(true);
                     };
                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitNot) {
-                        var $2322 = deref(v.value1);
-                        if ($2322 instanceof NeutLit && $2322.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                            return liftInt(~$2322.value0.value0);
+                        var $2440 = deref(v.value1);
+                        if ($2440 instanceof NeutLit && $2440.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                            return liftInt(~$2440.value0.value0);
                         };
                         return v5(true);
                     };
@@ -3788,9 +3942,9 @@ var evalPrimOp = function (env) {
                 return v3(true);
             };
             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanNot) {
-                var $2331 = deref(v.value1);
-                if ($2331 instanceof NeutLit && $2331.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
-                    return liftBoolean(!$2331.value0.value0);
+                var $2449 = deref(v.value1);
+                if ($2449 instanceof NeutLit && $2449.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
+                    return liftBoolean(!$2449.value0.value0);
                 };
                 return v1(true);
             };
@@ -3850,8 +4004,8 @@ var evalPrimOp = function (env) {
                                                                                                                         };
                                                                                                                         return floatLet(v.value1)(function (x$prime) {
                                                                                                                             return floatLet(v.value2)(function (y$prime) {
-                                                                                                                                var $2349 = isAssocPrimOp(v.value0);
-                                                                                                                                if ($2349) {
+                                                                                                                                var $2467 = isAssocPrimOp(v.value0);
+                                                                                                                                if ($2467) {
                                                                                                                                     return evalAssocOp(env)(new Data_Either.Right(v.value0))(x$prime)(y$prime);
                                                                                                                                 };
                                                                                                                                 return new NeutPrimOp(new PureScript_Backend_Optimizer_Syntax.Op2(v.value0, x$prime, y$prime));
@@ -3878,11 +4032,11 @@ var evalPrimOp = function (env) {
                                                                                                                 return v51(true);
                                                                                                             };
                                                                                                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpStringOrd) {
-                                                                                                                var $2362 = deref(v.value1);
-                                                                                                                if ($2362 instanceof NeutLit && $2362.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitString) {
-                                                                                                                    var $2363 = deref(v.value2);
-                                                                                                                    if ($2363 instanceof NeutLit && $2363.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitString) {
-                                                                                                                        return liftBoolean(evalPrimOpOrd1(v.value0.value0)($2362.value0.value0)($2363.value0.value0));
+                                                                                                                var $2480 = deref(v.value1);
+                                                                                                                if ($2480 instanceof NeutLit && $2480.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitString) {
+                                                                                                                    var $2481 = deref(v.value2);
+                                                                                                                    if ($2481 instanceof NeutLit && $2481.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitString) {
+                                                                                                                        return liftBoolean(evalPrimOpOrd1(v.value0.value0)($2480.value0.value0)($2481.value0.value0));
                                                                                                                     };
                                                                                                                     return v49(true);
                                                                                                                 };
@@ -3891,11 +4045,11 @@ var evalPrimOp = function (env) {
                                                                                                             return v49(true);
                                                                                                         };
                                                                                                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpNumberOrd) {
-                                                                                                            var $2370 = deref(v.value1);
-                                                                                                            if ($2370 instanceof NeutLit && $2370.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
-                                                                                                                var $2371 = deref(v.value2);
-                                                                                                                if ($2371 instanceof NeutLit && $2371.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
-                                                                                                                    return liftBoolean(evalPrimOpOrdNumber(v.value0.value0)($2370.value0.value0)($2371.value0.value0));
+                                                                                                            var $2488 = deref(v.value1);
+                                                                                                            if ($2488 instanceof NeutLit && $2488.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
+                                                                                                                var $2489 = deref(v.value2);
+                                                                                                                if ($2489 instanceof NeutLit && $2489.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber) {
+                                                                                                                    return liftBoolean(evalPrimOpOrdNumber(v.value0.value0)($2488.value0.value0)($2489.value0.value0));
                                                                                                                 };
                                                                                                                 return v47(true);
                                                                                                             };
@@ -3904,17 +4058,17 @@ var evalPrimOp = function (env) {
                                                                                                         return v47(true);
                                                                                                     };
                                                                                                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpNumberNum) {
-                                                                                                        var $2378 = evalPrimOpNumNumber(v.value0.value0)(v.value1)(v.value2);
-                                                                                                        if ($2378 instanceof Data_Maybe.Just) {
-                                                                                                            return $2378.value0;
+                                                                                                        var $2496 = evalPrimOpNumNumber(v.value0.value0)(v.value1)(v.value2);
+                                                                                                        if ($2496 instanceof Data_Maybe.Just) {
+                                                                                                            return $2496.value0;
                                                                                                         };
                                                                                                         return v45(true);
                                                                                                     };
                                                                                                     return v45(true);
                                                                                                 };
                                                                                                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpNumberNum && v.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpSubtract) {
-                                                                                                    var $2382 = deref(v.value1);
-                                                                                                    if ($2382 instanceof NeutLit && ($2382.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber && $2382.value0.value0 === 0.0)) {
+                                                                                                    var $2500 = deref(v.value1);
+                                                                                                    if ($2500 instanceof NeutLit && ($2500.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitNumber && $2500.value0.value0 === 0.0)) {
                                                                                                         return evalPrimOp(env)(new PureScript_Backend_Optimizer_Syntax.Op1(PureScript_Backend_Optimizer_Syntax.OpNumberNegate.value, v.value2));
                                                                                                     };
                                                                                                     return v43(true);
@@ -3922,11 +4076,11 @@ var evalPrimOp = function (env) {
                                                                                                 return v43(true);
                                                                                             };
                                                                                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntOrd) {
-                                                                                                var $2387 = deref(v.value1);
-                                                                                                if ($2387 instanceof NeutLit && $2387.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                                    var $2388 = deref(v.value2);
-                                                                                                    if ($2388 instanceof NeutLit && $2388.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                                        return liftBoolean(evalPrimOpOrd2(v.value0.value0)($2387.value0.value0)($2388.value0.value0));
+                                                                                                var $2505 = deref(v.value1);
+                                                                                                if ($2505 instanceof NeutLit && $2505.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                                    var $2506 = deref(v.value2);
+                                                                                                    if ($2506 instanceof NeutLit && $2506.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                                        return liftBoolean(evalPrimOpOrd2(v.value0.value0)($2505.value0.value0)($2506.value0.value0));
                                                                                                     };
                                                                                                     return v41(true);
                                                                                                 };
@@ -3935,17 +4089,17 @@ var evalPrimOp = function (env) {
                                                                                             return v41(true);
                                                                                         };
                                                                                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntNum) {
-                                                                                            var $2395 = evalPrimOpNumInt(v.value0.value0)(v.value1)(v.value2);
-                                                                                            if ($2395 instanceof Data_Maybe.Just) {
-                                                                                                return $2395.value0;
+                                                                                            var $2513 = evalPrimOpNumInt(v.value0.value0)(v.value1)(v.value2);
+                                                                                            if ($2513 instanceof Data_Maybe.Just) {
+                                                                                                return $2513.value0;
                                                                                             };
                                                                                             return v39(true);
                                                                                         };
                                                                                         return v39(true);
                                                                                     };
                                                                                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntNum && v.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpSubtract) {
-                                                                                        var $2399 = deref(v.value1);
-                                                                                        if ($2399 instanceof NeutLit && ($2399.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt && $2399.value0.value0 === 0)) {
+                                                                                        var $2517 = deref(v.value1);
+                                                                                        if ($2517 instanceof NeutLit && ($2517.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt && $2517.value0.value0 === 0)) {
                                                                                             return evalPrimOp(env)(new PureScript_Backend_Optimizer_Syntax.Op1(PureScript_Backend_Optimizer_Syntax.OpIntNegate.value, v.value2));
                                                                                         };
                                                                                         return v37(true);
@@ -3953,11 +4107,11 @@ var evalPrimOp = function (env) {
                                                                                     return v37(true);
                                                                                 };
                                                                                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitZeroFillShiftRight) {
-                                                                                    var $2404 = deref(v.value1);
-                                                                                    if ($2404 instanceof NeutLit && $2404.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                        var $2405 = deref(v.value2);
-                                                                                        if ($2405 instanceof NeutLit && $2405.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                            return liftInt($2404.value0.value0 >>> $2405.value0.value0 | 0);
+                                                                                    var $2522 = deref(v.value1);
+                                                                                    if ($2522 instanceof NeutLit && $2522.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                        var $2523 = deref(v.value2);
+                                                                                        if ($2523 instanceof NeutLit && $2523.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                            return liftInt($2522.value0.value0 >>> $2523.value0.value0 | 0 | 0);
                                                                                         };
                                                                                         return v35(true);
                                                                                     };
@@ -3966,11 +4120,11 @@ var evalPrimOp = function (env) {
                                                                                 return v35(true);
                                                                             };
                                                                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitXor) {
-                                                                                var $2411 = deref(v.value1);
-                                                                                if ($2411 instanceof NeutLit && $2411.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                    var $2412 = deref(v.value2);
-                                                                                    if ($2412 instanceof NeutLit && $2412.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                        return liftInt($2411.value0.value0 ^ $2412.value0.value0);
+                                                                                var $2529 = deref(v.value1);
+                                                                                if ($2529 instanceof NeutLit && $2529.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                    var $2530 = deref(v.value2);
+                                                                                    if ($2530 instanceof NeutLit && $2530.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                        return liftInt($2529.value0.value0 ^ $2530.value0.value0);
                                                                                     };
                                                                                     return v33(true);
                                                                                 };
@@ -3979,11 +4133,11 @@ var evalPrimOp = function (env) {
                                                                             return v33(true);
                                                                         };
                                                                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitShiftRight) {
-                                                                            var $2418 = deref(v.value1);
-                                                                            if ($2418 instanceof NeutLit && $2418.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                var $2419 = deref(v.value2);
-                                                                                if ($2419 instanceof NeutLit && $2419.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                    return liftInt($2418.value0.value0 >> $2419.value0.value0);
+                                                                            var $2536 = deref(v.value1);
+                                                                            if ($2536 instanceof NeutLit && $2536.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                var $2537 = deref(v.value2);
+                                                                                if ($2537 instanceof NeutLit && $2537.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                    return liftInt($2536.value0.value0 >> $2537.value0.value0);
                                                                                 };
                                                                                 return v31(true);
                                                                             };
@@ -3992,11 +4146,11 @@ var evalPrimOp = function (env) {
                                                                         return v31(true);
                                                                     };
                                                                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitShiftLeft) {
-                                                                        var $2425 = deref(v.value1);
-                                                                        if ($2425 instanceof NeutLit && $2425.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                            var $2426 = deref(v.value2);
-                                                                            if ($2426 instanceof NeutLit && $2426.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                                return liftInt($2425.value0.value0 << $2426.value0.value0);
+                                                                        var $2543 = deref(v.value1);
+                                                                        if ($2543 instanceof NeutLit && $2543.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                            var $2544 = deref(v.value2);
+                                                                            if ($2544 instanceof NeutLit && $2544.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                                return liftInt($2543.value0.value0 << $2544.value0.value0);
                                                                             };
                                                                             return v29(true);
                                                                         };
@@ -4005,11 +4159,11 @@ var evalPrimOp = function (env) {
                                                                     return v29(true);
                                                                 };
                                                                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitOr) {
-                                                                    var $2432 = deref(v.value1);
-                                                                    if ($2432 instanceof NeutLit && $2432.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                        var $2433 = deref(v.value2);
-                                                                        if ($2433 instanceof NeutLit && $2433.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                            return liftInt($2432.value0.value0 | $2433.value0.value0);
+                                                                    var $2550 = deref(v.value1);
+                                                                    if ($2550 instanceof NeutLit && $2550.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                        var $2551 = deref(v.value2);
+                                                                        if ($2551 instanceof NeutLit && $2551.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                            return liftInt($2550.value0.value0 | $2551.value0.value0);
                                                                         };
                                                                         return v27(true);
                                                                     };
@@ -4018,11 +4172,11 @@ var evalPrimOp = function (env) {
                                                                 return v27(true);
                                                             };
                                                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpIntBitAnd) {
-                                                                var $2439 = deref(v.value1);
-                                                                if ($2439 instanceof NeutLit && $2439.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                    var $2440 = deref(v.value2);
-                                                                    if ($2440 instanceof NeutLit && $2440.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
-                                                                        return liftInt($2439.value0.value0 & $2440.value0.value0);
+                                                                var $2557 = deref(v.value1);
+                                                                if ($2557 instanceof NeutLit && $2557.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                    var $2558 = deref(v.value2);
+                                                                    if ($2558 instanceof NeutLit && $2558.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitInt) {
+                                                                        return liftInt($2557.value0.value0 & $2558.value0.value0);
                                                                     };
                                                                     return v25(true);
                                                                 };
@@ -4031,11 +4185,11 @@ var evalPrimOp = function (env) {
                                                             return v25(true);
                                                         };
                                                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpCharOrd) {
-                                                            var $2446 = deref(v.value1);
-                                                            if ($2446 instanceof NeutLit && $2446.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitChar) {
-                                                                var $2447 = deref(v.value2);
-                                                                if ($2447 instanceof NeutLit && $2447.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitChar) {
-                                                                    return liftBoolean(evalPrimOpOrd3(v.value0.value0)($2446.value0.value0)($2447.value0.value0));
+                                                            var $2564 = deref(v.value1);
+                                                            if ($2564 instanceof NeutLit && $2564.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitChar) {
+                                                                var $2565 = deref(v.value2);
+                                                                if ($2565 instanceof NeutLit && $2565.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitChar) {
+                                                                    return liftBoolean(evalPrimOpOrd3(v.value0.value0)($2564.value0.value0)($2565.value0.value0));
                                                                 };
                                                                 return v23(true);
                                                             };
@@ -4044,11 +4198,11 @@ var evalPrimOp = function (env) {
                                                         return v23(true);
                                                     };
                                                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOrd) {
-                                                        var $2454 = deref(v.value1);
-                                                        if ($2454 instanceof NeutLit && $2454.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
-                                                            var $2455 = deref(v.value2);
-                                                            if ($2455 instanceof NeutLit && $2455.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
-                                                                return liftBoolean(evalPrimOpOrd4(v.value0.value0)($2454.value0.value0)($2455.value0.value0));
+                                                        var $2572 = deref(v.value1);
+                                                        if ($2572 instanceof NeutLit && $2572.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
+                                                            var $2573 = deref(v.value2);
+                                                            if ($2573 instanceof NeutLit && $2573.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
+                                                                return liftBoolean(evalPrimOpOrd4(v.value0.value0)($2572.value0.value0)($2573.value0.value0));
                                                             };
                                                             return v21(true);
                                                         };
@@ -4057,9 +4211,9 @@ var evalPrimOp = function (env) {
                                                     return v21(true);
                                                 };
                                                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOrd && v.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpEq) {
-                                                    var $2462 = deref(v.value2);
-                                                    if ($2462 instanceof NeutLit && $2462.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
-                                                        if ($2462.value0.value0) {
+                                                    var $2580 = deref(v.value2);
+                                                    if ($2580 instanceof NeutLit && $2580.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
+                                                        if ($2580.value0.value0) {
                                                             return v.value1;
                                                         };
                                                         return evalPrimOp(env)(new PureScript_Backend_Optimizer_Syntax.Op1(PureScript_Backend_Optimizer_Syntax.OpBooleanNot.value, v.value1));
@@ -4069,9 +4223,9 @@ var evalPrimOp = function (env) {
                                                 return v19(true);
                                             };
                                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOrd && v.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpEq) {
-                                                var $2468 = deref(v.value1);
-                                                if ($2468 instanceof NeutLit && $2468.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
-                                                    if ($2468.value0.value0) {
+                                                var $2586 = deref(v.value1);
+                                                if ($2586 instanceof NeutLit && $2586.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean) {
+                                                    if ($2586.value0.value0) {
                                                         return v.value2;
                                                     };
                                                     return evalPrimOp(env)(new PureScript_Backend_Optimizer_Syntax.Op1(PureScript_Backend_Optimizer_Syntax.OpBooleanNot.value, v.value2));
@@ -4081,8 +4235,8 @@ var evalPrimOp = function (env) {
                                             return v17(true);
                                         };
                                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOr) {
-                                            var $2474 = deref(v.value2);
-                                            if ($2474 instanceof NeutLit && ($2474.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2474.value0.value0)) {
+                                            var $2592 = deref(v.value2);
+                                            if ($2592 instanceof NeutLit && ($2592.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2592.value0.value0)) {
                                                 return v.value2;
                                             };
                                             return v15(true);
@@ -4090,8 +4244,8 @@ var evalPrimOp = function (env) {
                                         return v15(true);
                                     };
                                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOr) {
-                                        var $2478 = deref(v.value1);
-                                        if ($2478 instanceof NeutLit && ($2478.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2478.value0.value0)) {
+                                        var $2596 = deref(v.value1);
+                                        if ($2596 instanceof NeutLit && ($2596.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2596.value0.value0)) {
                                             return v.value1;
                                         };
                                         return v13(true);
@@ -4099,8 +4253,8 @@ var evalPrimOp = function (env) {
                                     return v13(true);
                                 };
                                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOr) {
-                                    var $2482 = deref(v.value2);
-                                    if ($2482 instanceof NeutLit && ($2482.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2482.value0.value0)) {
+                                    var $2600 = deref(v.value2);
+                                    if ($2600 instanceof NeutLit && ($2600.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2600.value0.value0)) {
                                         return v.value1;
                                     };
                                     return v11(true);
@@ -4108,8 +4262,8 @@ var evalPrimOp = function (env) {
                                 return v11(true);
                             };
                             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanOr) {
-                                var $2486 = deref(v.value1);
-                                if ($2486 instanceof NeutLit && ($2486.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2486.value0.value0)) {
+                                var $2604 = deref(v.value1);
+                                if ($2604 instanceof NeutLit && ($2604.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2604.value0.value0)) {
                                     return v.value2;
                                 };
                                 return v9(true);
@@ -4117,8 +4271,8 @@ var evalPrimOp = function (env) {
                             return v9(true);
                         };
                         if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanAnd) {
-                            var $2490 = deref(v.value2);
-                            if ($2490 instanceof NeutLit && ($2490.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2490.value0.value0)) {
+                            var $2608 = deref(v.value2);
+                            if ($2608 instanceof NeutLit && ($2608.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2608.value0.value0)) {
                                 return v.value1;
                             };
                             return v7(true);
@@ -4126,8 +4280,8 @@ var evalPrimOp = function (env) {
                         return v7(true);
                     };
                     if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanAnd) {
-                        var $2494 = deref(v.value1);
-                        if ($2494 instanceof NeutLit && ($2494.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2494.value0.value0)) {
+                        var $2612 = deref(v.value1);
+                        if ($2612 instanceof NeutLit && ($2612.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && $2612.value0.value0)) {
                             return v.value2;
                         };
                         return v5(true);
@@ -4135,8 +4289,8 @@ var evalPrimOp = function (env) {
                     return v5(true);
                 };
                 if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanAnd) {
-                    var $2498 = deref(v.value2);
-                    if ($2498 instanceof NeutLit && ($2498.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2498.value0.value0)) {
+                    var $2616 = deref(v.value2);
+                    if ($2616 instanceof NeutLit && ($2616.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2616.value0.value0)) {
                         return v.value2;
                     };
                     return v3(true);
@@ -4144,8 +4298,8 @@ var evalPrimOp = function (env) {
                 return v3(true);
             };
             if (v.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanAnd) {
-                var $2502 = deref(v.value1);
-                if ($2502 instanceof NeutLit && ($2502.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2502.value0.value0)) {
+                var $2620 = deref(v.value1);
+                if ($2620 instanceof NeutLit && ($2620.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitBoolean && !$2620.value0.value0)) {
                     return v.value1;
                 };
                 return v1(true);
@@ -4219,10 +4373,10 @@ var evalAssocOp = function ($copy_env) {
                         return new SemAssocOp(op1, Data_Array_NonEmpty["cons$prime"](v)([ v1 ]));
                     };
                     if (v instanceof SemAssocOp && v1 instanceof SemAssocOp) {
-                        var $2537 = eq17(op1)(v.value0);
-                        if ($2537) {
-                            var $2538 = eq17(v.value0)(v1.value0);
-                            if ($2538) {
+                        var $2655 = eq17(op1)(v.value0);
+                        if ($2655) {
+                            var $2656 = eq17(v.value0)(v1.value0);
+                            if ($2656) {
                                 var v3 = evalAssocOp$prime(env)(op1)(Data_Array_NonEmpty.last(v.value1))(Data_Array_NonEmpty.head(v1.value1));
                                 if (v3 instanceof SemAssocOp && eq17(v1.value0)(v3.value0)) {
                                     $tco_done = true;
@@ -4290,9 +4444,9 @@ var evalAccessor = function (env) {
                             };
                             if (v instanceof NeutData) {
                                 if (accessor instanceof PureScript_Backend_Optimizer_Syntax.GetCtorField) {
-                                    var $2580 = Data_Array.index(v.value4)(accessor.value5);
-                                    if ($2580 instanceof Data_Maybe.Just) {
-                                        return $2580.value0.value1;
+                                    var $2698 = Data_Array.index(v.value4)(accessor.value5);
+                                    if ($2698 instanceof Data_Maybe.Just) {
+                                        return $2698.value0.value1;
                                     };
                                     return v7(true);
                                 };
@@ -4302,9 +4456,9 @@ var evalAccessor = function (env) {
                         };
                         if (v instanceof NeutLit && v.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitArray) {
                             if (accessor instanceof PureScript_Backend_Optimizer_Syntax.GetIndex) {
-                                var $2597 = Data_Array.index(v.value0.value0)(accessor.value0);
-                                if ($2597 instanceof Data_Maybe.Just) {
-                                    return $2597.value0;
+                                var $2715 = Data_Array.index(v.value0.value0)(accessor.value0);
+                                if ($2715 instanceof Data_Maybe.Just) {
+                                    return $2715.value0;
                                 };
                                 return v5(true);
                             };
@@ -4331,11 +4485,11 @@ var evalAccessor = function (env) {
                 };
                 if (v instanceof NeutLit && v.value0 instanceof PureScript_Backend_Optimizer_CoreFn.LitRecord) {
                     if (accessor instanceof PureScript_Backend_Optimizer_Syntax.GetProp) {
-                        var $2617 = Data_Array.findMap(function (v2) {
+                        var $2735 = Data_Array.findMap(function (v2) {
                             return voidLeft(guard(v2.value0 === accessor.value0))(v2.value1);
                         })(v.value0.value0);
-                        if ($2617 instanceof Data_Maybe.Just) {
-                            return $2617.value0;
+                        if ($2735 instanceof Data_Maybe.Just) {
+                            return $2735.value0;
                         };
                         return v1(true);
                     };
@@ -4359,16 +4513,16 @@ var evalTypeApp = function (env) {
                 return new SemTypeApp(v1, v);
             };
             if (v instanceof SemTyped && v.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ForAll) {
-                var $2631 = Data_Array.uncons(v.value0.value0);
-                if ($2631 instanceof Data_Maybe.Just) {
+                var $2749 = Data_Array.uncons(v.value0.value0);
+                if ($2749 instanceof Data_Maybe.Just) {
                     var rest = (function () {
-                        var $2632 = Data_Array["null"]($2631.value0.tail);
-                        if ($2632) {
+                        var $2750 = Data_Array["null"]($2749.value0.tail);
+                        if ($2750) {
                             return v.value0.value1;
                         };
-                        return new PureScript_Backend_Optimizer_CoreFn.ForAll($2631.value0.tail, v.value0.value1);
+                        return new PureScript_Backend_Optimizer_CoreFn.ForAll($2749.value0.tail, v.value0.value1);
                     })();
-                    var instantiated = PureScript_Backend_Optimizer_TypeSubstitution.substitute(Data_Map_Internal.singleton($2631.value0.head)(v1))(rest);
+                    var instantiated = PureScript_Backend_Optimizer_TypeSubstitution.substitute(Data_Map_Internal.singleton($2749.value0.head)(v1))(rest);
                     return new SemTyped(instantiated, evalTypeApp(env)(v.value1)(v1));
                 };
                 return v2(true);
@@ -4378,11 +4532,11 @@ var evalTypeApp = function (env) {
     };
 };
 var countLeadingTypeApps = /* #__PURE__ */ (function () {
-    var $3868 = Data_Array.takeWhile(function ($3870) {
-        return !isNotTypeApp($3870);
+    var $4000 = Data_Array.takeWhile(function ($4002) {
+        return !isNotTypeApp($4002);
     });
-    return function ($3869) {
-        return Data_Array.length($3868($3869));
+    return function ($4001) {
+        return Data_Array.length($4000($4001));
     };
 })();
 var countForAllVars = function (v) {
@@ -4585,8 +4739,8 @@ var build = function (ctx) {
                                                                                 return buildDefault(ctx)(v);
                                                                             };
                                                                             if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
-                                                                                var $2733 = unwrapBackendExpr(v.value0);
-                                                                                if ($2733 instanceof ExprSyntax && $2733.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
+                                                                                var $2851 = unwrapBackendExpr(v.value0);
+                                                                                if ($2851 instanceof ExprSyntax && $2851.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
                                                                                     return v.value0;
                                                                                 };
                                                                                 return v35(true);
@@ -4594,12 +4748,12 @@ var build = function (ctx) {
                                                                             return v35(true);
                                                                         };
                                                                         if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectBind) {
-                                                                            var $2739 = unwrapBackendExpr(v.value3);
-                                                                            if ($2739 instanceof ExprSyntax && $2739.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectPure) {
-                                                                                var $2740 = unwrapBackendExpr($2739.value1.value0);
-                                                                                if ($2740 instanceof ExprSyntax && $2740.value1 instanceof PureScript_Backend_Optimizer_Syntax.Local) {
-                                                                                    var $2741 = eq10(v.value1)($2740.value1.value1);
-                                                                                    if ($2741) {
+                                                                            var $2857 = unwrapBackendExpr(v.value3);
+                                                                            if ($2857 instanceof ExprSyntax && $2857.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectPure) {
+                                                                                var $2858 = unwrapBackendExpr($2857.value1.value0);
+                                                                                if ($2858 instanceof ExprSyntax && $2858.value1 instanceof PureScript_Backend_Optimizer_Syntax.Local) {
+                                                                                    var $2859 = eq10(v.value1)($2858.value1.value1);
+                                                                                    if ($2859) {
                                                                                         return v.value2;
                                                                                     };
                                                                                     return v33(true);
@@ -4611,38 +4765,38 @@ var build = function (ctx) {
                                                                         return v33(true);
                                                                     };
                                                                     if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectBind) {
-                                                                        var $2754 = unwrapBackendExpr(v.value3);
-                                                                        if ($2754 instanceof ExprSyntax && $2754.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
-                                                                            return build(ctx)(new PureScript_Backend_Optimizer_Syntax.EffectBind(v.value0, v.value1, v.value2, $2754.value1.value0));
+                                                                        var $2872 = unwrapBackendExpr(v.value3);
+                                                                        if ($2872 instanceof ExprSyntax && $2872.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
+                                                                            return build(ctx)(new PureScript_Backend_Optimizer_Syntax.EffectBind(v.value0, v.value1, v.value2, $2872.value1.value0));
                                                                         };
                                                                         return v31(true);
                                                                     };
                                                                     return v31(true);
                                                                 };
                                                                 if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectBind) {
-                                                                    var $2763 = unwrapBackendExpr(v.value2);
-                                                                    if ($2763 instanceof ExprSyntax && $2763.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
-                                                                        return build(ctx)(new PureScript_Backend_Optimizer_Syntax.EffectBind(v.value0, v.value1, $2763.value1.value0, v.value3));
+                                                                    var $2881 = unwrapBackendExpr(v.value2);
+                                                                    if ($2881 instanceof ExprSyntax && $2881.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectDefer) {
+                                                                        return build(ctx)(new PureScript_Backend_Optimizer_Syntax.EffectBind(v.value0, v.value1, $2881.value1.value0, v.value3));
                                                                     };
                                                                     return v29(true);
                                                                 };
                                                                 return v29(true);
                                                             };
                                                             if (v instanceof PureScript_Backend_Optimizer_Syntax.EffectBind) {
-                                                                var $2772 = unwrapBackendExpr(v.value2);
-                                                                if ($2772 instanceof ExprSyntax && $2772.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectPure) {
-                                                                    return build(ctx)(new PureScript_Backend_Optimizer_Syntax.EffectDefer(build(ctx)(new PureScript_Backend_Optimizer_Syntax.Let(v.value0, v.value1, $2772.value1.value0, v.value3))));
+                                                                var $2890 = unwrapBackendExpr(v.value2);
+                                                                if ($2890 instanceof ExprSyntax && $2890.value1 instanceof PureScript_Backend_Optimizer_Syntax.EffectPure) {
+                                                                    return build(ctx)(new PureScript_Backend_Optimizer_Syntax.EffectDefer(build(ctx)(new PureScript_Backend_Optimizer_Syntax.Let(v.value0, v.value1, $2890.value1.value0, v.value3))));
                                                                 };
                                                                 return v27(true);
                                                             };
                                                             return v27(true);
                                                         };
                                                         if (v instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && v.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op2) {
-                                                            var $2781 = untypedExpr(v.value0.value2);
-                                                            if ($2781 instanceof ExprSyntax && $2781.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                                                                var $2782 = shouldDistributeBranchPrimOp2R(analysisOf(v.value0.value2))($2781.value1.value0)($2781.value1.value1)(v.value0.value1)(v.value0.value0);
-                                                                if ($2782 instanceof Data_Maybe.Just) {
-                                                                    return $2782.value0;
+                                                            var $2899 = untypedExpr(v.value0.value2);
+                                                            if ($2899 instanceof ExprSyntax && $2899.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                                                                var $2900 = shouldDistributeBranchPrimOp2R(analysisOf(v.value0.value2))($2899.value1.value0)($2899.value1.value1)(v.value0.value1)(v.value0.value0);
+                                                                if ($2900 instanceof Data_Maybe.Just) {
+                                                                    return $2900.value0;
                                                                 };
                                                                 return v25(true);
                                                             };
@@ -4651,11 +4805,11 @@ var build = function (ctx) {
                                                         return v25(true);
                                                     };
                                                     if (v instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && v.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op2) {
-                                                        var $2793 = untypedExpr(v.value0.value1);
-                                                        if ($2793 instanceof ExprSyntax && $2793.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                                                            var $2794 = shouldDistributeBranchPrimOp2L(analysisOf(v.value0.value1))($2793.value1.value0)($2793.value1.value1)(v.value0.value0)(v.value0.value2);
-                                                            if ($2794 instanceof Data_Maybe.Just) {
-                                                                return $2794.value0;
+                                                        var $2911 = untypedExpr(v.value0.value1);
+                                                        if ($2911 instanceof ExprSyntax && $2911.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                                                            var $2912 = shouldDistributeBranchPrimOp2L(analysisOf(v.value0.value1))($2911.value1.value0)($2911.value1.value1)(v.value0.value0)(v.value0.value2);
+                                                            if ($2912 instanceof Data_Maybe.Just) {
+                                                                return $2912.value0;
                                                             };
                                                             return v23(true);
                                                         };
@@ -4664,11 +4818,11 @@ var build = function (ctx) {
                                                     return v23(true);
                                                 };
                                                 if (v instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && v.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1) {
-                                                    var $2805 = untypedExpr(v.value0.value1);
-                                                    if ($2805 instanceof ExprSyntax && $2805.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                                                        var $2806 = shouldDistributeBranchPrimOp1(analysisOf(v.value0.value1))($2805.value1.value0)($2805.value1.value1)(v.value0.value0);
-                                                        if ($2806 instanceof Data_Maybe.Just) {
-                                                            return $2806.value0;
+                                                    var $2923 = untypedExpr(v.value0.value1);
+                                                    if ($2923 instanceof ExprSyntax && $2923.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                                                        var $2924 = shouldDistributeBranchPrimOp1(analysisOf(v.value0.value1))($2923.value1.value0)($2923.value1.value1)(v.value0.value0);
+                                                        if ($2924 instanceof Data_Maybe.Just) {
+                                                            return $2924.value0;
                                                         };
                                                         return v21(true);
                                                     };
@@ -4677,11 +4831,11 @@ var build = function (ctx) {
                                                 return v21(true);
                                             };
                                             if (v instanceof PureScript_Backend_Optimizer_Syntax.Accessor) {
-                                                var $2816 = untypedExpr(v.value0);
-                                                if ($2816 instanceof ExprSyntax && $2816.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                                                    var $2817 = shouldDistributeBranchAccessor(analysisOf(v.value0))($2816.value1.value0)($2816.value1.value1)(v.value1);
-                                                    if ($2817 instanceof Data_Maybe.Just) {
-                                                        return $2817.value0;
+                                                var $2934 = untypedExpr(v.value0);
+                                                if ($2934 instanceof ExprSyntax && $2934.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                                                    var $2935 = shouldDistributeBranchAccessor(analysisOf(v.value0))($2934.value1.value0)($2934.value1.value1)(v.value1);
+                                                    if ($2935 instanceof Data_Maybe.Just) {
+                                                        return $2935.value0;
                                                     };
                                                     return v19(true);
                                                 };
@@ -4690,11 +4844,11 @@ var build = function (ctx) {
                                             return v19(true);
                                         };
                                         if (v instanceof PureScript_Backend_Optimizer_Syntax.UncurriedApp) {
-                                            var $2826 = untypedExpr(v.value0);
-                                            if ($2826 instanceof ExprSyntax && $2826.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                                                var $2827 = shouldDistributeBranchUncurriedApps(analysisOf(v.value0))($2826.value1.value0)($2826.value1.value1)(v.value1);
-                                                if ($2827 instanceof Data_Maybe.Just) {
-                                                    return $2827.value0;
+                                            var $2944 = untypedExpr(v.value0);
+                                            if ($2944 instanceof ExprSyntax && $2944.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                                                var $2945 = shouldDistributeBranchUncurriedApps(analysisOf(v.value0))($2944.value1.value0)($2944.value1.value1)(v.value1);
+                                                if ($2945 instanceof Data_Maybe.Just) {
+                                                    return $2945.value0;
                                                 };
                                                 return v17(true);
                                             };
@@ -4703,11 +4857,11 @@ var build = function (ctx) {
                                         return v17(true);
                                     };
                                     if (v instanceof PureScript_Backend_Optimizer_Syntax.App) {
-                                        var $2836 = untypedExpr(v.value0);
-                                        if ($2836 instanceof ExprSyntax && $2836.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                                            var $2837 = shouldDistributeBranchApps(analysisOf(v.value0))($2836.value1.value0)($2836.value1.value1)(v.value1);
-                                            if ($2837 instanceof Data_Maybe.Just) {
-                                                return $2837.value0;
+                                        var $2954 = untypedExpr(v.value0);
+                                        if ($2954 instanceof ExprSyntax && $2954.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                                            var $2955 = shouldDistributeBranchApps(analysisOf(v.value0))($2954.value1.value0)($2954.value1.value1)(v.value1);
+                                            if ($2955 instanceof Data_Maybe.Just) {
+                                                return $2955.value0;
                                             };
                                             return v15(true);
                                         };
@@ -4716,63 +4870,63 @@ var build = function (ctx) {
                                     return v15(true);
                                 };
                                 if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-                                    var $2846 = shouldEtaReduce(v.value1)(v.value2)(v.value3);
-                                    if ($2846 instanceof Data_Maybe.Just) {
-                                        return $2846.value0;
+                                    var $2964 = shouldEtaReduce(v.value1)(v.value2)(v.value3);
+                                    if ($2964 instanceof Data_Maybe.Just) {
+                                        return $2964.value0;
                                     };
                                     return v13(true);
                                 };
                                 return v13(true);
                             };
                             if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-                                var $2853 = shouldDistributeBranches(v.value0)(v.value1)(v.value2)(v.value3);
-                                if ($2853 instanceof Data_Maybe.Just) {
-                                    return $2853.value0;
+                                var $2971 = shouldDistributeBranches(v.value0)(v.value1)(v.value2)(v.value3);
+                                if ($2971 instanceof Data_Maybe.Just) {
+                                    return $2971.value0;
                                 };
                                 return v11(true);
                             };
                             return v11(true);
                         };
                         if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-                            var $2860 = shouldUnpackArray(v.value0)(v.value1)(v.value2)(v.value3);
-                            if ($2860 instanceof Data_Maybe.Just) {
-                                return $2860.value0;
+                            var $2978 = shouldUnpackArray(v.value0)(v.value1)(v.value2)(v.value3);
+                            if ($2978 instanceof Data_Maybe.Just) {
+                                return $2978.value0;
                             };
                             return v9(true);
                         };
                         return v9(true);
                     };
                     if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-                        var $2867 = shouldUnpackCtor(v.value0)(v.value1)(v.value2)(v.value3);
-                        if ($2867 instanceof Data_Maybe.Just) {
-                            return $2867.value0;
+                        var $2985 = shouldUnpackCtor(v.value0)(v.value1)(v.value2)(v.value3);
+                        if ($2985 instanceof Data_Maybe.Just) {
+                            return $2985.value0;
                         };
                         return v7(true);
                     };
                     return v7(true);
                 };
                 if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-                    var $2874 = shouldUnpackUpdate(v.value0)(v.value1)(v.value2)(v.value3);
-                    if ($2874 instanceof Data_Maybe.Just) {
-                        return $2874.value0;
+                    var $2992 = shouldUnpackUpdate(v.value0)(v.value1)(v.value2)(v.value3);
+                    if ($2992 instanceof Data_Maybe.Just) {
+                        return $2992.value0;
                     };
                     return v5(true);
                 };
                 return v5(true);
             };
             if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-                var $2881 = shouldUnpackRecord(v.value0)(v.value1)(v.value2)(v.value3);
-                if ($2881 instanceof Data_Maybe.Just) {
-                    return $2881.value0;
+                var $2999 = shouldUnpackRecord(v.value0)(v.value1)(v.value2)(v.value3);
+                if ($2999 instanceof Data_Maybe.Just) {
+                    return $2999.value0;
                 };
                 return v3(true);
             };
             return v3(true);
         };
         if (v instanceof PureScript_Backend_Optimizer_Syntax.Let) {
-            var $2888 = shouldUncurryAbs(v.value0)(v.value1)(v.value2)(v.value3);
-            if ($2888 instanceof Data_Maybe.Just) {
-                return $2888.value0;
+            var $3006 = shouldUncurryAbs(v.value0)(v.value1)(v.value2)(v.value3);
+            if ($3006 instanceof Data_Maybe.Just) {
+                return $3006.value0;
             };
             return v1(true);
         };
@@ -4812,16 +4966,16 @@ var simplifyCondRedundantElse = function (ctx) {
                 if (Data_Boolean.otherwise) {
                     return Data_Maybe.Nothing.value;
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2265, column 1 - line 2265, column 89): " + [ ctx.constructor.name, v.constructor.name, def.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2276, column 1 - line 2276, column 89): " + [ ctx.constructor.name, v.constructor.name, def.constructor.name ]);
             };
-            var $2925 = untypedExpr(def);
-            if ($2925 instanceof ExprSyntax && $2925.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                var $2926 = Data_Array_NonEmpty.head($2925.value1.value0);
-                var $2927 = untypedExpr($2926.value0);
-                if ($2927 instanceof ExprSyntax && ($2927.value1 instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && ($2927.value1.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1 && $2927.value1.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanNot))) {
-                    var $2928 = eq21(v.value0)($2927.value1.value0.value1);
-                    if ($2928) {
-                        return new Data_Maybe.Just(buildBranchCond(ctx)(new PureScript_Backend_Optimizer_Syntax.Pair(v.value0, v.value1))($2926.value1));
+            var $3043 = untypedExpr(def);
+            if ($3043 instanceof ExprSyntax && $3043.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                var $3044 = Data_Array_NonEmpty.head($3043.value1.value0);
+                var $3045 = untypedExpr($3044.value0);
+                if ($3045 instanceof ExprSyntax && ($3045.value1 instanceof PureScript_Backend_Optimizer_Syntax.PrimOp && ($3045.value1.value0 instanceof PureScript_Backend_Optimizer_Syntax.Op1 && $3045.value1.value0.value0 instanceof PureScript_Backend_Optimizer_Syntax.OpBooleanNot))) {
+                    var $3046 = eq21(v.value0)($3045.value1.value0.value1);
+                    if ($3046) {
+                        return new Data_Maybe.Just(buildBranchCond(ctx)(new PureScript_Backend_Optimizer_Syntax.Pair(v.value0, v.value1))($3044.value1));
                     };
                     return v1(true);
                 };
@@ -4838,15 +4992,15 @@ var simplifyCondLiftAnd = function (ctx) {
                 if (Data_Boolean.otherwise) {
                     return Data_Maybe.Nothing.value;
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2265, column 1 - line 2265, column 89): " + [ ctx.constructor.name, v.constructor.name, def1.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2276, column 1 - line 2276, column 89): " + [ ctx.constructor.name, v.constructor.name, def1.constructor.name ]);
             };
-            var $2950 = untypedExpr(v.value1);
-            if ($2950 instanceof ExprSyntax && $2950.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
-                var $2951 = Data_Array_NonEmpty.toArray($2950.value1.value0);
-                if ($2951.length === 1) {
-                    var $2952 = eq21(def1)($2950.value1.value1);
-                    if ($2952) {
-                        return new Data_Maybe.Just(buildBranchCond(ctx)(new PureScript_Backend_Optimizer_Syntax.Pair(build(ctx)(new PureScript_Backend_Optimizer_Syntax.PrimOp(new PureScript_Backend_Optimizer_Syntax.Op2(PureScript_Backend_Optimizer_Syntax.OpBooleanAnd.value, v.value0, $2951[0].value0))), $2951[0].value1))(def1));
+            var $3068 = untypedExpr(v.value1);
+            if ($3068 instanceof ExprSyntax && $3068.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
+                var $3069 = Data_Array_NonEmpty.toArray($3068.value1.value0);
+                if ($3069.length === 1) {
+                    var $3070 = eq21(def1)($3068.value1.value1);
+                    if ($3070) {
+                        return new Data_Maybe.Just(buildBranchCond(ctx)(new PureScript_Backend_Optimizer_Syntax.Pair(build(ctx)(new PureScript_Backend_Optimizer_Syntax.PrimOp(new PureScript_Backend_Optimizer_Syntax.Op2(PureScript_Backend_Optimizer_Syntax.OpBooleanAnd.value, v.value0, $3069[0].value0))), $3069[0].value1))(def1));
                     };
                     return v1(true);
                 };
@@ -4867,34 +5021,34 @@ var buildBranchCond = function (ctx) {
                                 if (Data_Boolean.otherwise) {
                                     return build(ctx)(new PureScript_Backend_Optimizer_Syntax.Branch(Data_Array_NonEmpty.singleton(pair), def));
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2265, column 1 - line 2265, column 89): " + [ ctx.constructor.name, pair.constructor.name, def.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2276, column 1 - line 2276, column 89): " + [ ctx.constructor.name, pair.constructor.name, def.constructor.name ]);
                             };
                             if (def instanceof ExprSyntax && def.value1 instanceof PureScript_Backend_Optimizer_Syntax.Branch) {
                                 return build(ctx)(new PureScript_Backend_Optimizer_Syntax.Branch(Data_Array_NonEmpty.cons(pair)(def.value1.value0), def.value1.value1));
                             };
                             return v8(true);
                         };
-                        var $2976 = simplifyCondRedundantElse(ctx)(pair)(def);
-                        if ($2976 instanceof Data_Maybe.Just) {
-                            return $2976.value0;
+                        var $3094 = simplifyCondRedundantElse(ctx)(pair)(def);
+                        if ($3094 instanceof Data_Maybe.Just) {
+                            return $3094.value0;
                         };
                         return v6(true);
                     };
-                    var $2981 = simplifyCondLiftAnd(ctx)(pair)(def);
-                    if ($2981 instanceof Data_Maybe.Just) {
-                        return $2981.value0;
+                    var $3099 = simplifyCondLiftAnd(ctx)(pair)(def);
+                    if ($3099 instanceof Data_Maybe.Just) {
+                        return $3099.value0;
                     };
                     return v4(true);
                 };
-                var $2986 = simplifyCondBoolean(ctx)(pair)(def);
-                if ($2986 instanceof Data_Maybe.Just) {
-                    return $2986.value0;
+                var $3104 = simplifyCondBoolean(ctx)(pair)(def);
+                if ($3104 instanceof Data_Maybe.Just) {
+                    return $3104.value0;
                 };
                 return v2(true);
             };
-            var $2991 = simplifyCondIsTag(ctx)(pair)(def);
-            if ($2991 instanceof Data_Maybe.Just) {
-                return $2991.value0;
+            var $3109 = simplifyCondIsTag(ctx)(pair)(def);
+            if ($3109 instanceof Data_Maybe.Just) {
+                return $3109.value0;
             };
             return v(true);
         };
@@ -4911,9 +5065,15 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
             };
             if (v1 instanceof SemLet) {
                 var v2 = nextLevel(v);
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.Let(v1.value0, v2.value0, $lazy_quote(2030)(purely(v))(v1.value1), $lazy_quote(2030)(v2.value1)(v1.value2(new SemRef(new EvalLocal(v1.value0, v2.value0), [  ], Data_Lazy.defer(function (v3) {
+                var body = $lazy_quote(2030)(v2.value1)(v1.value2(new SemRef(new EvalLocal(v1.value0, v2.value0), [  ], Data_Lazy.defer(function (v3) {
                     return deref(v1.value1);
-                }))))));
+                }))));
+                var v3 = analysisOf(body);
+                var v4 = lookup(v2.value0)(v3.usages);
+                if (v4 instanceof Data_Maybe.Nothing && (isDeadEliminableSem(v1.value1) && (!v3.rewrite || !mentionsLevel(v2.value0)(body)))) {
+                    return build(v)(new PureScript_Backend_Optimizer_Syntax.Let(v1.value0, v2.value0, build(v)(PureScript_Backend_Optimizer_Syntax.PrimUndefined.value), body));
+                };
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.Let(v1.value0, v2.value0, $lazy_quote(2041)(purely(v))(v1.value1), body));
             };
             if (v1 instanceof SemLetRec) {
                 var v2 = nextLevel(v);
@@ -4923,27 +5083,27 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
                     }));
                 })(v1.value0);
                 return build(v)(new PureScript_Backend_Optimizer_Syntax.LetRec(v2.value0, map21(map22(function (b) {
-                    return $lazy_quote(2039)(purely(v2.value1))(b(neutBindings));
-                }))(v1.value0), $lazy_quote(2040)(v2.value1)(v1.value1(neutBindings))));
+                    return $lazy_quote(2050)(purely(v2.value1))(b(neutBindings));
+                }))(v1.value0), $lazy_quote(2051)(v2.value1)(v1.value1(neutBindings))));
             };
             if (v1 instanceof SemEffectBind) {
                 var ctx$prime = effectfully(v);
                 var v2 = nextLevel(ctx$prime);
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.EffectBind(v1.value0, v2.value0, $lazy_quote(2044)(ctx$prime)(v1.value1), $lazy_quote(2044)(v2.value1)(v1.value2(new NeutLocal(v1.value0, v2.value0)))));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.EffectBind(v1.value0, v2.value0, $lazy_quote(2055)(ctx$prime)(v1.value1), $lazy_quote(2055)(v2.value1)(v1.value2(new NeutLocal(v1.value0, v2.value0)))));
             };
             if (v1 instanceof SemEffectPure) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.EffectPure($lazy_quote(2046)(purely(v))(v1.value0)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.EffectPure($lazy_quote(2057)(purely(v))(v1.value0)));
             };
             if (v1 instanceof SemEffectDefer) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.EffectDefer($lazy_quote(2048)(effectfully(v))(v1.value0)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.EffectDefer($lazy_quote(2059)(effectfully(v))(v1.value0)));
             };
             if (v1 instanceof SemBranch) {
                 var ctx$prime = purely(v);
                 var quoteCond = function (v2) {
-                    return new PureScript_Backend_Optimizer_Syntax.Pair($lazy_quote(2051)(ctx$prime)(Data_Lazy.force(v2.value0)), $lazy_quote(2051)(v)(Data_Lazy.force(v2.value1)));
+                    return new PureScript_Backend_Optimizer_Syntax.Pair($lazy_quote(2062)(ctx$prime)(Data_Lazy.force(v2.value0)), $lazy_quote(2062)(v)(Data_Lazy.force(v2.value1)));
                 };
                 var branches$prime = map23(quoteCond)(v1.value0);
-                return foldr3(buildBranchCond(v))($lazy_quote(2053)(v)(Data_Lazy.force(v1.value1)))(branches$prime);
+                return foldr3(buildBranchCond(v))($lazy_quote(2064)(v)(Data_Lazy.force(v1.value1)))(branches$prime);
             };
             if (v1 instanceof SemRef) {
                 if (v1.value0 instanceof EvalExtern) {
@@ -4952,11 +5112,11 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
                 if (v1.value0 instanceof EvalLocal) {
                     return go(v)(neutralSpine(new NeutLocal(v1.value0.value0, v1.value0.value1))(v1.value1));
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2057, column 7 - line 2061, column 57): " + [ v1.value0.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2068, column 7 - line 2072, column 57): " + [ v1.value0.constructor.name ]);
             };
             if (v1 instanceof SemLam) {
                 var v2 = nextLevel(v);
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.Abs(Data_Array_NonEmpty.singleton(new Data_Tuple.Tuple(v1.value0, v2.value0)), $lazy_quote(2064)(purely(v2.value1))(v1.value1(new NeutLocal(v1.value0, v2.value0)))));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.Abs(Data_Array_NonEmpty.singleton(new Data_Tuple.Tuple(v1.value0, v2.value0)), $lazy_quote(2075)(purely(v2.value1))(v1.value1(new NeutLocal(v1.value0, v2.value0)))));
             };
             if (v1 instanceof SemMkFn) {
                 var loop = function ($copy_ctx$prime) {
@@ -4976,9 +5136,9 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
                                 };
                                 if (v2 instanceof MkFnApplied) {
                                     $tco_done = true;
-                                    return build(ctx$prime)(new PureScript_Backend_Optimizer_Syntax.UncurriedAbs(idents, $lazy_quote(2072)(purely(ctx$prime))(v2.value0)));
+                                    return build(ctx$prime)(new PureScript_Backend_Optimizer_Syntax.UncurriedAbs(idents, $lazy_quote(2083)(purely(ctx$prime))(v2.value0)));
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2067, column 28 - line 2072, column 72): " + [ v2.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2078, column 28 - line 2083, column 72): " + [ v2.constructor.name ]);
                             };
                             while (!$tco_done) {
                                 $tco_result = $tco_loop($tco_var_ctx$prime, $tco_var_idents, $copy_v2);
@@ -5007,9 +5167,9 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
                                 };
                                 if (v2 instanceof MkFnApplied) {
                                     $tco_done1 = true;
-                                    return build(ctx$prime)(new PureScript_Backend_Optimizer_Syntax.UncurriedEffectAbs(idents, $lazy_quote(2081)(purely(ctx$prime))(v2.value0)));
+                                    return build(ctx$prime)(new PureScript_Backend_Optimizer_Syntax.UncurriedEffectAbs(idents, $lazy_quote(2092)(purely(ctx$prime))(v2.value0)));
                                 };
-                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2076, column 28 - line 2081, column 78): " + [ v2.constructor.name ]);
+                                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2087, column 28 - line 2092, column 78): " + [ v2.constructor.name ]);
                             };
                             while (!$tco_done1) {
                                 $tco_result = $tco_loop($tco_var_ctx$prime, $tco_var_idents, $copy_v2);
@@ -5024,14 +5184,14 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
                 return PureScript_Backend_Optimizer_Utils.foldl1Array(function (a) {
                     return function (b) {
                         if (v1.value0 instanceof Data_Either.Left) {
-                            return build(v)(new PureScript_Backend_Optimizer_Syntax.App(build(v)(new PureScript_Backend_Optimizer_Syntax.Var(v1.value0.value0)), Data_Array_NonEmpty["cons$prime"](a)([ $lazy_quote(2087)(v)(b) ])));
+                            return build(v)(new PureScript_Backend_Optimizer_Syntax.App(build(v)(new PureScript_Backend_Optimizer_Syntax.Var(v1.value0.value0)), Data_Array_NonEmpty["cons$prime"](a)([ $lazy_quote(2098)(v)(b) ])));
                         };
                         if (v1.value0 instanceof Data_Either.Right) {
-                            return build(v)(new PureScript_Backend_Optimizer_Syntax.PrimOp(new PureScript_Backend_Optimizer_Syntax.Op2(v1.value0.value0, a, $lazy_quote(2089)(v)(b))));
+                            return build(v)(new PureScript_Backend_Optimizer_Syntax.PrimOp(new PureScript_Backend_Optimizer_Syntax.Op2(v1.value0.value0, a, $lazy_quote(2100)(v)(b))));
                         };
-                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2085, column 19 - line 2089, column 62): " + [ v1.value0.constructor.name ]);
+                        throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2096, column 19 - line 2100, column 62): " + [ v1.value0.constructor.name ]);
                     };
-                })($lazy_quote(2091)(v))(v1.value1);
+                })($lazy_quote(2102)(v))(v1.value1);
             };
             if (v1 instanceof NeutLocal) {
                 return build(v)(new PureScript_Backend_Optimizer_Syntax.Local(v1.value0, v1.value1));
@@ -5043,10 +5203,10 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
                 return buildStop(v)(v1.value0);
             };
             if (v1 instanceof NeutData) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.CtorSaturated(v1.value0, v1.value1, v1.value2, v1.value3, map24(map25($lazy_quote(2100)(v)))(v1.value4)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.CtorSaturated(v1.value0, v1.value1, v1.value2, v1.value3, map24(map25($lazy_quote(2111)(v)))(v1.value4)));
             };
             if (v1 instanceof NeutCtorDef) {
-                if (notEq2(v1.value0.value0)(new Data_Maybe.Just(v.currentModule))) {
+                if (notEq3(v1.value0.value0)(new Data_Maybe.Just(v.currentModule))) {
                     return build(v)(new PureScript_Backend_Optimizer_Syntax.Var(v1.value0));
                 };
                 if (Data_Boolean.otherwise) {
@@ -5055,40 +5215,40 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
             };
             if (v1 instanceof NeutUncurriedApp) {
                 var ctx$prime = purely(v);
-                var hd$prime = $lazy_quote(2110)(ctx$prime)(v1.value0);
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.UncurriedApp(hd$prime, map26($lazy_quote(2111)(ctx$prime))(v1.value1)));
+                var hd$prime = $lazy_quote(2121)(ctx$prime)(v1.value0);
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.UncurriedApp(hd$prime, map26($lazy_quote(2122)(ctx$prime))(v1.value1)));
             };
             if (v1 instanceof NeutUncurriedEffectApp) {
                 var ctx$prime = purely(v);
-                var hd$prime = $lazy_quote(2114)(ctx$prime)(v1.value0);
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.UncurriedEffectApp(hd$prime, map26($lazy_quote(2115)(ctx$prime))(v1.value1)));
+                var hd$prime = $lazy_quote(2125)(ctx$prime)(v1.value0);
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.UncurriedEffectApp(hd$prime, map26($lazy_quote(2126)(ctx$prime))(v1.value1)));
             };
             if (v1 instanceof NeutApp) {
                 var ctx$prime = purely(v);
-                var hd$prime = $lazy_quote(2118)(ctx$prime)(v1.value0);
-                var v2 = Data_Array_NonEmpty.fromArray(map26($lazy_quote(2119)(ctx$prime))(v1.value1));
+                var hd$prime = $lazy_quote(2129)(ctx$prime)(v1.value0);
+                var v2 = Data_Array_NonEmpty.fromArray(map26($lazy_quote(2130)(ctx$prime))(v1.value1));
                 if (v2 instanceof Data_Maybe.Nothing) {
                     return hd$prime;
                 };
                 if (v2 instanceof Data_Maybe.Just) {
                     return build(v)(new PureScript_Backend_Optimizer_Syntax.App(hd$prime, v2.value0));
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2119, column 7 - line 2123, column 35): " + [ v2.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2130, column 7 - line 2134, column 35): " + [ v2.constructor.name ]);
             };
             if (v1 instanceof NeutAccessor) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.Accessor($lazy_quote(2125)(v)(v1.value0), v1.value1));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.Accessor($lazy_quote(2136)(v)(v1.value0), v1.value1));
             };
             if (v1 instanceof NeutUpdate) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.Update($lazy_quote(2127)(v)(v1.value0), map27(map28($lazy_quote(2127)(v)))(v1.value1)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.Update($lazy_quote(2138)(v)(v1.value0), map27(map28($lazy_quote(2138)(v)))(v1.value1)));
             };
             if (v1 instanceof NeutLit) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.Lit(map29($lazy_quote(2129)(v))(v1.value0)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.Lit(map29($lazy_quote(2140)(v))(v1.value0)));
             };
             if (v1 instanceof NeutPrimOp) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.PrimOp(map30($lazy_quote(2131)(v))(v1.value0)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.PrimOp(map30($lazy_quote(2142)(v))(v1.value0)));
             };
             if (v1 instanceof NeutPrimEffect) {
-                return build(v)(new PureScript_Backend_Optimizer_Syntax.PrimEffect(map31($lazy_quote(2133)(purely(v)))(v1.value0)));
+                return build(v)(new PureScript_Backend_Optimizer_Syntax.PrimEffect(map31($lazy_quote(2144)(purely(v)))(v1.value0)));
             };
             if (v1 instanceof NeutPrimUndefined) {
                 return build(v)(PureScript_Backend_Optimizer_Syntax.PrimUndefined.value);
@@ -5096,7 +5256,7 @@ var $lazy_quote = /* #__PURE__ */ $runtime_lazy("quote", "PureScript.Backend.Opt
             if (v1 instanceof NeutFail) {
                 return build(v)(new PureScript_Backend_Optimizer_Syntax.Fail(v1.value0));
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2022, column 36 - line 2137, column 27): " + [ v1.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2022, column 36 - line 2148, column 27): " + [ v1.constructor.name ]);
         };
     };
     return go;
@@ -5135,8 +5295,8 @@ var evalApp = function (env) {
                             return;
                         };
                         if (v1 instanceof PureScript_Backend_Optimizer_CoreFn.ConstrainedType) {
-                            var $3098 = v < Data_Array.length(v1.value0);
-                            if ($3098) {
+                            var $3218 = v < Data_Array.length(v1.value0);
+                            if ($3218) {
                                 $tco_done = true;
                                 return new Data_Maybe.Just(new PureScript_Backend_Optimizer_CoreFn.ConstrainedType(Data_Array.drop(v)(v1.value0), v1.value1));
                             };
@@ -5145,8 +5305,8 @@ var evalApp = function (env) {
                             return;
                         };
                         if (v1 instanceof PureScript_Backend_Optimizer_CoreFn.Func) {
-                            var $3101 = v < Data_Array.length(v1.value0);
-                            if ($3101) {
+                            var $3221 = v < Data_Array.length(v1.value0);
+                            if ($3221) {
                                 $tco_done = true;
                                 return new Data_Maybe.Just(new PureScript_Backend_Optimizer_CoreFn.Func(Data_Array.drop(v)(v1.value0), v1.value1));
                             };
@@ -5258,11 +5418,12 @@ var evalMkFn = function (env) {
                 return new MkFnApplied(sem);
             };
             if (Data_Boolean.otherwise) {
-                if (sem instanceof SemLam) {
-                    return new MkFnNext(sem.value0, (function () {
-                        var $3871 = evalMkFn(env)(n - 1 | 0);
-                        return function ($3872) {
-                            return $3871(sem.value1($3872));
+                var v = unwrapSemTyped(sem);
+                if (v instanceof SemLam) {
+                    return new MkFnNext(v.value0, (function () {
+                        var $4003 = evalMkFn(env)(n - 1 | 0);
+                        return function ($4004) {
+                            return $4003(v.value1($4004));
                         };
                     })());
                 };
@@ -5271,7 +5432,7 @@ var evalMkFn = function (env) {
                     return evalMkFn(env$prime)(n - 1 | 0)(evalApp(env$prime)(sem)([ nextArg ]));
                 });
             };
-            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2770, column 1 - line 2770, column 68): " + [ env.constructor.name, n.constructor.name, sem.constructor.name ]);
+            throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2781, column 1 - line 2781, column 68): " + [ env.constructor.name, n.constructor.name, sem.constructor.name ]);
         };
     };
 };
@@ -5370,7 +5531,7 @@ var mkUncurriedAppRewrite = function (env) {
                         return go(Data_Array.snoc(acc)(arg))(n - 1 | 0);
                     });
                 };
-                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2786, column 3 - line 2790, column 42): " + [ acc.constructor.name, n.constructor.name ]);
+                throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2797, column 3 - line 2801, column 42): " + [ acc.constructor.name, n.constructor.name ]);
             };
         };
         return go([  ]);
@@ -5439,17 +5600,17 @@ var mkFnFromArgs = function (dictEval) {
                     return function (next) {
                         return function (env$prime) {
                             return new MkFnNext(v.value0, (function () {
-                                var $3873 = bindLocal(env$prime);
-                                return function ($3874) {
-                                    return next($3873(One.create($3874)));
+                                var $4005 = bindLocal(env$prime);
+                                return function ($4006) {
+                                    return next($4005(One.create($4006)));
                                 };
                             })());
                         };
                     };
                 })((function () {
-                    var $3875 = Data_Function.flip(eval4)(body);
-                    return function ($3876) {
-                        return MkFnApplied.create($3875($3876));
+                    var $4007 = Data_Function.flip(eval4)(body);
+                    return function ($4008) {
+                        return MkFnApplied.create($4007($4008));
                     };
                 })())(args)(env));
             };
@@ -5491,9 +5652,9 @@ var evalBackendSyntax = function (dictEval) {
                         return Partial_Unsafe.unsafeCrashWith("Unbound local at level " + show(unwrap3(v1.value1)));
                     };
                     if (v2 instanceof Data_Maybe.Just && v2.value0 instanceof Group) {
-                        var $3193 = bindFlipped(Data_Function.flip(lookup3)(v2.value0.value0))(v1.value0);
-                        if ($3193 instanceof Data_Maybe.Just) {
-                            return Data_Lazy.force($3193.value0);
+                        var $3313 = bindFlipped(Data_Function.flip(lookup3)(v2.value0.value0))(v1.value0);
+                        if ($3313 instanceof Data_Maybe.Just) {
+                            return Data_Lazy.force($3313.value0);
                         };
                         return v3(true);
                     };
@@ -5548,9 +5709,9 @@ var evalBackendSyntax = function (dictEval) {
                         return function (next) {
                             return function (env$prime) {
                                 return new SemLam(v2.value0, (function () {
-                                    var $3877 = bindLocal(env$prime);
-                                    return function ($3878) {
-                                        return next($3877(One.create($3878)));
+                                    var $4009 = bindLocal(env$prime);
+                                    return function ($4010) {
+                                        return next($4009(One.create($4010)));
                                     };
                                 })());
                             };
@@ -5558,10 +5719,10 @@ var evalBackendSyntax = function (dictEval) {
                     })(function (v2) {
                         return function (env$prime) {
                             return new SemLam(v2.value0, (function () {
-                                var $3879 = Data_Function.flip(eval5)(v1.value1);
-                                var $3880 = bindLocal(env$prime);
-                                return function ($3881) {
-                                    return $3879($3880(One.create($3881)));
+                                var $4011 = Data_Function.flip(eval5)(v1.value1);
+                                var $4012 = bindLocal(env$prime);
+                                return function ($4013) {
+                                    return $4011($4012(One.create($4013)));
                                 };
                             })());
                         };
@@ -5569,29 +5730,29 @@ var evalBackendSyntax = function (dictEval) {
                 };
                 if (v1 instanceof PureScript_Backend_Optimizer_Syntax.Let) {
                     return makeLet(v1.value0)(eval4(v)(v1.value2))((function () {
-                        var $3882 = Data_Function.flip(eval5)(v1.value3);
-                        var $3883 = bindLocal(v);
-                        return function ($3884) {
-                            return $3882($3883(One.create($3884)));
+                        var $4014 = Data_Function.flip(eval5)(v1.value3);
+                        var $4015 = bindLocal(v);
+                        return function ($4016) {
+                            return $4014($4015(One.create($4016)));
                         };
                     })());
                 };
                 if (v1 instanceof PureScript_Backend_Optimizer_Syntax.LetRec) {
                     var bindGroup = function (sem) {
-                        var $3885 = Data_Function.flip(eval5)(sem);
-                        var $3886 = bindLocal(v);
-                        return function ($3887) {
-                            return $3885($3886(Group.create($3887)));
+                        var $4017 = Data_Function.flip(eval5)(sem);
+                        var $4018 = bindLocal(v);
+                        return function ($4019) {
+                            return $4017($4018(Group.create($4019)));
                         };
                     };
                     return new SemLetRec(map35(map36(bindGroup))(v1.value1), bindGroup(v1.value2));
                 };
                 if (v1 instanceof PureScript_Backend_Optimizer_Syntax.EffectBind) {
                     return makeEffectBind(v1.value0)(eval4(v)(v1.value2))((function () {
-                        var $3888 = Data_Function.flip(eval5)(v1.value3);
-                        var $3889 = bindLocal(v);
-                        return function ($3890) {
-                            return $3888($3889(One.create($3890)));
+                        var $4020 = Data_Function.flip(eval5)(v1.value3);
+                        var $4021 = bindLocal(v);
+                        return function ($4022) {
+                            return $4020($4021(One.create($4022)));
                         };
                     })());
                 };
@@ -5678,10 +5839,10 @@ var $lazy_evalBackendExpr = /* #__PURE__ */ $runtime_lazy("evalBackendExpr", "Pu
                                             };
                                         };
                                     })((function () {
-                                        var $3891 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
-                                        var $3892 = bindLocal(env);
-                                        return function ($3893) {
-                                            return $3891($3892(One.create(NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitRecord.create($3893)))));
+                                        var $4023 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
+                                        var $4024 = bindLocal(env);
+                                        return function ($4025) {
+                                            return $4023($4024(One.create(NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitRecord.create($4025)))));
                                         };
                                     })())(v.value1.value2.value0)([  ]);
                                 };
@@ -5697,11 +5858,11 @@ var $lazy_evalBackendExpr = /* #__PURE__ */ $runtime_lazy("evalBackendExpr", "Pu
                                                 };
                                             };
                                         })((function () {
-                                            var $3894 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
-                                            var $3895 = bindLocal(env);
-                                            var $3896 = NeutUpdate.create(hd$prime);
-                                            return function ($3897) {
-                                                return $3894($3895(One.create($3896($3897))));
+                                            var $4026 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
+                                            var $4027 = bindLocal(env);
+                                            var $4028 = NeutUpdate.create(hd$prime);
+                                            return function ($4029) {
+                                                return $4026($4027(One.create($4028($4029))));
                                             };
                                         })())(v.value1.value2.value1)([  ]);
                                     });
@@ -5717,10 +5878,10 @@ var $lazy_evalBackendExpr = /* #__PURE__ */ $runtime_lazy("evalBackendExpr", "Pu
                                             };
                                         };
                                     })((function () {
-                                        var $3898 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
-                                        var $3899 = bindLocal(env);
-                                        return function ($3900) {
-                                            return $3898($3899(One.create(NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitArray.create($3900)))));
+                                        var $4030 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
+                                        var $4031 = bindLocal(env);
+                                        return function ($4032) {
+                                            return $4030($4031(One.create(NeutLit.create(PureScript_Backend_Optimizer_CoreFn.LitArray.create($4032)))));
                                         };
                                     })())(v.value1.value2.value0)([  ]);
                                 };
@@ -5735,11 +5896,11 @@ var $lazy_evalBackendExpr = /* #__PURE__ */ $runtime_lazy("evalBackendExpr", "Pu
                                             };
                                         };
                                     })((function () {
-                                        var $3901 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
-                                        var $3902 = bindLocal(env);
-                                        var $3903 = NeutData.create(v.value1.value2.value0)(v.value1.value2.value1)(v.value1.value2.value2)(v.value1.value2.value3);
-                                        return function ($3904) {
-                                            return $3901($3902(One.create($3903($3904))));
+                                        var $4033 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value3);
+                                        var $4034 = bindLocal(env);
+                                        var $4035 = NeutData.create(v.value1.value2.value0)(v.value1.value2.value1)(v.value1.value2.value2)(v.value1.value2.value3);
+                                        return function ($4036) {
+                                            return $4033($4034(One.create($4035($4036))));
                                         };
                                     })())(v.value1.value2.value4)([  ]);
                                 };
@@ -5749,10 +5910,10 @@ var $lazy_evalBackendExpr = /* #__PURE__ */ $runtime_lazy("evalBackendExpr", "Pu
                                 $tco_done = true;
                                 return rewriteBranches(function (val) {
                                     return makeLet(v.value1.value0)(val)((function () {
-                                        var $3905 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value4);
-                                        var $3906 = bindLocal(env);
-                                        return function ($3907) {
-                                            return $3905($3906(One.create($3907)));
+                                        var $4037 = Data_Function.flip($$eval($lazy_evalBackendExpr(0)))(v.value1.value4);
+                                        var $4038 = bindLocal(env);
+                                        return function ($4039) {
+                                            return $4037($4038(One.create($4039)));
                                         };
                                     })());
                                 })(evalBranches(env)(map45(evalPair($lazy_evalBackendExpr(0))(env))(v.value1.value2))(Data_Lazy.defer(function (v1) {
@@ -5771,24 +5932,24 @@ var $lazy_evalBackendExpr = /* #__PURE__ */ $runtime_lazy("evalBackendExpr", "Pu
                                         return Data_Function.flip(evalAccessor(env))(v.value1.value2.value0);
                                     };
                                     if (v.value1.value2 instanceof DistPrimOp1) {
-                                        var $3908 = evalPrimOp(env);
-                                        var $3909 = PureScript_Backend_Optimizer_Syntax.Op1.create(v.value1.value2.value0);
-                                        return function ($3910) {
-                                            return $3908($3909($3910));
+                                        var $4040 = evalPrimOp(env);
+                                        var $4041 = PureScript_Backend_Optimizer_Syntax.Op1.create(v.value1.value2.value0);
+                                        return function ($4042) {
+                                            return $4040($4041($4042));
                                         };
                                     };
                                     if (v.value1.value2 instanceof DistPrimOp2L) {
-                                        var $3911 = evalPrimOp(env);
-                                        var $3912 = Data_Function.flip(PureScript_Backend_Optimizer_Syntax.Op2.create(v.value1.value2.value0))($$eval($lazy_evalBackendExpr(0))(env)(v.value1.value2.value1));
-                                        return function ($3913) {
-                                            return $3911($3912($3913));
+                                        var $4043 = evalPrimOp(env);
+                                        var $4044 = Data_Function.flip(PureScript_Backend_Optimizer_Syntax.Op2.create(v.value1.value2.value0))($$eval($lazy_evalBackendExpr(0))(env)(v.value1.value2.value1));
+                                        return function ($4045) {
+                                            return $4043($4044($4045));
                                         };
                                     };
                                     if (v.value1.value2 instanceof DistPrimOp2R) {
-                                        var $3914 = evalPrimOp(env);
-                                        var $3915 = PureScript_Backend_Optimizer_Syntax.Op2.create(v.value1.value2.value1)($$eval($lazy_evalBackendExpr(0))(env)(v.value1.value2.value0));
-                                        return function ($3916) {
-                                            return $3914($3915($3916));
+                                        var $4046 = evalPrimOp(env);
+                                        var $4047 = PureScript_Backend_Optimizer_Syntax.Op2.create(v.value1.value2.value1)($$eval($lazy_evalBackendExpr(0))(env)(v.value1.value2.value0));
+                                        return function ($4048) {
+                                            return $4046($4047($4048));
                                         };
                                     };
                                     throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 504, column 20 - line 516, column 58): " + [ v.value1.value2.constructor.name ]);
@@ -5839,8 +6000,8 @@ var optimize = function (traceSteps) {
                             return function (e) {
                                 return function (expr) {
                                     var v1 = analysisOf(expr);
-                                    var $3324 = v1.size <= 2000;
-                                    if ($3324) {
+                                    var $3444 = v1.size <= 2000;
+                                    if ($3444) {
                                         return quote(c)(eval1(e)(expr));
                                     };
                                     if (expr instanceof ExprSyntax && expr.value1 instanceof PureScript_Backend_Optimizer_Syntax.Typed) {
@@ -5936,17 +6097,17 @@ var optimize = function (traceSteps) {
                                     if (expr instanceof ExprRewrite) {
                                         return quote(c)(eval1(e)(expr));
                                     };
-                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2644, column 9 - line 2720, column 34): " + [ expr.constructor.name ]);
+                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2655, column 9 - line 2731, column 34): " + [ expr.constructor.name ]);
                                 };
                             };
                         };
                         var goStep = function (n) {
                             return function (expr1) {
                                 if (n === 0) {
-                                    var name = foldMap3(function ($3917) {
+                                    var name = foldMap3(function ($4049) {
                                         return (function (v1) {
                                             return v1 + ".";
-                                        })(unwrap5($3917));
+                                        })(unwrap5($4049));
                                     })(v.value0) + v.value1;
                                     return Partial_Unsafe.unsafeCrashWith(name + ": Possible infinite optimization loop.");
                                 };
@@ -5956,11 +6117,11 @@ var optimize = function (traceSteps) {
                                         var v3 = analysisOf(expr2);
                                         return new Data_Tuple.Tuple(v3.rewrite, expr2);
                                     };
-                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2606, column 1 - line 2606, column 116): " + [ n.constructor.name, expr1.constructor.name ]);
+                                    throw new Error("Failed pattern match at PureScript.Backend.Optimizer.Semantics (line 2617, column 1 - line 2617, column 116): " + [ n.constructor.name, expr1.constructor.name ]);
                                 };
-                                var $3392 = analysisOf(expr1);
-                                var $3393 = $3392.size > 2000;
-                                if ($3393) {
+                                var $3512 = analysisOf(expr1);
+                                var $3513 = $3512.size > 2000;
+                                if ($3513) {
                                     var expr2 = optimizeChunk(ctx)(env)(expr1);
                                     return new Data_Tuple.Tuple(false, expr2);
                                 };
@@ -6073,13 +6234,13 @@ var shouldInstantiateForSpine = function (profile) {
                             };
                             return false;
                         };
-                        var valSpine = Data_Array.dropWhile(function ($3918) {
-                            return !isNotTypeApp($3918);
+                        var valSpine = Data_Array.dropWhile(function ($4050) {
+                            return !isNotTypeApp($4050);
                         })(tail);
-                        var $3426 = Data_Array.any(function ($3919) {
-                            return !isNotTypeApp($3919);
+                        var $3546 = Data_Array.any(function ($4051) {
+                            return !isNotTypeApp($4051);
                         })(valSpine);
-                        if ($3426) {
+                        if ($3546) {
                             return false;
                         };
                         var v1 = v.lookupDirective(new EvalExtern(qual))(v.directives);
@@ -6153,8 +6314,8 @@ var envForGroup = function (v) {
                     };
                     return v;
                 })();
-                var $3445 = Data_Array["null"](group);
-                if ($3445) {
+                var $3565 = Data_Array["null"](group);
+                if ($3565) {
                     return scopedEnv;
                 };
                 return addStop(scopedEnv)(ref)(acc);
@@ -6183,8 +6344,8 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                 if (v3.value1 instanceof ExternExpr && (v3.value1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Typed && v3.value1.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ForAll)) {
                                                     return Data_Maybe.Nothing.value;
                                                 };
-                                                if (v3.value1 instanceof ExternExpr && Data_Array.any(function ($3920) {
-                                                    return !isNotTypeApp($3920);
+                                                if (v3.value1 instanceof ExternExpr && Data_Array.any(function ($4052) {
+                                                    return !isNotTypeApp($4052);
                                                 })(v4)) {
                                                     return Data_Maybe.Nothing.value;
                                                 };
@@ -6236,21 +6397,21 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                         return Data_Maybe.Nothing.value;
                                                     };
                                                     if (v3.value1 instanceof ExternDict) {
-                                                        var $3488 = PureScript_Backend_Optimizer_CoreFn.findProp(v17[0].value0.value0)(v3.value1.value1);
-                                                        if ($3488 instanceof Data_Maybe.Just) {
+                                                        var $3608 = PureScript_Backend_Optimizer_CoreFn.findProp(v17[0].value0.value0)(v3.value1.value1);
+                                                        if ($3608 instanceof Data_Maybe.Just) {
                                                             var ref = new EvalExtern(v2);
                                                             var v19 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(new InlineProp(v17[0].value0.value0)));
                                                             if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineNever) {
                                                                 return new Data_Maybe.Just(neutralSpine(new NeutStop(v2))(v4));
                                                             };
                                                             if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineAlways) {
-                                                                return new Data_Maybe.Just(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3488.value0.value1));
+                                                                return new Data_Maybe.Just(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3608.value0.value1));
                                                             };
                                                             if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineArity) {
                                                                 return Data_Maybe.Nothing.value;
                                                             };
-                                                            if (shouldInlineExternAccessor(v2)($3488.value0.value0)($3488.value0.value1)(v17[0].value0)) {
-                                                                return new Data_Maybe.Just(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3488.value0.value1));
+                                                            if (shouldInlineExternAccessor(v2)($3608.value0.value0)($3608.value0.value1)(v17[0].value0)) {
+                                                                return new Data_Maybe.Just(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3608.value0.value1));
                                                             };
                                                             return Data_Maybe.Nothing.value;
                                                         };
@@ -6287,26 +6448,26 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                         return Data_Maybe.Nothing.value;
                                                     };
                                                     if (v3.value1 instanceof ExternDict) {
-                                                        var $3513 = PureScript_Backend_Optimizer_CoreFn.findProp(v17[0].value0.value0)(v3.value1.value1);
-                                                        if ($3513 instanceof Data_Maybe.Just) {
+                                                        var $3633 = PureScript_Backend_Optimizer_CoreFn.findProp(v17[0].value0.value0)(v3.value1.value1);
+                                                        if ($3633 instanceof Data_Maybe.Just) {
                                                             var ref = new EvalExtern(v2);
                                                             var v19 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(new InlineProp(v17[0].value0.value0)));
                                                             if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineNever) {
                                                                 return new Data_Maybe.Just(neutralSpine(new NeutStop(v2))(v4));
                                                             };
                                                             if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineAlways) {
-                                                                return new Data_Maybe.Just(evalApp(v1)(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3513.value0.value1))(v17[1].value0));
+                                                                return new Data_Maybe.Just(evalApp(v1)(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3633.value0.value1))(v17[1].value0));
                                                             };
                                                             if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineArity) {
                                                                 if (Data_Array.length(v17[1].value0) >= v19.value0.value0) {
-                                                                    return new Data_Maybe.Just(evalApp(v1)(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3513.value0.value1))(v17[1].value0));
+                                                                    return new Data_Maybe.Just(evalApp(v1)(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3633.value0.value1))(v17[1].value0));
                                                                 };
                                                                 if (Data_Boolean.otherwise) {
                                                                     return Data_Maybe.Nothing.value;
                                                                 };
                                                             };
-                                                            if (shouldInlineExternApp(v2)($3513.value0.value0)($3513.value0.value1)(v17[1].value0)) {
-                                                                return new Data_Maybe.Just(evalApp(v1)(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3513.value0.value1))(v17[1].value0));
+                                                            if (shouldInlineExternApp(v2)($3633.value0.value0)($3633.value0.value1)(v17[1].value0)) {
+                                                                return new Data_Maybe.Just(evalApp(v1)(eval2(envForGroup(v1)(ref)(new InlineProp(v17[0].value0.value0))(v3.value1.value0))($3633.value0.value1))(v17[1].value0));
                                                             };
                                                             return Data_Maybe.Nothing.value;
                                                         };
@@ -6409,8 +6570,8 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                         var v22 = function (v23) {
                                                             return Data_Maybe.Nothing.value;
                                                         };
-                                                        var $3613 = Data_Array.uncons(Data_Array.filter(isNotTypeApp)(v4));
-                                                        if ($3613 instanceof Data_Maybe.Just && $3613.value0.head instanceof ExternApp) {
+                                                        var $3733 = Data_Array.uncons(Data_Array.filter(isNotTypeApp)(v4));
+                                                        if ($3733 instanceof Data_Maybe.Just && $3733.value0.head instanceof ExternApp) {
                                                             if (v3.value1 instanceof ExternExpr) {
                                                                 var ref = new EvalExtern(v2);
                                                                 var v23 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(InlineRef.value));
@@ -6420,7 +6581,7 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                                 if (v23 instanceof Data_Maybe.Just && v23.value0 instanceof InlineAlways) {
                                                                     return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(InlineRef.value)(v3.value1.value0))(v3.value1.value1))(v4));
                                                                 };
-                                                                if (v23 instanceof Data_Maybe.Just && (v23.value0 instanceof InlineArity && Data_Array.length($3613.value0.head.value0) >= v23.value0.value0)) {
+                                                                if (v23 instanceof Data_Maybe.Just && (v23.value0 instanceof InlineArity && Data_Array.length($3733.value0.head.value0) >= v23.value0.value0)) {
                                                                     return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(InlineRef.value)(v3.value1.value0))(v3.value1.value1))(v4));
                                                                 };
                                                                 return Data_Maybe.Nothing.value;
@@ -6429,28 +6590,28 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                         };
                                                         return v22(true);
                                                     };
-                                                    var $3626 = Data_Array.uncons(Data_Array.filter(isNotTypeApp)(v4));
-                                                    if ($3626 instanceof Data_Maybe.Just && $3626.value0.head instanceof ExternApp) {
-                                                        var $3627 = Data_Array.uncons($3626.value0.tail);
-                                                        if ($3627 instanceof Data_Maybe.Just && ($3627.value0.head instanceof ExternAccessor && $3627.value0.head.value0 instanceof PureScript_Backend_Optimizer_Syntax.GetProp)) {
+                                                    var $3746 = Data_Array.uncons(Data_Array.filter(isNotTypeApp)(v4));
+                                                    if ($3746 instanceof Data_Maybe.Just && $3746.value0.head instanceof ExternApp) {
+                                                        var $3747 = Data_Array.uncons($3746.value0.tail);
+                                                        if ($3747 instanceof Data_Maybe.Just && ($3747.value0.head instanceof ExternAccessor && $3747.value0.head.value0 instanceof PureScript_Backend_Optimizer_Syntax.GetProp)) {
                                                             if (v3.value1 instanceof ExternExpr) {
                                                                 var ref = new EvalExtern(v2);
-                                                                var v21 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(new InlineSpineProp($3627.value0.head.value0.value0)));
+                                                                var v21 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(new InlineSpineProp($3747.value0.head.value0.value0)));
                                                                 if (v21 instanceof Data_Maybe.Just && v21.value0 instanceof InlineNever) {
                                                                     return new Data_Maybe.Just(neutralSpine(new NeutStop(v2))(v4));
                                                                 };
                                                                 if (v21 instanceof Data_Maybe.Just && v21.value0 instanceof InlineAlways) {
-                                                                    return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineSpineProp($3627.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
+                                                                    return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineSpineProp($3747.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
                                                                 };
                                                                 var v22 = function (v23) {
                                                                     return Data_Maybe.Nothing.value;
                                                                 };
                                                                 if (v21 instanceof Data_Maybe.Just && v21.value0 instanceof InlineArity) {
-                                                                    var $3633 = Data_Array.uncons($3627.value0.tail);
-                                                                    if ($3633 instanceof Data_Maybe.Just && $3633.value0.head instanceof ExternApp) {
-                                                                        var $3634 = Data_Array.length($3633.value0.head.value0) >= v21.value0.value0;
-                                                                        if ($3634) {
-                                                                            return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineSpineProp($3627.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
+                                                                    var $3753 = Data_Array.uncons($3747.value0.tail);
+                                                                    if ($3753 instanceof Data_Maybe.Just && $3753.value0.head instanceof ExternApp) {
+                                                                        var $3754 = Data_Array.length($3753.value0.head.value0) >= v21.value0.value0;
+                                                                        if ($3754) {
+                                                                            return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineSpineProp($3747.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
                                                                         };
                                                                         return v22(true);
                                                                     };
@@ -6464,17 +6625,17 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                     };
                                                     return v20(true);
                                                 };
-                                                var $3652 = Data_Array.uncons(Data_Array.filter(isNotTypeApp)(v4));
-                                                if ($3652 instanceof Data_Maybe.Just && ($3652.value0.head instanceof ExternAccessor && $3652.value0.head.value0 instanceof PureScript_Backend_Optimizer_Syntax.GetProp)) {
+                                                var $3772 = Data_Array.uncons(Data_Array.filter(isNotTypeApp)(v4));
+                                                if ($3772 instanceof Data_Maybe.Just && ($3772.value0.head instanceof ExternAccessor && $3772.value0.head.value0 instanceof PureScript_Backend_Optimizer_Syntax.GetProp)) {
                                                     if (v3.value1 instanceof ExternExpr) {
                                                         var ref = new EvalExtern(v2);
                                                         var dirs = v1.lookupDirective(ref)(v1.directives);
-                                                        var v19 = bind3(dirs)(lookup4(new InlineProp($3652.value0.head.value0.value0)));
+                                                        var v19 = bind3(dirs)(lookup4(new InlineProp($3772.value0.head.value0.value0)));
                                                         if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineNever) {
                                                             return new Data_Maybe.Just(neutralSpine(new NeutStop(v2))(v4));
                                                         };
                                                         if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineAlways) {
-                                                            return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3652.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
+                                                            return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3772.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
                                                         };
                                                         var v20 = function (v21) {
                                                             var v22 = bind3(dirs)(lookup4(InlineRef.value));
@@ -6484,11 +6645,11 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                             return Data_Maybe.Nothing.value;
                                                         };
                                                         if (v19 instanceof Data_Maybe.Just && v19.value0 instanceof InlineArity) {
-                                                            var $3660 = Data_Array.uncons($3652.value0.tail);
-                                                            if ($3660 instanceof Data_Maybe.Just && $3660.value0.head instanceof ExternApp) {
-                                                                var $3661 = Data_Array.length($3660.value0.head.value0) >= v19.value0.value0;
-                                                                if ($3661) {
-                                                                    return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3652.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
+                                                            var $3780 = Data_Array.uncons($3772.value0.tail);
+                                                            if ($3780 instanceof Data_Maybe.Just && $3780.value0.head instanceof ExternApp) {
+                                                                var $3781 = Data_Array.length($3780.value0.head.value0) >= v19.value0.value0;
+                                                                if ($3781) {
+                                                                    return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3772.value0.head.value0.value0))(v3.value1.value0))(v3.value1.value1))(v4));
                                                                 };
                                                                 return v20(true);
                                                             };
@@ -6500,25 +6661,25 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                         return Data_Maybe.Nothing.value;
                                                     };
                                                     if (v3.value1 instanceof ExternDict) {
-                                                        var $3670 = PureScript_Backend_Optimizer_CoreFn.findProp($3652.value0.head.value0.value0)(v3.value1.value1);
-                                                        if ($3670 instanceof Data_Maybe.Just) {
+                                                        var $3790 = PureScript_Backend_Optimizer_CoreFn.findProp($3772.value0.head.value0.value0)(v3.value1.value1);
+                                                        if ($3790 instanceof Data_Maybe.Just) {
                                                             var ref = new EvalExtern(v2);
-                                                            var v20 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(new InlineProp($3652.value0.head.value0.value0)));
+                                                            var v20 = bind3(v1.lookupDirective(ref)(v1.directives))(lookup4(new InlineProp($3772.value0.head.value0.value0)));
                                                             if (v20 instanceof Data_Maybe.Just && v20.value0 instanceof InlineNever) {
                                                                 return new Data_Maybe.Just(neutralSpine(new NeutStop(v2))(v4));
                                                             };
                                                             if (v20 instanceof Data_Maybe.Just && v20.value0 instanceof InlineAlways) {
-                                                                return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3652.value0.head.value0.value0))(v3.value1.value0))($3670.value0.value1))($3652.value0.tail));
+                                                                return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3772.value0.head.value0.value0))(v3.value1.value0))($3790.value0.value1))($3772.value0.tail));
                                                             };
                                                             var v21 = function (v22) {
                                                                 return Data_Maybe.Nothing.value;
                                                             };
                                                             if (v20 instanceof Data_Maybe.Just && v20.value0 instanceof InlineArity) {
-                                                                var $3675 = Data_Array.uncons($3652.value0.tail);
-                                                                if ($3675 instanceof Data_Maybe.Just && $3675.value0.head instanceof ExternApp) {
-                                                                    var $3676 = Data_Array.length($3675.value0.head.value0) >= v20.value0.value0;
-                                                                    if ($3676) {
-                                                                        return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3652.value0.head.value0.value0))(v3.value1.value0))($3670.value0.value1))($3652.value0.tail));
+                                                                var $3795 = Data_Array.uncons($3772.value0.tail);
+                                                                if ($3795 instanceof Data_Maybe.Just && $3795.value0.head instanceof ExternApp) {
+                                                                    var $3796 = Data_Array.length($3795.value0.head.value0) >= v20.value0.value0;
+                                                                    if ($3796) {
+                                                                        return new Data_Maybe.Just(evalSpine(v1)(eval2(envForGroup(v1)(ref)(new InlineProp($3772.value0.head.value0.value0))(v3.value1.value0))($3790.value0.value1))($3772.value0.tail));
                                                                     };
                                                                     return v21(true);
                                                                 };
@@ -6533,18 +6694,18 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                 return v18(true);
                                             };
                                             if (v instanceof Release && (v3.value1 instanceof ExternExpr && (v3.value1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Typed && v3.value1.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ForAll))) {
-                                                var $3699 = Data_Array.all(isNotTypeApp)(v4);
-                                                if ($3699) {
-                                                    var $3700 = Data_Array.uncons(v4);
-                                                    if ($3700 instanceof Data_Maybe.Just && $3700.value0.head instanceof ExternApp) {
-                                                        var $3701 = hasExplicitInlineForApp(Data_Array["null"](v3.value1.value0))((unwrap6(v3.value0)).size)(v1.lookupDirective(new EvalExtern(v2))(v1.directives))($3700.value0.head.value0)($3700.value0.tail);
-                                                        if ($3701) {
-                                                            var $3702 = instantiateForValueCall(v3.value1.value1)($3700.value0.head.value0);
-                                                            if ($3702 instanceof Data_Maybe.Just) {
+                                                var $3819 = Data_Array.all(isNotTypeApp)(v4);
+                                                if ($3819) {
+                                                    var $3820 = Data_Array.uncons(v4);
+                                                    if ($3820 instanceof Data_Maybe.Just && $3820.value0.head instanceof ExternApp) {
+                                                        var $3821 = hasExplicitInlineForApp(Data_Array["null"](v3.value1.value0))((unwrap6(v3.value0)).size)(v1.lookupDirective(new EvalExtern(v2))(v1.directives))($3820.value0.head.value0)($3820.value0.tail);
+                                                        if ($3821) {
+                                                            var $3822 = instantiateForValueCall(v3.value1.value1)($3820.value0.head.value0);
+                                                            if ($3822 instanceof Data_Maybe.Just) {
                                                                 $tco_var_v = Release.value;
                                                                 $tco_var_v1 = v1;
                                                                 $tco_var_v2 = v2;
-                                                                $tco_var_v3 = new Data_Tuple.Tuple(v3.value0, new ExternExpr(v3.value1.value0, $3702.value0));
+                                                                $tco_var_v3 = new Data_Tuple.Tuple(v3.value0, new ExternExpr(v3.value1.value0, $3822.value0));
                                                                 $copy_v4 = v4;
                                                                 return;
                                                             };
@@ -6564,17 +6725,17 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                             return v15(true);
                                         };
                                         if (v3.value1 instanceof ExternExpr) {
-                                            var $3721 = Data_Array.uncons(v4);
-                                            if ($3721 instanceof Data_Maybe.Just && $3721.value0.head instanceof ExternTypeApp) {
-                                                var $3722 = shouldInstantiateForSpine(v)(v1)(v2)(v3.value0)(v3.value1.value1)($3721.value0.tail);
-                                                if ($3722) {
-                                                    var $3723 = v1.instantiateNeutral($3721.value0.head.value0)(v3.value1.value1);
-                                                    if ($3723 instanceof Data_Maybe.Just) {
+                                            var $3841 = Data_Array.uncons(v4);
+                                            if ($3841 instanceof Data_Maybe.Just && $3841.value0.head instanceof ExternTypeApp) {
+                                                var $3842 = shouldInstantiateForSpine(v)(v1)(v2)(v3.value0)(v3.value1.value1)($3841.value0.tail);
+                                                if ($3842) {
+                                                    var $3843 = v1.instantiateNeutral($3841.value0.head.value0)(v3.value1.value1);
+                                                    if ($3843 instanceof Data_Maybe.Just) {
                                                         $tco_var_v = v;
                                                         $tco_var_v1 = v1;
                                                         $tco_var_v2 = v2;
-                                                        $tco_var_v3 = new Data_Tuple.Tuple(v3.value0, new ExternExpr(v3.value1.value0, $3723.value0));
-                                                        $copy_v4 = $3721.value0.tail;
+                                                        $tco_var_v3 = new Data_Tuple.Tuple(v3.value0, new ExternExpr(v3.value1.value0, $3843.value0));
+                                                        $copy_v4 = $3841.value0.tail;
                                                         return;
                                                     };
                                                     return v13(true);
@@ -6586,15 +6747,15 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                         return v13(true);
                                     };
                                     if (v3.value1 instanceof ExternExpr && (v3.value1.value1 instanceof PureScript_Backend_Optimizer_Syntax.Typed && v3.value1.value1.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ForAll)) {
-                                        var $3738 = Data_Array.uncons(v4);
-                                        if ($3738 instanceof Data_Maybe.Just && ($3738.value0.head instanceof ExternTypeApp && ($3738.value0.head.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ADT && $3738.value0.head.value0.value0 === "Prim.Type"))) {
-                                            var $3739 = countLeadingTypeApps(v4) > countForAllVars(v3.value1.value1);
-                                            if ($3739) {
+                                        var $3858 = Data_Array.uncons(v4);
+                                        if ($3858 instanceof Data_Maybe.Just && ($3858.value0.head instanceof ExternTypeApp && ($3858.value0.head.value0 instanceof PureScript_Backend_Optimizer_CoreFn.ADT && $3858.value0.head.value0.value0 === "Prim.Type"))) {
+                                            var $3859 = countLeadingTypeApps(v4) > countForAllVars(v3.value1.value1);
+                                            if ($3859) {
                                                 $tco_var_v = v;
                                                 $tco_var_v1 = v1;
                                                 $tco_var_v2 = v2;
                                                 $tco_var_v3 = new Data_Tuple.Tuple(v3.value0, new ExternExpr(v3.value1.value0, v3.value1.value1));
-                                                $copy_v4 = $3738.value0.tail;
+                                                $copy_v4 = $3858.value0.tail;
                                                 return;
                                             };
                                             return v11(true);
@@ -6604,21 +6765,21 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                     return v11(true);
                                 };
                                 if (v3.value1 instanceof ExternExpr) {
-                                    var $3760 = classAccessorField(v3.value1.value1);
-                                    if ($3760 instanceof Data_Maybe.Just) {
-                                        var $3761 = Data_Array.dropWhile(function ($3921) {
-                                            return !isNotTypeApp($3921);
+                                    var $3880 = classAccessorField(v3.value1.value1);
+                                    if ($3880 instanceof Data_Maybe.Just) {
+                                        var $3881 = Data_Array.dropWhile(function ($4053) {
+                                            return !isNotTypeApp($4053);
                                         })(v4);
-                                        if ($3761.length === 1 && $3761[0] instanceof ExternApp) {
-                                            var $3762 = Data_Array.uncons($3761[0].value0);
-                                            if ($3762 instanceof Data_Maybe.Just) {
-                                                var $3763 = knownInstanceDictionary($3762.value0.head);
-                                                if ($3763 instanceof Data_Maybe.Just) {
-                                                    var $3764 = notEq3(bind3(v1.lookupDirective(new EvalExtern(v2))(v1.directives))(lookup4(InlineRef.value)))(new Data_Maybe.Just(InlineNever.value));
-                                                    if ($3764) {
-                                                        var resolved = evalApp(v1)(eval2(envForGroup(v1)(new EvalExtern(v2))(InlineRef.value)(v3.value1.value0))(new PureScript_Backend_Optimizer_Syntax.Accessor($3763.value0, new PureScript_Backend_Optimizer_Syntax.GetProp($3760.value0))))($3762.value0.tail);
-                                                        var $3765 = memberResolved(resolved);
-                                                        if ($3765) {
+                                        if ($3881.length === 1 && $3881[0] instanceof ExternApp) {
+                                            var $3882 = Data_Array.uncons($3881[0].value0);
+                                            if ($3882 instanceof Data_Maybe.Just) {
+                                                var $3883 = knownInstanceDictionary($3882.value0.head);
+                                                if ($3883 instanceof Data_Maybe.Just) {
+                                                    var $3884 = notEq4(bind3(v1.lookupDirective(new EvalExtern(v2))(v1.directives))(lookup4(InlineRef.value)))(new Data_Maybe.Just(InlineNever.value));
+                                                    if ($3884) {
+                                                        var resolved = evalApp(v1)(eval2(envForGroup(v1)(new EvalExtern(v2))(InlineRef.value)(v3.value1.value0))(new PureScript_Backend_Optimizer_Syntax.Accessor($3883.value0, new PureScript_Backend_Optimizer_Syntax.GetProp($3880.value0))))($3882.value0.tail);
+                                                        var $3885 = memberResolved(resolved);
+                                                        if ($3885) {
                                                             $tco_done = true;
                                                             return new Data_Maybe.Just(resolved);
                                                         };
@@ -6638,16 +6799,16 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                 return v9(true);
                             };
                             if (v3.value1 instanceof ExternExpr) {
-                                var $3782 = isIdentityImplementation(v3.value1.value1);
-                                if ($3782) {
-                                    var $3783 = Data_Array.uncons(Data_Array.dropWhile(function ($3922) {
-                                        return !isNotTypeApp($3922);
+                                var $3902 = isIdentityImplementation(v3.value1.value1);
+                                if ($3902) {
+                                    var $3903 = Data_Array.uncons(Data_Array.dropWhile(function ($4054) {
+                                        return !isNotTypeApp($4054);
                                     })(v4));
-                                    if ($3783 instanceof Data_Maybe.Just && $3783.value0.head instanceof ExternApp) {
-                                        var $3784 = Data_Array.all(isNotTypeApp)($3783.value0.tail);
-                                        if ($3784) {
-                                            var $3785 = Data_Array.uncons($3783.value0.head.value0);
-                                            if ($3785 instanceof Data_Maybe.Just) {
+                                    if ($3903 instanceof Data_Maybe.Just && $3903.value0.head instanceof ExternApp) {
+                                        var $3904 = Data_Array.all(isNotTypeApp)($3903.value0.tail);
+                                        if ($3904) {
+                                            var $3905 = Data_Array.uncons($3903.value0.head.value0);
+                                            if ($3905 instanceof Data_Maybe.Just) {
                                                 var v8 = bind3(v1.lookupDirective(new EvalExtern(v2))(v1.directives))(lookup4(InlineRef.value));
                                                 if (v8 instanceof Data_Maybe.Just && v8.value0 instanceof InlineNever) {
                                                     $tco_done = true;
@@ -6658,14 +6819,14 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                                                     return Data_Maybe.Nothing.value;
                                                 };
                                                 var applied = (function () {
-                                                    var $3790 = Data_Array["null"]($3785.value0.tail);
-                                                    if ($3790) {
-                                                        return $3785.value0.head;
+                                                    var $3910 = Data_Array["null"]($3905.value0.tail);
+                                                    if ($3910) {
+                                                        return $3905.value0.head;
                                                     };
-                                                    return evalApp(v1)($3785.value0.head)($3785.value0.tail);
+                                                    return evalApp(v1)($3905.value0.head)($3905.value0.tail);
                                                 })();
                                                 $tco_done = true;
-                                                return new Data_Maybe.Just(evalSpine(v1)(applied)($3783.value0.tail));
+                                                return new Data_Maybe.Just(evalSpine(v1)(applied)($3903.value0.tail));
                                             };
                                             return v7(true);
                                         };
@@ -6678,10 +6839,10 @@ var evalExternFromImplWithProfile = function ($copy_v) {
                             return v7(true);
                         };
                         if (v3.value1 instanceof ExternExpr) {
-                            var $3807 = Data_Array.uncons(v4);
-                            if ($3807 instanceof Data_Maybe.Just && $3807.value0.head instanceof ExternTypeApp) {
-                                var $3808 = bind3(v1.lookupDirective(new EvalExtern(v2))(v1.directives))(lookup4(InlineRef.value));
-                                if ($3808 instanceof Data_Maybe.Just && $3808.value0 instanceof InlineNever) {
+                            var $3927 = Data_Array.uncons(v4);
+                            if ($3927 instanceof Data_Maybe.Just && $3927.value0.head instanceof ExternTypeApp) {
+                                var $3928 = bind3(v1.lookupDirective(new EvalExtern(v2))(v1.directives))(lookup4(InlineRef.value));
+                                if ($3928 instanceof Data_Maybe.Just && $3928.value0 instanceof InlineNever) {
                                     $tco_done = true;
                                     return new Data_Maybe.Just(neutralSpine(new NeutStop(v2))(v4));
                                 };

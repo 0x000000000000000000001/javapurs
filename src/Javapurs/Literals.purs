@@ -1,6 +1,6 @@
 -- | Scalar literals shared by ordinary translation and consuming workers.
 -- | The ownership path must preserve the same Object wrappers and IEEE values.
-module Javapurs.Literals (charLiteral, numberLiteral) where
+module Javapurs.Literals (charLiteral, intLiteral, numberLiteral) where
 
 import Prelude
 
@@ -11,6 +11,14 @@ import Javapurs.JavaAst (JavaExpr(..))
 -- JavaString delegates escaping to the common printer.
 charLiteral :: Char -> JavaExpr
 charLiteral = JavaString <<< CodeUnits.singleton
+
+-- Constant folding can yield an unsigned Int (for example -8 >>> 0). Narrow
+-- it just as Java's runtime Int operations do; the L keeps the source literal
+-- legal before the cast. In-range literals retain their usual representation.
+intLiteral :: Int -> String
+intLiteral value
+  | value < -2147483648 || value > 2147483647 = "((int) " <> show value <> "L)"
+  | otherwise = show value
 
 -- JavaScript show uses names that are not Java expressions for special Number
 -- values. Java constants preserve those values; -0.0 must also keep its sign.
