@@ -1,6 +1,6 @@
 # Inventaire des launchers de ports
 
-> **M51 — modèle actuel.** Les 48 ports standards ont maintenant le même
+> **M51 (modèle actuel).** Les 48 ports standards ont maintenant le même
 > launcher de 5 lignes, qui déduit le nom du port depuis le dossier. Les 7
 > dossiers auxiliaires sans launcher sont `argonaut-core`, `control`,
 > `js-bigints`, `js-uri`, `node-child-process`, `spec-discovery` et

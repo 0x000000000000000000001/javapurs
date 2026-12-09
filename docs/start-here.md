@@ -7,7 +7,7 @@ au changement. La [carte du code](code-map.md) indique le module responsable.
 
 - **Pour utiliser ou reconstruire le binaire natif autonome** (`bin/javapurs-native`,
   qui embarque [mu](https://github.com/0x000000000000000000001/mu), PBO et le
-  générateur Java — zéro Node.js, zéro `purs` requis pour compiler des
+  générateur Java ; zéro Node.js, zéro `purs` requis pour compiler des
   applications) : [`gopurs`](https://github.com/0x000000000000000000001/gopurs),
   Go et un **JDK complet 17+** (`bash tools/build-native.sh`).
 - **Pour l'hôte Node.js optionnel (`JAVAPURS_JS=1`) et les suites de tests du dépôt** :

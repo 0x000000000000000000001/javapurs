@@ -1,9 +1,9 @@
 > Archive du TODO à l'ouverture du [plan v5](plan-v5.md), le 21 octobre 2026.
 > Le plan v4 est clôturé à 100/100.
 
-# Javapurs — plan v4 : consolidation et lisibilité
+# Javapurs, plan v4 : consolidation et lisibilité
 
-Plan v4 — dernière mise à jour : **21 octobre 2026**.
+Plan v4, dernière mise à jour : **21 octobre 2026**.
 
 Objectif : réduire la dette de compréhension du compilateur, du runtime Java,
 du harnais de tests et des ports, **sans changement de comportement**. Le code
@@ -21,7 +21,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
 
 ## Avancement
 
-**100 / 100 points validés — 100 % — 5 lots terminés sur 5.**
+**100 / 100 points validés (100 %, 5 lots terminés sur 5).**
 
 ### État de départ vérifié
 
@@ -51,7 +51,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
 
 ## Lots
 
-- [x] **M41 — 10 points — Baseline, cartographie et garde-fous.**
+- [x] **M41 (10 points) : Baseline, cartographie et garde-fous.**
   - Cartographier le pipeline compilateur → TAST → PBO → Java, les points
     d’entrée des tests, les profils de ports et les sorties générées.
   - Produire `docs/code-map.md` : rôle de chaque module, flux de données,
@@ -60,14 +60,14 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     `TODO`/`FIXME`, cas spéciaux du harnais, liens et anchors documentaires.
   - Établir une baseline reproductible des suites ciblées et conserver les logs
     dans le dossier de preuves du plan.
-  - **Clôture — 21 octobre 2026 :** `docs/code-map.md` couvre le pipeline, les
+  - **Clôture (21 octobre 2026) :** `docs/code-map.md` couvre le pipeline, les
     modules, le harnais, les ports et les artefacts. La baseline relève
     5 355 lignes PureScript, 139 fichiers Java FFI (8 643 lignes), 49 ports,
     30 suites, 3 marqueurs `TODO` et les validations M32 70/70 + 27/27. Dix
     points de friction sont priorisés vers M42–M45. Aucun code exécutable n’a
     été modifié. Voir [Validation M41](testing.md#validation-m01).
 
-- [x] **M42 — 25 points — Compilateur : expliciter les cas spéciaux.**
+- [x] **M42 (25 points) : Compilateur (expliciter les cas spéciaux).**
   - Supprimer le marqueur `null /* TODO: PrimUndefined */` et le test de chaîne
     associé dans `Javapurs.Raw` ; représenter le cas par un nœud ou un sentinel
     Java nommé, avec sa règle de sérialisation documentée.
@@ -78,7 +78,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     sans modifier les décisions d’optimisation ni le format de sortie.
   - Ajouter ou renforcer les tests ciblés des représentations concernées
     (`undefined`, records, tableaux, sorties Java).
-  - **Clôture — 21 octobre 2026 :** `JavaUndefined` est un nœud structurel de
+  - **Clôture (21 octobre 2026) :** `JavaUndefined` est un nœud structurel de
     `JavaAst` (rendu `null`), utilisé par `PrimUndefined`. `Raw` ne reconnaît
     plus de commentaire `TODO` et n’importe plus `Maybe` inutilement. Les
     responsabilités de `CodeGen.Expr`, `Printer.Body`, `Chunk` et
@@ -87,7 +87,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     `codegen`, `driver` et `typed-records` verts. Voir
     [Validation M42](testing.md#validation-m02).
 
-- [x] **M43 — 20 points — Runtime et FFI : contrats communs.**
+- [x] **M43 (20 points) : Runtime et FFI (contrats communs).**
   - Inventorier les conventions Java partagées : `undefined`/`Nullable`,
     Buffers, événements, streams, erreurs et fermeture des ressources.
   - Regrouper les helpers répétés ou documenter pourquoi un port doit rester
@@ -96,7 +96,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
   - Uniformiser les noms et la documentation des surfaces FFI réellement
     implémentées, y compris les limites `spawn`/`stdio`/IPC.
   - Ajouter un test de non-régression ciblé par helper partagé déplacé.
-  - **Clôture — 21 octobre 2026 :** `docs/ffi-runtime.md` documente les
+  - **Clôture (21 octobre 2026) :** `docs/ffi-runtime.md` documente les
     contrats partagés (absence, Buffers, événements, streams, FS async,
     Net/HTTP, ChildProcess) et justifie des helpers locaux aux ports lorsque
     l’ABI `__M$...` l’impose. Les stubs `node-child-process` nomment l’API et
@@ -104,7 +104,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     `spawnArgs` sont réels. EventEmitter, Streams, FS, Net, HTTP et Child sont
     verts. Voir [Validation M43](testing.md#validation-m03).
 
-- [x] **M44 — 25 points — Harnais de tests compréhensible.**
+- [x] **M44 (25 points) : Harnais de tests compréhensible.**
   - Découper `test/test-tools.mjs` par responsabilité (fixtures, assertions,
     inventaire) et rendre `tools/port-test-runner.mjs` piloté par données.
   - Réduire les cas spéciaux `Spec`, `SpecOnly`, `SpecFull` et les branches de
@@ -113,7 +113,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     sur sortie vide) dans un module lisible et documenté.
   - Rendre les logs d’échec actionnables : phase, commande, cwd, code, extrait
     de sortie et chemin du workspace conservé.
-  - **Clôture — 21 octobre 2026 :** `tools/port-profiles.mjs` sépare les données
+  - **Clôture (21 octobre 2026) :** `tools/port-profiles.mjs` sépare les données
     de profils du runner et introduit `assertion` (`spec`/`ok`) à la place des
     listes de wrappers. `test/test-tools.mjs` (551 lignes) délègue la
     construction du sandbox à `test/support/tool-fixtures.mjs` (150 lignes).
@@ -121,7 +121,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     couverture : **27 tests**, **70 checks**, cinq sondes. Voir
     [Validation M44](testing.md#validation-m04).
 
-- [x] **M45 — 20 points — Documentation, hygiène et clôture.**
+- [x] **M45 (20 points) : Documentation, hygiène et clôture.**
   - Garder une page « démarrer et valider » courte pour les contributeurs ;
     déplacer les récits de validation historiques hors du guide opérationnel,
     en conservant les anchors référencés ou des redirections.
@@ -131,7 +131,7 @@ workspace parent : `javapurs/` désigne ce dépôt, les ports sont les dossiers
     un lot, un propriétaire et une condition de clôture.
   - Exécuter la clôture complète ciblée et consigner les preuves datées dans le
     registre.
-  - **Clôture — 21 octobre 2026 :** [Démarrer et valider](start-here.md)
+  - **Clôture (21 octobre 2026) :** [Démarrer et valider](start-here.md)
     est la page courte de reprise. Les récits M01–M32 sont déplacés dans
     [l’historique](validation-history.md), avec les ancres
     `testing.md#validation-mXX` conservées ; les lots v4 sont renumérotés
@@ -172,7 +172,7 @@ Chaque clôture ajoute une section `Validation Mxx` dans
 les limites et les chemins de preuve. Les validations du plan v3 restent
 accessibles via [docs/plan-v3.md](plan-v3.md).
 
-## Baseline M41 — 21 octobre 2026
+## Baseline M41 (21 octobre 2026)
 
 Mesures statiques, reproductibles avec `wc`, `find` et `grep` :
 

@@ -1,9 +1,9 @@
 > Archive du TODO à l'ouverture du [plan v6](plan-v6.md), le 21 octobre 2026.
 > Le plan v5 est clôturé à 100/100.
 
-# Javapurs — plan v5 : ports, fixtures et frontières
+# Javapurs, plan v5 : ports, fixtures et frontières
 
-Plan v5 — dernière mise à jour : **21 octobre 2026**.
+Plan v5, dernière mise à jour : **21 octobre 2026**.
 
 Objectif : finir le cleanup structurel après le plan v4. Le compilateur, le
 harnais et les docs sont désormais lisibles ; les points restants sont
@@ -16,7 +16,7 @@ validations historiques restent dans [plan v3](plan-v3.md) et
 
 ## Avancement
 
-**100 / 100 points validés — 100 % — 5 lots terminés sur 5.**
+**100 / 100 points validés (100 %, 5 lots terminés sur 5).**
 
 ### Constats mesurés à l’ouverture
 
@@ -54,7 +54,7 @@ Les validations de départ restent : Spec **70/70**, `test-tools` **27/27**,
 
 ## Lots
 
-- [x] **M51 — 20 points — Launchers et configurations de ports.**
+- [x] **M51 (20 points) : Launchers et configurations de ports.**
   - Remplacer les 48 launchers de 4 lignes par un dispatcher générique qui
     déduit le nom du port depuis le dossier (`javapurs-<nom>`).
   - Auditer les 7 ports sans launcher et les 49 configurations Spago :
@@ -63,7 +63,7 @@ Les validations de départ restent : Spec **70/70**, `test-tools` **27/27**,
     son test compilateur reste séparé.
   - Ajouter un contrôle `tools/check-port-configs.mjs` : nom de package,
     package set, chemins locaux et présence des sources/FFI déclarés.
-  - **Clôture — 21 octobre 2026 :** les 48 launchers standards sont un unique
+  - **Clôture (21 octobre 2026) :** les 48 launchers standards sont un unique
     dispatcher de 5 lignes déduisant le port du dossier. Les 7 ports auxiliaires
     sont classés dans `docs/port-launchers.md` ; `node-child-process` reste
     couvert par `test/child-process.mjs`. `tools/check-port-configs.mjs` valide
@@ -71,7 +71,7 @@ Les validations de départ restent : Spec **70/70**, `test-tools` **27/27**,
     `test-tools` 27/27 ; FS, Net et HTTP verts. Voir
     [Validation M51](testing.md#validation-m51).
 
-- [x] **M52 — 20 points — Dette FFI résiduelle des ports.**
+- [x] **M52 (20 points) : Dette FFI résiduelle des ports.**
   - Supprimer les deux marqueurs `TODO: PrimUndefined` de `partial` et
     `strings-extra` ; utiliser une constante ou un helper nommé qui conserve
     exactement le `null` Undefined attendu.
@@ -80,7 +80,7 @@ Les validations de départ restent : Spec **70/70**, `test-tools` **27/27**,
     explicite nommant le port et l’API.
   - Compléter les README de ports avec la surface réellement supportée et les
     limites connues, sans dupliquer les contrats généraux.
-  - **Clôture — 21 octobre 2026 :** les deux `TODO: PrimUndefined` sont
+  - **Clôture (21 octobre 2026) :** les deux `TODO: PrimUndefined` sont
     remplacés par un commentaire explicite du sentinel. `strings-extra` supprime
     **20 shims Java locaux** (dont `Data/Array.java` avec de nombreux
     `FFI_STUB`) et utilise les ports déclarés. `Node.FS.Stats` documente son
@@ -88,21 +88,21 @@ Les validations de départ restent : Spec **70/70**, `test-tools` **27/27**,
     aucun `FFI_STUB` ni `TODO` ne reste dans les ports. Voir
     [Validation M52](testing.md#validation-m52).
 
-- [x] **M53 — 25 points — Fixtures de tests partagées.**
+- [x] **M53 (25 points) : Fixtures de tests partagées.**
   - Extraire de `test/support/` un petit module de fixtures pour workspace
     temporaire, écriture de sources, `javac`, exécution JVM et capture de logs.
   - Migrer au moins trois suites directes répétitives (`loop-invariants`,
     `typed-records`, `counted-loops` ou `tco`) vers ce module.
   - Factoriser les helpers de boucle/records uniquement lorsqu’ils ont le même
     contrat sémantique ; conserver les assertions et les cas de refus.
-  - **Clôture — 21 octobre 2026 :** `test/support/java-fixture.mjs` centralise
+  - **Clôture (21 octobre 2026) :** `test/support/java-fixture.mjs` centralise
     l’écriture des sources, `javac` et le lancement JVM. `counted-loops`,
     `loop-invariants` et `typed-records` sont migrés ; leurs 51 + 50 + 75
     contrôles restent verts. Aucune fusion de helpers de boucle/records n’a été
     imposée sans contrat commun. `test-tools` 27/27 et Spec 70/70. Voir
     [Validation M53](testing.md#validation-m53).
 
-- [x] **M54 — 20 points — Frontières du compilateur.**
+- [x] **M54 (20 points) : Frontières du compilateur.**
   - Découper `Javapurs.Chunk` et/ou `Javapurs.CodeGen.Expr` uniquement aux
     frontières déjà nommées par leurs commentaires : reconstruction, admission,
     calls, loops, values.
@@ -110,21 +110,21 @@ Les validations de départ restent : Spec **70/70**, `test-tools` **27/27**,
     ni le texte Java produit.
   - Ajouter un test ciblé par frontière extraite ; réutiliser `chunk`,
     `codegen`, `driver` et `typed-records`.
-  - **Clôture — 21 octobre 2026 :** `Chunk` est découpé en `Chunk.Types`
+  - **Clôture (21 octobre 2026) :** `Chunk` est découpé en `Chunk.Types`
     (état/result shapes), `Chunk.Value` (construction des valeurs) et
     `Chunk.Helpers` (groupes de tableaux fermés) ; il passe de 388 à 331 lignes.
     `chunk` (15 fixtures), `codegen` (48/48), `driver` et `typed-records` (75)
     sont verts. Le build complet a aussi régénéré les sorties PBO suivies.
     Voir [Validation M54](testing.md#validation-m54).
 
-- [x] **M55 — 15 points — Reproductibilité, documentation et clôture.**
+- [x] **M55 (15 points) : Reproductibilité, documentation et clôture.**
   - Vérifier que les sorties `output/Javapurs.*` suivies correspondent aux
     sources après build, et documenter la commande de contrôle.
   - Mettre à jour `start-here`, carte du code, maintenance, README et matrice
     des tests avec les nouveaux contrôles de ports.
   - Archiver le plan v4, consigner les preuves M51–M55 et fermer le plan sans
     laisser de workspace temporaire ou de fichier généré non expliqué.
-  - **Clôture — 21 octobre 2026 :** un rebuild complet a été exécuté deux fois ;
+  - **Clôture (21 octobre 2026) :** un rebuild complet a été exécuté deux fois ;
     les hashes de `output/**/*.js` et `*.js.map` sont identiques. `start-here`,
     carte, maintenance, README et matrice sont à jour. Validation finale :
     `test-tools` 27/27, Spec 70/70, child-process réussi, 48 ports standards

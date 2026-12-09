@@ -1,6 +1,6 @@
-# Javapurs — plan v2 clôturé et compléments M17–M19
+# Javapurs : plan v2 clôturé et compléments M17–M19
 
-Plan v2 — dernière mise à jour : **5 octobre 2026**.
+Plan v2, dernière mise à jour : **5 octobre 2026**.
 
 Archive du TODO à l'ouverture du [plan v3](plan-v3.md), le 6 octobre 2026.
 Les cases, scores et clôtures ci-dessous conservent leur état historique.
@@ -20,7 +20,7 @@ dans les dossiers `javapurs-*` voisins.
 
 ## Avancement
 
-**100 / 100 points validés — 100 % — 5 lots terminés sur 5.**
+**100 / 100 points validés (100 %, 5 lots terminés sur 5).**
 
 **Plan v2 terminé : M12–M16 sont clôturés.** Les recettes ciblées, références et
 limites de couverture restent dans le registre de validation.
@@ -50,7 +50,7 @@ de suite restent dans le guide de maintenance.
 
 ## Lots, dans l'ordre de travail
 
-- [x] **M12 — 20 points — Suites asynchrones avec résultat de processus fiable.**
+- [x] **M12 (20 points) : Suites asynchrones avec résultat de processus fiable.**
   - **Constat :** les anciens runners Aff et Promise/Aff peuvent quitter avec 0
     avant leurs fibres daemon. Les timers des anciens tests Promise renvoient
     des valeurs déjà réglées et certaines Promises enfants restent inobservées.
@@ -68,14 +68,14 @@ de suite restent dans le guide de maintenance.
   - **Validation :** suites des trois ports concernés, sondes d'échec après une
     suspension et de timeout ; `ffi-runtimes.mjs` ou `ffi-ports.mjs` selon les
     protocoles effectivement modifiés.
-  - **Clôture — 3 octobre 2026 :** trois launchers isolés avec attente, inventaire
+  - **Clôture (3 octobre 2026) :** trois launchers isolés avec attente, inventaire
     d'assertions, watchdogs et marqueur final ; tests Aff adaptés aux threads JVM,
     chaîne Promise observée et FFI de test du pont livrées. **65 contrôles de
     suites**, **12 sondes négatives**, cinq rejeux Aff, **17 assertions × 2 modes**
     d'intégration et **11 contrôles d'outillage** réussis. Voir les
     [preuves M12](testing.md#validation-m12).
 
-- [x] **M13 — 25 points — CLI explicite et sorties Java maîtrisées.**
+- [x] **M13 (25 points) : CLI explicite et sorties Java maîtrisées.**
   - **Constat :** `Config.parseArgs` ignore les arguments inconnus et accepte un
     `--main` incomplet. Les chemins sont fixes ; `Emit` exige un dossier existant
     et conserve les fichiers obsolètes, dont un ancien `MainRun.java`.
@@ -94,7 +94,7 @@ de suite restent dans le guide de maintenance.
   - **Validation :** pilote ciblé : aide, erreurs avant écriture, chemins avec
     espaces, invocation Spago, entrée vide, générations successives, renommage,
     fichier étranger conservé et échec d'I/O. Mettre à jour le contrat CLI.
-  - **Clôture — 3 octobre 2026 :** CLI stricte et aide, chemins configurables,
+  - **Clôture (3 octobre 2026) :** CLI stricte et aide, chemins configurables,
     mode bibliothèque, manifeste SHA-256, staging/publication avec retour arrière
     et récupération livrés. **11 variantes, 25 échecs attendus, deux builds Spago,
     86 fichiers Java identiques**, **9 groupes de tests filesystem** et
@@ -102,7 +102,7 @@ de suite restent dans le guide de maintenance.
     **3 641 fichiers / 80,9 Mo** archivés, vérifiés puis retirés. Voir les
     [preuves M13](testing.md#validation-m13).
 
-- [x] **M14 — 20 points — FFI sélectionnée et manquante observable.**
+- [x] **M14 (20 points) : FFI sélectionnée et manquante observable.**
   - **Constat :** une FFI absente ou vide produit des stubs qui échouent à l'appel.
     M10 a rencontré un port transitif `foreign` pris dans le registre au lieu du
     port Java. Un fragment non vide est inséré tel quel et ne prouve pas sa
@@ -122,7 +122,7 @@ de suite restent dans le guide de maintenance.
   - **Validation :** FFI adjacente prioritaire, port local/registre, absence,
     fichier vide, binding manquant dans un fragment fourni, erreur de lecture et
     pont Promise/Aff réel ; suites limitées à ces chemins.
-  - **Clôture — 5 octobre 2026 :** relevé FFI versionné dans le manifeste de la
+  - **Clôture (5 octobre 2026) :** relevé FFI versionné dans le manifeste de la
     génération (chemins/origines, fragments, SHA-256, bindings, couverture non
     vérifiée) et stubs nommant `Module.binding` livrés. **Huit rapports de modules,
     huit contrôles JVM de stubs, trois sélections, deux échecs `javac` et un échec
@@ -132,7 +132,7 @@ de suite restent dans le guide de maintenance.
     vérifient aussi le relevé restauré. Voir les
     [preuves M14](testing.md#validation-m14).
 
-- [x] **M15 — 20 points — Installation source reproductible.**
+- [x] **M15 (20 points) : Installation source reproductible.**
   - **Constat :** le build dépend de deux chemins locaux dans `spago.yaml` et du
     fork TAST ; le launcher importe un `output/` suivi dans Git. Les instructions
     actuelles donnent le layout mais pas un parcours d'installation vérifié de
@@ -152,7 +152,7 @@ de suite restent dans le guide de maintenance.
   - **Validation :** une installation isolée, le programme minimal du README,
     un exemple avec FFI transitive et des sondes ciblées de prérequis absents ou
     de TAST incompatible ; consigner les versions et commandes exactes.
-  - **Clôture — 5 octobre 2026 :** manifeste de sept références, installateur
+  - **Clôture (5 octobre 2026) :** manifeste de sept références, installateur
     source, inventaire des binaires/empreintes et sonde TAST livrés. **Deux
     installations neuves réussies**, fork GHC et **459 modules PureScript**
     reconstruits ; Hello et Refs exécutés en classes et JAR autonomes. **Six
@@ -160,7 +160,7 @@ de suite restent dans le guide de maintenance.
     et **86 fichiers Java identiques** avec le backend reconstruit. Voir les
     [preuves M15](testing.md#validation-m15).
 
-- [x] **M16 — 15 points — Compatibilité JDK mesurée et cible cohérente.**
+- [x] **M16 (15 points) : Compatibilité JDK mesurée et cible cohérente.**
   - **Constat :** les validations locales ont utilisé le JDK 26.0.2. Plusieurs
     suites ciblent `--release 17`, tandis que le runner de fixtures utilise la
     cible par défaut de son JDK. Compiler en release 17 ne valide pas à lui seul
@@ -176,7 +176,7 @@ de suite restent dans le guide de maintenance.
   - **Validation :** petite sélection couvrant pilote, représentations, chunking
     avec BigFunction et runtimes FFI sur les JDK retenus ; exécuter aussi sur JVM
     17 les classes produites en release 17 par le JDK récent.
-  - **Clôture — 5 octobre 2026 :** cible commune `JAVAPURS_JAVA_RELEASE=17`, JVM
+  - **Clôture (5 octobre 2026) :** cible commune `JAVAPURS_JAVA_RELEASE=17`, JVM
     distincte via `JAVAPURS_JAVA_RUNTIME`, diagnostics et matrice rejouable livrés.
     **Six suites × trois configurations** réussies : Temurin **17.0.20.1+1**,
     Homebrew **26.0.2**, puis compilation 26/exécution 17 ; cible 17 et bytecode
@@ -189,7 +189,7 @@ de suite restent dans le guide de maintenance.
 
 Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
 
-- [x] **M17 — Chargement TAST strict avant publication.**
+- [x] **M17 : Chargement TAST strict avant publication.**
   - **Constat reproduit :** le lecteur PBO ignore les JSON mal formés et les
     `corefn.json` absents, puis Javapurs publie une génération partielle avec code
     0. Les métadonnées enrichies absentes sont aussi acceptées par défaut.
@@ -202,7 +202,7 @@ Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
     conservent leur Java sur les références figées.
   - **Validation ciblée :** sondes de fichiers/métadonnées/graphe, pilote sur TAST
     figé, intégration FFI et reconstruction isolée du backend ; registre et docs.
-  - **Clôture — 5 octobre 2026 :** frontière `Javapurs.Input`, diagnostics avec
+  - **Clôture (5 octobre 2026) :** frontière `Javapurs.Input`, diagnostics avec
     chemin, importeur/dépendance ou doublon ; dossiers de documentation Prim admis.
     **28 entrées invalides / 112 refus avant préparation**, sorties/manifeste/caches
     préservés ; **86 fichiers Java identiques**, pilote **11 variantes / 25 échecs
@@ -210,7 +210,7 @@ Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
     de **460 modules**, lockfile inchangé et suite d'entrée réussie. Voir les
     [preuves M17](testing.md#validation-m17).
 
-- [x] **M18 — Entrée JVM invalide sans faux succès.**
+- [x] **M18 : Entrée JVM invalide sans faux succès.**
   - **Constat reproduit :** `MainRun` quitte avec code 0 et sans exécution lorsque
     `main` est un entier, `null` ou un objet FFI qui n'est ni `Supplier` ni
     `Function`, malgré une génération et un `javac` réussis.
@@ -221,7 +221,7 @@ Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
     exécutables et une valeur invalide n'est plus présentée comme un succès.
   - **Validation ciblée :** fixtures TAST/FFI réelles, pilote et comparaison Java
     sur entrées figées ; écarts limités au contrôle ajouté dans les launchers.
-  - **Clôture — 5 octobre 2026 :** diagnostic `IllegalStateException` pour un
+  - **Clôture (5 octobre 2026) :** diagnostic `IllegalStateException` pour un
     `main` non exécutable, ABI et propagation des erreurs vérifiées. **10 variantes
     en classes et JAR**, **6 succès / 14 échecs JVM attendus** sur chacune des JVM
     **26 et 17**, compilation JDK 26/release 17. Pilote **11 variantes / 25 échecs
@@ -229,7 +229,7 @@ Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
     le contrôle ajouté**, sur TAST figés. Voir les
     [preuves M18](testing.md#validation-m18).
 
-- [x] **M19 — Exceptions FFI cohérentes et identité conservée.**
+- [x] **M19 : Exceptions FFI cohérentes et identité conservée.**
   - **Constat reproduit :** `errorWithCause` porte le nom `RuntimeException`, les
     traces ignorent le nom personnalisé et `throwException` enveloppe les
     exceptions vérifiées/`java.lang.Error`, changeant leur identité via Aff/Promise.
@@ -240,7 +240,7 @@ Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
     conservée via les API PureScript, Aff et Promise, en classes et JAR autonomes.
   - **Validation ciblée :** groupe Exceptions des vrais fragments, référence JS,
     intégration dans les deux modes de records, JVM 17/26 et comparaison Java figée.
-  - **Clôture — 5 octobre 2026 :** **13 contrôles Exceptions**, intégrés aux
+  - **Clôture (5 octobre 2026) :** **13 contrôles Exceptions**, intégrés aux
     **49 contrôles directs** réussis sur JDK/JVM 26 ; groupe Exceptions réussi
     aussi avec JDK/JVM 17. **25 assertions × 2 modes × classes/JAR × JVM 26/17**,
     soit **200 assertions d'intégration** ; sélections FFI locale/registre vérifiées.
@@ -250,7 +250,7 @@ Ces lots prolongent les travaux sans modifier le score du plan v2 clôturé.
 
 ## Entretien demandé après M18
 
-**5 octobre 2026 — nettoyage terminé dans les 55 dossiers Javapurs.**
+**5 octobre 2026 : nettoyage terminé dans les 55 dossiers Javapurs.**
 **177 301 fichiers / 2,96 Go** retirés après archivage et vérification, dont
 **13 738 fichiers suivis** : sorties de ports, caches, trois `output.bak`,
 temporaires filesystem, Finder, classe isolée et sauvegarde Java. Règles Git

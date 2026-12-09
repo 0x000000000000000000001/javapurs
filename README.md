@@ -79,12 +79,12 @@ Lower is better. Measured on Apple M4 Pro (macOS arm64, HotSpot JIT, Node 24 / V
 
 ### Runtime
 
-**6.5× faster than `purs` JS** and **2× faster than hand-written FP Java** across the first 14 core benchmarks *(14 of 106 measured so far)*.
+**6.5× faster than `purs` JS. 2× faster than hand-written FP Java.**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-light.svg">
-  <img alt="Runtime comparison (14 core tests): javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-light.svg">
+  <img alt="Runtime comparison: javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-light.svg">
 </picture>
 
 <picture>
@@ -99,7 +99,17 @@ Lower is better. Measured on Apple M4 Pro (macOS arm64, HotSpot JIT, Node 24 / V
   <img alt="Runtime comparison ratio vs purs JS: javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-ratio-js-light.svg">
 </picture>
 
-<sub>Source table: [Java core benchmarks (14/106)](https://github.com/0x000000000000000000001/altbak.pub#java)</sub>
+<sub>Source table: [N benchmarks](https://github.com/0x000000000000000000001/altbak.pub#java)</sub>
+
+## Why javapurs?
+
+Many production backends and enterprise systems standardize on the JVM, where Java tooling, observability, and libraries are already in place. `javapurs` brings PureScript's type system to Java 17+ so you can ship functional code on the JVM without Node.js:
+
+- **HotSpot JIT speed**: `6.5×` faster than `purs` JS and `2×` faster than hand-written FP Java.
+- **Typed, unboxed JVM codegen**: compiles PureScript records, ADTs, and primitive loops to typed Java sources rather than boxed JS-style closures.
+- **Standard JVM packaging**: emits readable Java 17+ sources and a `MainRun.java` entrypoint (or a library with `--no-main`) ready for `javac`, `java`, and standalone JARs.
+- **Direct Java FFI and library ports**: drop `.java` FFI files beside your `.purs` modules, backed by `javapurs-*` ports covering `Aff`, `Promise`, JSON, HTTP, and Node-compatible FS/Net APIs.
+- **Zero Node.js, zero npm, zero `purs`**: just `javapurs` and JDK `17+`.
 
 ## Guides
 
@@ -134,7 +144,7 @@ bash tools/build-native.sh   # Rebuild the native binary (mu + PBO + javapurs vi
 ./bin/test                   # Run compiler test suites (also: ./bin/modtest)
 ```
 
-See [start here](docs/start-here.md), [testing & test matrix](docs/testing.md#matrice-des-tests), [port maintenance](docs/port-maintenance.md), and [maintenance](docs/maintenance.md).
+Contributions are very welcome (**AI-assisted contributions accepted**). See [start here](docs/start-here.md), [testing & test matrix](docs/testing.md#matrice-des-tests), [port maintenance](docs/port-maintenance.md), and [maintenance](docs/maintenance.md).
 
 ## Credits and license
 

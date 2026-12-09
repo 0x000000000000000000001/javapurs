@@ -188,7 +188,7 @@ pas sa classe mutable. Le chemin persistant public reste disponible.
 `Path root indices` désigne un emplacement dans un argument possédé. Deux chemins
 égaux, ou dont l'un est préfixe de l'autre, se recouvrent. Les feuilles conservées
 d'un résultat doivent être disjointes. Avant un calcul consommateur dans un `let`,
-les chemins nécessaires à la continuation — y compris les lectures scalaires —
+les chemins nécessaires à la continuation (y compris les lectures scalaires)
 doivent aussi rester disjoints des chemins consommés.
 
 `Cells.plan` snapshotte les arbres conservés et tous les scalaires **avant** les

@@ -108,9 +108,9 @@ compilateur. Les 48 ports standards possèdent un launcher `bin/test`.
   temporaires conservés à l’échec. Leur [politique de conservation](maintenance.md#journaux-et-preuves)
   distingue ces données locales des sources et validations versionnées.
 
-## Baseline M41 — 21 octobre 2026
+## Baseline M41 (21 octobre 2026)
 
-[Mesures historiques conservées dans le plan v4](plan-v4.md#baseline-m41--21-octobre-2026).
+[Mesures historiques conservées dans le plan v4](plan-v4.md#baseline-m41-21-octobre-2026).
 
 ## Dette priorisée pour le plan v4
 

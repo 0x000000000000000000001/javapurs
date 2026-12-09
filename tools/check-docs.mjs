@@ -88,7 +88,7 @@ const options = [...section(compilerDoc, "#### Options du compilateur").matchAll
 assert.deepEqual(options, flags, "Compiler guide options must match Config");
 
 const plan = read(join(root, "todo.md"));
-const lots = [...plan.matchAll(/^- \[([ xX])\] \*\*(M\d{2}) — (\d+) points/gm)]
+const lots = [...plan.matchAll(/^- \[([ xX])\] \*\*(M\d{2}) \((\d+) points\) :/gm)]
   .map(([, state, name, weight]) => ({ done: state.toLowerCase() === "x", name, weight: Number(weight) }));
 assert.ok(lots.length > 0, "The active plan must have milestones");
 assert.equal(new Set(lots.map(lot => lot.name)).size, lots.length, "Milestone names must be unique");
@@ -97,10 +97,10 @@ assert.equal(lots.reduce((sum, lot) => sum + lot.weight, 0), 100, "The active pl
 const completed = lots.filter(lot => lot.done);
 const score = completed.reduce((sum, lot) => sum + lot.weight, 0);
 const completionLabel = completed.length === 1 ? "lot terminé" : "lots terminés";
-assert.ok(plan.includes(`**${score} / 100 points validés — ${score} % — ${completed.length} ${completionLabel} sur ${lots.length}.**`), "Plan summary is stale");
+assert.ok(plan.includes(`**${score} / 100 points validés (${score} %, ${completed.length} ${completionLabel} sur ${lots.length}).**`), "Plan summary is stale");
 // Supplementary unweighted milestones keep the closed plan's score, but their
 // checked boxes still require the same dated validation record.
-for (const [, name] of plan.matchAll(/^- \[[xX]\] \*\*(M\d{2}) — /gm)) {
+for (const [, name] of plan.matchAll(/^- \[[xX]\] \*\*(M\d{2})(?: \(\d+ points\))? :/gm)) {
   assert.ok(testing.includes(`## Validation ${name}\n`), `Missing validation record: ${name}`);
 }
 

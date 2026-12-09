@@ -2,7 +2,7 @@
 
 Ce guide décrit le chemin de production du compilateur Javapurs, disponible sous
 forme de **binaire natif autonome** (`bin/javapurs-native`, embarquant
-[mu](https://github.com/0x000000000000000000001/mu), PBO et la génération Java —
+[mu](https://github.com/0x000000000000000000001/mu), PBO et la génération Java ;
 zéro Node.js, zéro `purs` externe) ainsi qu'en hôte Node.js optionnel
 (`JAVAPURS_JS=1`). Les références historiques de validation figurent dans le
 [registre de validation](testing.md#validation-m18). La

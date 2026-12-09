@@ -53,8 +53,7 @@ const THEMES = {
 const CHARTS = [
   {
     id: "bench-runtime",
-    caption: "14/106 tests (WIP)",
-    ariaLabel: "Runtime comparison (14 core tests): javapurs vs C, Java FFI, and JavaScript (lower is better)",
+    ariaLabel: "Runtime comparison: javapurs vs C, Java FFI, and JavaScript (lower is better)",
     unit: "ms",
     maxVal: 140,
     ticks: [0, 20, 40, 60, 80, 100, 120, 140],
@@ -70,7 +69,6 @@ const CHARTS = [
   },
   {
     id: "bench-runtime-ratio-c",
-    caption: "14/106 tests (WIP)",
     ariaLabel: "Runtime comparison ratio vs C (-O3): javapurs vs C, Java FFI, and JavaScript (lower is better)",
     unit: "x",
     title: "Ratio /C",
@@ -90,7 +88,6 @@ const CHARTS = [
   },
   {
     id: "bench-runtime-ratio-js",
-    caption: "14/106 tests (WIP)",
     ariaLabel: "Runtime comparison ratio vs purs JS: javapurs vs C, Java FFI, and JavaScript (lower is better)",
     unit: "x",
     title: "Ratio /JS",

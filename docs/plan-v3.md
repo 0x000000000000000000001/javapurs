@@ -1,9 +1,9 @@
 > Archive du TODO à l'ouverture du [plan v4](../todo.md), le 21 octobre 2026.
 > Les scores et clôtures ci-dessous restent historiques.
 
-# Javapurs — cleanup des fixtures et des runners de ports
+# Javapurs : cleanup des fixtures et des runners de ports
 
-Plan v3 et compléments — dernière mise à jour : **20 octobre 2026**.
+Plan v3 et compléments, dernière mise à jour : **20 octobre 2026**.
 
 Objectif : supprimer les copies de runtime dans les fixtures, donner un
 propriétaire commun à la préparation des workspaces de test et remplacer les
@@ -21,7 +21,7 @@ les ports sont les dossiers `javapurs-*` voisins.
 
 ## Avancement
 
-**100 / 100 points validés — 100 % — 4 lots terminés sur 4.**
+**100 / 100 points validés (100 %, 4 lots terminés sur 4).**
 
 **M20–M23 clôturés : runtime et workspaces partagés, 48 launchers délégués au
 runner commun.** Les sélections ciblées et les limites de complétion/FFI sont
@@ -106,7 +106,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
 
 ## Lots, dans l'ordre de travail
 
-- [x] **M20 — 20 points — Fixtures utilisant le runtime de production.**
+- [x] **M20 (20 points) : Fixtures utilisant le runtime de production.**
   - **Constat :** huit définitions locales de `TcoLoop` et une interface `__IntFn`
     partielle coexistent avec les templates de `Javapurs.Runtime`. Les variantes
     diffèrent par leurs modificateurs et, dans `chunk.mjs`, par le contrat Java.
@@ -124,7 +124,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     existants ; exercer les deux branches optionnelles avec leurs entrées nommées
     préparées et figées. Vérifier que les écarts de sources Java des fixtures sont
     limités au support remplacé ; consigner les entrées et comptes d'assertions.
-  - **Clôture — 6 octobre 2026 :** huit copies de `TcoLoop` et le `__IntFn`
+  - **Clôture (6 octobre 2026) :** huit copies de `TcoLoop` et le `__IntFn`
     partiel retirés ; templates importés depuis `Javapurs.Runtime`. Les cinq
     invocations optionnelles initialement bloquées par le contrat de cache PBO
     utilisent désormais `test/support/optimized-module.mjs` : fermeture d'imports
@@ -137,7 +137,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     invalide, métadonnées TAST et erreur d'écriture. Voir les
     [preuves M20](testing.md#validation-m20).
 
-- [x] **M21 — 25 points — Préparation déclarative des workspaces de test.**
+- [x] **M21 (25 points) : Préparation déclarative des workspaces de test.**
   - **Constat :** `prepareWorkspace` rebase le gabarit commun, puis `ffi-ports`
     et `preparePortSuite` ajoutent chacun des dépendances et les mêmes quatre
     chemins locaux par remplacement/concaténation de chaînes YAML.
@@ -159,7 +159,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
   - **Validation ciblée :** sondes Node dans `test-tools.mjs` pour composition,
     chemins, absence et préservation ; `ffi-ports.mjs` et les trois sélections
     explicites de `port-runners.mjs`, avec leurs assertions et sondes négatives.
-  - **Clôture — 6 octobre 2026 :** `javapurs/tools/workspace-config.mjs` possède les
+  - **Clôture (6 octobre 2026) :** `javapurs/tools/workspace-config.mjs` possède les
     profils `fixture`, `ffi-ports` et `port-suite`, la sélection des quatre ports
     locaux et le retrait explicite de Foreign pour la sonde de registre. Gabarit,
     chemins et conflits sont vérifiés avant écriture ; versions de package set et
@@ -170,7 +170,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     les 23 ports locaux et le gabarit gardent leurs empreintes. Voir les
     [preuves M21](testing.md#validation-m21).
 
-- [x] **M22 — 35 points — Runner commun de ports et trois migrations pilotes.**
+- [x] **M22 (35 points) : Runner commun de ports et trois migrations pilotes.**
   - **Constat :** les 45 launchers historiques possèdent un second pipeline de
     test alors que les outils communs gèrent déjà processus, logs, workspaces et
     cible/JVM. La sonde de faute d'option confirme des mutations avant diagnostic.
@@ -196,7 +196,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     JDK récent en release 17 puis exécuté sur JVM 17 ; rejouer les sondes Aff/Promise
     si leur chemin commun est modifié. Comparer avant/après la sélection FFI et le
     Java sur les entrées pilotes figées.
-  - **Clôture — 6 octobre 2026 :** trois launchers remplacés par des délégations
+  - **Clôture (6 octobre 2026) :** trois launchers remplacés par des délégations
     minces au runner commun ; profils synchrones avec `src/`, `test/`, gabarit
     propre en 77.7.0 et pile Strings conservés. **24 tests Node** réussis : options,
     aide, trois délégations, cinq échecs de phase, quatre timeouts, SIGINT/SIGTERM,
@@ -207,7 +207,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     après normalisation des racines temporaires. Voir les
     [preuves M22](testing.md#validation-m22).
 
-- [x] **M23 — 20 points — Migration bornée des 42 autres launchers historiques.**
+- [x] **M23 (20 points) : Migration bornée des 42 autres launchers historiques.**
   - **Constat :** les trois pilotes laissent 42 copies du pipeline shell à retirer.
     Les ports ont des entrypoints et ressources différents ; notamment UUID et
     Yoga JSON lancent actuellement leurs tests avec `launchAff_`.
@@ -231,7 +231,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     checkouts et configurations, sélection réelle ci-dessus et sondes négatives
     des adaptateurs asynchrones modifiés. Mettre à jour la matrice, les commandes
     des README concernés et le bilan du plan avec ses limites de couverture.
-  - **Clôture — 6 octobre 2026 :** les 45 launchers historiques délèguent au
+  - **Clôture (6 octobre 2026) :** les 45 launchers historiques délèguent au
     parcours commun (48 avec les trois M12) ; inventaire des révisions, ressources,
     configurations et protocoles livré. **27 tests Node**, **13 suites réelles**
     (12 réussies, Event Emitter en échec préexistant 1/14), **22 sondes négatives**
@@ -246,14 +246,14 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
 
 ## Compléments au plan v3
 
-- [x] **M24 — Sorties Java intégrées à `output` et builds b8x répétés**
+- [x] **M24 : Sorties Java intégrées à `output` et builds b8x répétés**
   - Dériver la destination implicite `<input>/java`, réserver ce seul sous-arbre
     dans le lecteur TAST et conserver le refus des autres dossiers invalides.
   - Adapter runners, exemples et b8x à `output/java/classes`, puis retirer
     les artefacts b8x historiques après sauvegarde vérifiée.
   - Valider chemins explicites/symlinks, publication, comparaison Java sur TAST
     figés, parcours ciblés et deux builds b8x consécutifs avec lancement `Ping`.
-  - **Clôture — 9 octobre 2026 :** contrôles du compilateur et runners réussis ; expansion exponentielle des
+  - **Clôture (9 octobre 2026) :** contrôles du compilateur et runners réussis ; expansion exponentielle des
     gardes lazy révélée par b8x, reproduite et corrigée dans `DirectCalls`.
     40 contrôles JVM par mode, 86 Java du driver et 329 Java BigFunction identiques.
     **Deux builds b8x consécutifs réussis**, heap habituel de 16 Gio : 2 685 TAST,
@@ -261,14 +261,14 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     répond `pong` après chacun sur JVM 17. Ancien `java_output` sauvegardé et
     retiré, documentation/syntaxes/diffs vérifiés. Voir les
     [preuves M24](testing.md#validation-m24).
-  - **Complément `runj` — 9 octobre 2026 :** les consommateurs
+  - **Complément `runj` (9 octobre 2026) :** les consommateurs
     `altbak.pub-{gopurs,javapurs}/bin/java/run` utilisent aussi `output/java` et
     `output/java/classes`. L'alias `runj` appelle `altj` et bascule vers le
     checkout `altbak.pub-javapurs` : correction appliquée et vérifiée dans cette
     destination effective, avec `-c`. Build du JAR `pure`, Fibonacci ciblé,
     reconstruction avec classe obsolète et `--run-only` validés ; oracle `55`.
 
-- [x] **M25 — FFI Node EventEmitter et régressions d'événements**
+- [x] **M25 : FFI Node EventEmitter et régressions d'événements**
   - Aligner `unsafeEmitFn` sur l'ABI `EffectFn` Java (effet `Boolean`), sans
     perdre l'arité variable des arguments d'événement.
   - Conserver les arguments des listeners `once` et permettre leur désinscription
@@ -276,7 +276,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     le rejet des événements passés et la propagation des exceptions.
   - Ajouter des assertions ciblées sur le retour d'`emit`, les arguments
     multiples, les listeners tardifs, l'unicité de `once` et les exceptions.
-  - **Clôture — 19 octobre 2026 :** `EventEmitter.java` corrigé ; la suite
+  - **Clôture (19 octobre 2026) :** `EventEmitter.java` corrigé ; la suite
     d'origine et cinq régressions passent **19/19**, avec les cinq sondes
     négatives du runner. `unsafeEmitFn` expose désormais un `Supplier` par appel
     et accepte les arguments successifs via un proxy callable ; les wrappers
@@ -285,45 +285,45 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     exceptions des listeners remontent. La sonde Node Streams révèle un besoin
     distinct, traité en M26. Voir les [preuves M25](testing.md#validation-m25).
 
-- [x] **M26 — Node Streams : tampon d'événements eager**
+- [x] **M26 : Node Streams (tampon d'événements eager)**
   - Conserver le non-rejeu de l'EventEmitter général tout en émulant le tampon
     des streams Node, dont les événements `data`/`readable`/`end` sont eager.
   - Borner l'historique, le limiter aux `ReadableStream`, puis valider un
     listener `data` ajouté après l'écriture et la suite complète.
-  - **Clôture — 19 octobre 2026 :** `Node/Stream.java` conserve un historique de
+  - **Clôture (19 octobre 2026) :** `Node/Stream.java` conserve un historique de
     **4 096 événements** par stream et le rejoue au listener ajouté, sans changer
     `Node.EventEmitter`. `Test.Main` ajoute un test de listener tardif ; la suite
     passe en protocole synchrone. Le rejeu reste explicite et borné, limité aux
     streams eager. Voir les [preuves M26](testing.md#validation-m26).
 
-- [x] **M27 — Node FS : jonction de l'action Aff et fin des streams**
+- [x] **M27 : Node FS (jonction de l'action Aff et fin des streams)**
   - Exposer `TestAff.testAff` comme action attendable et ajouter un wrapper qui
     exécute les suites synchrones avant de l'attendre.
   - Terminer les streams de fichier eager par `end`, réutiliser l'historique de
     M26 et vérifier le flux `pipe` jusqu'à `all good`.
-  - **Clôture — 19 octobre 2026 :** `tests/port-suites/Fs.purs` exécute `Test`,
+  - **Clôture (19 octobre 2026) :** `tests/port-suites/Fs.purs` exécute `Test`,
     `TestAsync`, `Test.Streams`, attend `TestAff.testAff`, puis publie `[OK]` et
     le marqueur commun. La suite passe en protocole synchrone avec wrapper ;
     les logs montrent `all good`, la liste des répertoires et
     `PORT SUITE COMPLETED`. Voir les [preuves M27](testing.md#validation-m27).
 
-- [x] **M28 — Node Net : attente du cycle socket et `addressTcp`**
+- [x] **M28 : Node Net (attente du cycle socket et `addressTcp`)**
   - Exposer `Test.Main.testNet :: Aff Unit`, attendre la fermeture finale du
     socket et joindre cette action par un wrapper.
   - Enregistrer les listeners avant l'émission eager de `listening` et corriger
     le retour `Nullable` de `addressTcpImpl`.
-  - **Clôture — 19 octobre 2026 :** `tests/port-suites/Net.purs` attend
+  - **Clôture (19 octobre 2026) :** `tests/port-suites/Net.purs` attend
     `testNet`, puis publie `[OK]`. Les logs couvrent serveur, connexion,
     données, fin socket, fermeture et marqueur commun. Voir les
     [preuves M28](testing.md#validation-m28).
 
-- [x] **M29 — Yoga JSON : undefined, BigInt et dates**
+- [x] **M29 : Yoga JSON (undefined, BigInt et dates)**
   - Contourner `spec-discovery` en composant explicitement les quatre Specs,
     puis exécuter cette composition avec le wrapper Spec commun.
   - Distinguer `undefined` de `null` dans `Foreign` et `Foreign.Index`, indexer
     les tableaux, omettre les propriétés `undefined` à la sérialisation, écrire
     les BigInt en chaînes et fournir `JSDate.toISOString`/parse ISO.
-  - **Clôture — 20 octobre 2026 :** **52/52 tests** et cinq sondes réussis.
+  - **Clôture (20 octobre 2026) :** **52/52 tests** et cinq sondes réussis.
     `Foreign.undefined` est un sentinel partagé ; les propriétés absentes et les
     index hors bornes le renvoient. `Foreign.Index` lit aussi `Object[]`.
     `Yoga.JSON` omet les champs `undefined`, écrit `BigInteger` en chaîne et
@@ -333,30 +333,30 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
     protocoles restent rejetés : Node HTTP et Spec. Voir les
     [preuves M29](testing.md#validation-m29).
 
-- [x] **M30 — Spec : périmètre pur sur JVM**
+- [x] **M30 : Spec (périmètre pur sur JVM)**
   - Exporter `Test.Main.pureSpec` et exécuter cette composition avec un wrapper
     Spec dédié, sans `spec-node` ni découverte dynamique.
   - Autoriser les pending intentionnels, exiger zéro échec, puis vérifier les
     sondes communes. Les tests d'intégration `node-child-process` restent hors
     périmètre.
-  - **Clôture — 20 octobre 2026 :** `tests/port-suites/SpecOnly.purs` exécute
+  - **Clôture (20 octobre 2026) :** `tests/port-suites/SpecOnly.purs` exécute
     **62/62 tests**, avec **3 pending** et cinq sondes. Les six modules Spec purs
     sont couverts ; l'intégration `npx`/`spec-node` n'est pas déclarée validée.
     **Un** protocole reste rejeté : Node HTTP. Voir les
     [preuves M30](testing.md#validation-m30).
 
-- [x] **M31 — Node HTTP : upgrade et complétion**
+- [x] **M31 : Node HTTP (upgrade et complétion)**
   - Exposer `testHttp :: Aff Unit`, joindre `testUpgradeAff` et ajouter un
     wrapper qui attend la suite avant le marqueur.
   - Normaliser les en-têtes serveur/client en minuscules, émettre `upgrade`,
     répondre 101 avec le socket client et ne pas lire de corps après upgrade.
-  - **Clôture — 20 octobre 2026 :** suite HTTP locale et upgrades 426/101
+  - **Clôture (20 octobre 2026) :** suite HTTP locale et upgrades 426/101
     exécutés, `[OK] node-http suite` et `PORT SUITE COMPLETED`. Les deux tests
     d'URL externes sont opt-in via `JAVAPURS_HTTP_EXTERNAL=1` ; le parcours par
     défaut est hermétique. **Aucun protocole rejeté** ; les 48 sélections sont
     traitées. Voir les [preuves M31](testing.md#validation-m31).
 
-- [x] **M32 — Spec : intégration réelle via `node-child-process`**
+- [x] **M32 : Spec (intégration réelle via `node-child-process`)**
   - **Constat :** Spec pur est validé (M30), mais les huit cas d'intégration
     lancent `npx spago`/`spec-node` via `node-child-process`, absent du backend
     JVM. Une tentative exploratoire a ajouté des ports locaux
@@ -374,7 +374,7 @@ compilateur reste un artefact actif du launcher ; son statut est décrit dans le
   - **Validation ciblée :** les huit cas d'intégration Spec, leurs ressources et
     le wrapper de fin, sans modifier les assertions upstream ; comparer les
     sorties golden et documenter toute dépendance réseau/outillage.
-  - **Clôture — 20 octobre 2026 :** phase A validée par
+  - **Clôture (20 octobre 2026) :** phase A validée par
     `test/child-process.mjs` (`spawn /bin/sh`, stdout `child-ok`, code 0) dans
     `javapurs-node-child-process`. La phase B utilise le `spago` local, corrige
     les callbacks unaires de `Node.FS.Async`, borne les sous-processus (stdin

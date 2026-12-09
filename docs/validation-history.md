@@ -6,7 +6,7 @@ sont dans [le guide de test](testing.md) ; ses anciennes ancres restent disponib
 
 ## Validation M01
 
-**1er octobre 2026 — carte du projet et documentation fiable.**
+**1er octobre 2026 : carte du projet et documentation fiable.**
 
 Références du code examiné, avant les modifications documentaires :
 
@@ -34,12 +34,12 @@ Contrôles documentaires réalisés :
 - script Python ponctuel : **101 liens locaux/ancres valides**, correspondance
   des **7 options CLI** avec `Main` et des **13 suites** avec `test/*.mjs` ;
 - `bash -n` sur les **13 blocs Bash** documentés : syntaxe valide ;
-- script de recalcul du TODO : `Avancement : 5/100 points — 5% — 1/11 lots` ;
+- script de recalcul du TODO : `Avancement : 5/100 points (5 %, 1/11 lots)` ;
 - revue du diff, contrôle des espaces des quatre documents et
   `git diff --check` : succès, code de sortie 0.
 
-**Conclusion : M01 validé, +5 points. Prochain lot : M02 — tests ciblés faciles
-à rejouer.**
+**Conclusion : M01 validé, +5 points. Prochain lot : M02 (tests ciblés faciles
+à rejouer).**
 
 Les contrôles de M01 portent sur la documentation et la sélection des commandes.
 Les résultats d'exécution du tableau précédent sont les références acquises
@@ -47,7 +47,7 @@ avant ce lot.
 
 ## Validation M02
 
-**1er octobre 2026 — tests ciblés faciles à rejouer.**
+**1er octobre 2026 : tests ciblés faciles à rejouer.**
 
 Base du lot : Javapurs `4ad2966eb6cd37362bff94a395993905a1a00f97`, checkout
 initial propre. Outils : versions de l'inventaire M01 ; `javac`/`java` résolus
@@ -118,11 +118,11 @@ notamment `test-tools-final.log`, `build.log`, `big-function-final.log`,
 `direct-calls-before.log` et `direct-calls-initialization-failure.log`.
 
 **Conclusion : M02 validé, +10 points ; avancement 15/100, 2 lots sur 11.
-Prochain lot : M03 — orchestration et configuration.**
+Prochain lot : M03 (orchestration et configuration).**
 
 ## Validation M03
 
-**2 octobre 2026 — orchestration et configuration.**
+**2 octobre 2026 : orchestration et configuration.**
 
 Base du lot : Javapurs `bd7d1f02891f56a9b0e8468d06a21eb810c18a58`, checkout
 initial propre. PBO Java : `0f41544464ec0f42e6cb0dd77b206852813f904f` ; fork
@@ -181,11 +181,11 @@ notamment `versions.json`, `build-final.log`, `driver-before.log`,
 et `final-checks.txt`.
 
 **Conclusion : M03 validé, +10 points ; avancement 25/100, 3 lots sur 11.
-Prochain lot : M04 — AST, parcours et portées.**
+Prochain lot : M04 (AST, parcours et portées).**
 
 ## Validation M04
 
-**2 octobre 2026 — AST, parcours et portées.**
+**2 octobre 2026 : AST, parcours et portées.**
 
 Base du lot : Javapurs `af6c50574277e846e86c338d89ff9e0395176727`, checkout
 initial propre. Les commits intermédiaires du workspace sont inclus dans la
@@ -295,11 +295,11 @@ notamment `versions.json`, `build-final.log`, `before/`, `final/`,
 `changed-arithmetic.log` et `final-checks.txt`.
 
 **Conclusion : M04 validé, +10 points ; avancement 35/100, 4 lots sur 11.
-Prochain lot : M05 — chunker compréhensible et vérifiable.**
+Prochain lot : M05 (chunker compréhensible et vérifiable).**
 
 ## Validation M05
 
-**2 octobre 2026 — chunker compréhensible et vérifiable.**
+**2 octobre 2026 : chunker compréhensible et vérifiable.**
 
 Base effective : état de clôture M04, avec HEAD
 `05e1be6058d43059ece6b391d2e68755c5ac3abe` et ses modifications non committées.
@@ -371,11 +371,11 @@ notamment `base/`, `versions.json`, `build-final.log`, `before/`, `after/`,
 `deriving-comparison.txt`, les logs des suites et `final-checks.txt`.
 
 **Conclusion : M05 validé, +10 points ; avancement 45/100, 5 lots sur 11.
-Prochain lot : M06 — traduction des expressions.**
+Prochain lot : M06 (traduction des expressions).**
 
 ## Validation M06
 
-**2 octobre 2026 — traduction des expressions.**
+**2 octobre 2026 : traduction des expressions.**
 
 Base : Javapurs `17f9b1e3afb000d88d858f54cc8a6a4bd26390ed`, checkout initial
 propre. `base/` conserve les sources, tests, documents et l'ancien `CodeGen`
@@ -475,11 +475,11 @@ notamment `base/`, `versions.json`, `build-final.log`, `before/`, `reviewed/`,
 `reviewed-generation.txt`, les diffs Java et `final-checks.txt`.
 
 **Conclusion : M06 validé, +10 points ; avancement 55/100, 6 lots sur 11.
-Prochain lot : M07 — impression Java et runtime généré.**
+Prochain lot : M07 (impression Java et runtime généré).**
 
 ## Validation M07
 
-**2 octobre 2026 — impression Java et runtime généré.**
+**2 octobre 2026 : impression Java et runtime généré.**
 
 Base effective : clôture M06, HEAD `17f9b1e3afb000d88d858f54cc8a6a4bd26390ed`
 avec ses changements non committés. `base/` conserve sources/tests/documents,
@@ -567,11 +567,11 @@ notamment `base/`, `versions.json`, `build.log`, `build-final.log`, `before/`,
 `runtime-comparison.txt`, `effective-m07.diff` et `final-checks.txt`.
 
 **Conclusion : M07 validé, +10 points ; avancement 65/100, 7 lots sur 11.
-Prochain lot : M08 — types, représentations et conventions d'appel.**
+Prochain lot : M08 (types, représentations et conventions d'appel).**
 
 ## Validation M08
 
-**2 octobre 2026 — types, représentations et conventions d'appel.**
+**2 octobre 2026 : types, représentations et conventions d'appel.**
 
 Base effective : clôture M07, HEAD `7acf2dc4717be7ae7808a1f2958444433af34b8f`
 avec les changements de rendu/documentation encore non committés. `base/`
@@ -650,11 +650,11 @@ notamment `base/`, `environment.txt`, `status-before.txt`, `diff-before.patch`,
 suites/pilote, `effective-m08.diff` et `final-checks.txt`.
 
 **Conclusion : M08 validé, +10 points ; avancement 75/100, 8 lots sur 11.
-Prochain lot : M09 — passes spécialisées.**
+Prochain lot : M09 (passes spécialisées).**
 
 ## Validation M09
 
-**2 octobre 2026 — passes spécialisées.**
+**2 octobre 2026 : passes spécialisées.**
 
 Base effective : clôture M08, HEAD `7acf2dc4717be7ae7808a1f2958444433af34b8f`
 avec M07/M08 encore non committés. Les empreintes `final-source-hashes.json` de
@@ -761,11 +761,11 @@ les diffs des deux nouvelles fixtures, `comparison-existing.json`,
 `effective-m09.diff` et `final-checks.txt`.
 
 **Conclusion : M09 validé, +10 points ; avancement 85/100, 9 lots sur 11.
-Prochain lot : M10 — contrats FFI et runtimes des ports.**
+Prochain lot : M10 (contrats FFI et runtimes des ports).**
 
 ## Validation M10
 
-**3 octobre 2026 — contrats FFI et runtimes des ports.**
+**3 octobre 2026 : contrats FFI et runtimes des ports.**
 
 Références initiales, après vérification des empreintes de clôture M09 ; les cinq
 checkouts étaient propres et leurs sources ont été sauvegardées dans `base/` :
@@ -884,11 +884,11 @@ notamment `base/`, `versions.json`, `*-protocol-before.log`,
 `*-tast.json`, `*-javac-after.log`, `final-source-hashes.json` et `final-checks.txt`.
 
 **Conclusion : M10 validé, +10 points ; avancement 95/100, 10 lots sur 11.
-Prochain lot : M11 — consolidation et entretien du dépôt.**
+Prochain lot : M11 (consolidation et entretien du dépôt).**
 
 ## Validation M11
 
-**3 octobre 2026 — consolidation et entretien du dépôt.**
+**3 octobre 2026 : consolidation et entretien du dépôt.**
 
 Référence effective : clôture M10, **138 empreintes** de sources/documents/outils
 vérifiées avant sauvegarde dans `base/`. Les cinq dépôts avaient encore les
@@ -961,11 +961,11 @@ notamment `base/`, `m10-input-verification.json`, `intermediate-revisions.json`,
 `driver-final.log`, `final-source-hashes.json` et `final-checks.txt`.
 
 **Conclusion : M11 validé, +5 points ; avancement 100/100, 11 lots sur 11.
-Plan v1 terminé — entretien courant guidé par les contrats et la matrice ciblée.**
+Plan v1 terminé : entretien courant guidé par les contrats et la matrice ciblée.**
 
 ## Validation M12
 
-**3 octobre 2026 — suites asynchrones avec résultat de processus fiable.**
+**3 octobre 2026 : suites asynchrones avec résultat de processus fiable.**
 
 Premier lot du plan v2. Références de départ : Javapurs
 `29f3205c056df32e8de55a43f11e9c6a952f3d2d`, Aff
@@ -1040,11 +1040,11 @@ notamment `before.json`, `base/`, `aff-first.log`, `aff-second.log`, `aff/`,
 `selection-checks.json`, `artifact-checks.json` et `final-source-hashes.json`.
 
 **Conclusion : M12 validé, +20 points ; plan v2 à 20/100, 1 lot sur 5.
-Prochain lot : M13 — CLI explicite et sorties Java maîtrisées.**
+Prochain lot : M13 (CLI explicite et sorties Java maîtrisées).**
 
 ## Validation M13
 
-**3 octobre 2026 — CLI explicite et sorties Java maîtrisées.**
+**3 octobre 2026 : CLI explicite et sorties Java maîtrisées.**
 
 ### Références et périmètre
 
@@ -1151,11 +1151,11 @@ preuve de type pour l'ABI. Le chargement tolérant de PBO et le cycle des caches
 leurs validations historiques. Le périmètre est resté ciblé conformément au plan.
 
 **Conclusion : M13 validé, +25 points ; plan v2 à 45/100, 2 lots sur 5.
-Prochain lot : M14 — FFI sélectionnée et manquante observable.**
+Prochain lot : M14 (FFI sélectionnée et manquante observable).**
 
 ## Validation M14
 
-**5 octobre 2026 — FFI sélectionnée et manquante observable.**
+**5 octobre 2026 : FFI sélectionnée et manquante observable.**
 
 ### Références et périmètre
 
@@ -1252,11 +1252,11 @@ des runtimes M10 et les suites complètes de ports M12 restent datées ; M14 val
 la frontière FFI et l'intégration nommée, conformément au périmètre ciblé du plan.
 
 **Conclusion : M14 validé, +20 points ; plan v2 à 65/100, 3 lots sur 5.
-Prochain lot : M15 — installation source reproductible.**
+Prochain lot : M15 (installation source reproductible).**
 
 ## Validation M15
 
-**5 octobre 2026 — installation source reproductible.**
+**5 octobre 2026 : installation source reproductible.**
 
 ### Sources et outils effectivement employés
 
@@ -1372,11 +1372,11 @@ exécutées et les fragments sélectionnés, sans étendre la couverture à tous
 bindings des ports. Les classes ciblent **Java 17**, exécutées ici sur **JVM 26.0.2**.
 
 **Conclusion : M15 validé, +20 points ; plan v2 à 85/100, 4 lots sur 5.
-Prochain lot : M16 — compatibilité JDK mesurée et cible cohérente.**
+Prochain lot : M16 (compatibilité JDK mesurée et cible cohérente).**
 
 ## Validation M16
 
-**5 octobre 2026 — compatibilité JDK mesurée et cible cohérente ; clôture du plan v2.**
+**5 octobre 2026 : compatibilité JDK mesurée et cible cohérente ; clôture du plan v2.**
 
 ### Références et outils
 
@@ -1494,7 +1494,7 @@ datées ; les anciens runners purement shell conservent leurs réglages propres.
 
 ## Validation M17
 
-**5 octobre 2026 — chargement TAST strict avant publication ; lot complémentaire.**
+**5 octobre 2026 : chargement TAST strict avant publication ; lot complémentaire.**
 
 ### Constat et références
 
@@ -1571,7 +1571,7 @@ et la matrice JDK conservent leurs dates et périmètres précédents.
 
 ## Validation M18
 
-**5 octobre 2026 — entrée JVM invalide sans faux succès ; lot complémentaire.**
+**5 octobre 2026 : entrée JVM invalide sans faux succès ; lot complémentaire.**
 
 ### Constat, références et correction
 
@@ -1645,7 +1645,7 @@ Preuves locales sous
 
 ## Nettoyage demandé après M18
 
-**5 octobre 2026 — nettoyage explicite du compilateur et des dossiers `javapurs-*`.**
+**5 octobre 2026 : nettoyage explicite du compilateur et des dossiers `javapurs-*`.**
 
 Référence du compilateur : **`93838ba667ee052789df3f3610e32dfc63ee7225`** ; les
 50 dépôts Git examinés étaient propres. Le relevé des 55 dossiers inclut aussi
@@ -1685,7 +1685,7 @@ Ce nettoyage ne change pas les scores des plans ni les clôtures M17/M18.
 
 ## Validation M19
 
-**5 octobre 2026 — contrat FFI des exceptions et JAR d'intégration ; lot complémentaire.**
+**5 octobre 2026 : contrat FFI des exceptions et JAR d'intégration ; lot complémentaire.**
 
 ### Constat et références
 
@@ -1765,7 +1765,7 @@ les autres ports gardent leurs périmètres de couverture datés.
 
 ## Revue préalable au plan v3
 
-**6 octobre 2026 — cleanup des fixtures et runners ; ouverture à 0/100.**
+**6 octobre 2026 : cleanup des fixtures et runners ; ouverture à 0/100.**
 
 Cette revue fonde les quatre lots M20–M23 du [plan actif](../todo.md).
 Le [plan v2 archivé](plan-v2.md) conserve ses clôtures et les compléments M17–M19.
@@ -1837,7 +1837,7 @@ Le score du plan v3 reste **0/100** jusqu'aux validations de ses lots.
 
 ## Validation M20
 
-**6 octobre 2026 — fixtures compilées avec le runtime de production ; 20/100.**
+**6 octobre 2026 : fixtures compilées avec le runtime de production ; 20/100.**
 
 ### Références et périmètre
 
@@ -1934,11 +1934,11 @@ La revue finale contrôle le diff, l'absence de copies runtime dans `test/`,
 les liens, exemples shell et le score du plan.
 
 **Conclusion : M20 validé, +20 points ; plan v3 à 20/100, 1 lot sur 4.
-Prochain lot : M21 — préparation déclarative des workspaces de test.**
+Prochain lot : M21 (préparation déclarative des workspaces de test).**
 
 ## Validation M21
 
-**6 octobre 2026 — profils partagés et configuration des workspaces ; 45/100.**
+**6 octobre 2026 : profils partagés et configuration des workspaces ; 45/100.**
 
 ### Références et périmètre
 
@@ -2017,11 +2017,11 @@ les quatre logs d'intégration/ports, `validation.json`, `workspace-cleanup.json
 et les scripts de capture, comparaison et exécution.
 
 **Conclusion : M21 validé, +25 points ; plan v3 à 45/100, 2 lots sur 4.
-Prochain lot : M22 — runner commun et pilotes Refs, Exceptions, Strings.**
+Prochain lot : M22 (runner commun et pilotes Refs, Exceptions, Strings).**
 
 ## Validation M22
 
-**6 octobre 2026 — runner commun et trois migrations pilotes ; 80/100.**
+**6 octobre 2026 : runner commun et trois migrations pilotes ; 80/100.**
 
 ### Références et contrat
 
@@ -2124,11 +2124,11 @@ Le périmètre réel couvre ces six ports et le croisement JVM 17 de Refs. Les
 **42 launchers historiques restants** relèvent de M23 et de sa sélection bornée.
 
 **Conclusion : M22 validé, +35 points ; plan v3 à 80/100, 3 lots sur 4.
-Prochain lot : M23 — migration des 42 autres launchers historiques.**
+Prochain lot : M23 (migration des 42 autres launchers historiques).**
 
 ## Validation M23
 
-**6 octobre 2026 — migration des 42 launchers restants ; plan v3 à 100/100.**
+**6 octobre 2026 : migration des 42 launchers restants ; plan v3 à 100/100.**
 
 ### Références et inventaire
 
@@ -2191,7 +2191,7 @@ les scripts par leur chemin absolu depuis un dossier tiers.
 | `../javapurs-aff/bin/test` ; `../javapurs-js-promise/bin/test` ; `../javapurs-js-promise-aff/bin/test` | **45/13/7 contrôles et 12 sondes négatives réussis** après composition du support Java. |
 | `../javapurs-node-fs/bin/test` ; `../javapurs-node-http/bin/test` ; `../javapurs-node-net/bin/test` ; `../javapurs-node-streams/bin/test` ; `../javapurs-spec/bin/test` ; `../javapurs-yoga-json/bin/test` | **Six codes 1 et diagnostics de protocole attendus**, avant préparation ; leurs suites ne sont pas déclarées validées. |
 | Audit, syntaxe Bash et `git diff --check` | **54 ports préservés** hors des 42 launchers/README et des deux extractions de Spec prévues ; 48 launchers exécutables et syntaxiquement valides ; aucun écart de whitespace dans les dépôts touchés. |
-| `node tools/check-docs.mjs` | **651 liens/ancres, 53 exemples Bash et 63 documents** vérifiés ; 29 suites, 12 options CLI, progression **100/100 — 4/4 lots**. |
+| `node tools/check-docs.mjs` | **651 liens/ancres, 53 exemples Bash et 63 documents** vérifiés ; 29 suites, 12 options CLI, progression **100/100 (4/4 lots)**. |
 
 Au total : **13 suites réellement construites/exécutées**, **12 réussites**,
 **un échec FFI préexistant désormais observé**, **22 sondes asynchrones négatives
@@ -2237,7 +2237,7 @@ l'échec Event Emitter et les suites non exécutées restent des limites explici
 
 ## Validation M24
 
-### Périmètre et références — 8–9 octobre 2026
+### Périmètre et références (8–9 octobre 2026)
 
 Demande : corriger le conflit `output/classes/corefn.json` de b8x et regrouper
 les sorties Javapurs sous le dossier `output` commun aux backends. Le défaut
@@ -2337,7 +2337,7 @@ correction des gardes et deux builds consécutifs avec lancement `Ping` validés
 La campagne reste ciblée : les suites applicatives complètes b8x et les autres
 ports ne sont pas inclus dans ce relevé.**
 
-### Complément runj — 9 octobre 2026
+### Complément runj (9 octobre 2026)
 
 Le runner externe [altbak.pub-gopurs/bin/java/run](../../../altbak.pub-gopurs/bin/java/run)
 attendait encore `java_output/MainRun.java` après une génération réussie.
@@ -2390,7 +2390,7 @@ nettoyage `-c`, la génération, le packaging et l'exécution sauvegardée.
 
 ## Validation M25
 
-### Périmètre et référence — 19 octobre 2026
+### Périmètre et référence (19 octobre 2026)
 
 La suite Node EventEmitter restait le seul échec FFI observé pendant M23 :
 **1/14 tests**, avec treize erreurs `Boolean cannot be cast to Supplier`.
@@ -2436,7 +2436,7 @@ M26 traite ensuite Node Streams.**
 
 ## Validation M26
 
-### Périmètre et correction — 19 octobre 2026
+### Périmètre et correction (19 octobre 2026)
 
 La sonde M25 montrait que Node Streams ne pouvait pas être déclaré synchrone :
 les flux Java émettent `data`, `readable` et `end` immédiatement, alors que le
@@ -2480,7 +2480,7 @@ JSON).**
 
 ## Validation M27
 
-### Périmètre et correction — 19 octobre 2026
+### Périmètre et correction (19 octobre 2026)
 
 Node FS restait rejeté pour deux raisons distinctes : `Test.Main` combine des
 callbacks synchrones, des streams et un `launchAff_` non attendu. Les streams de
@@ -2515,7 +2515,7 @@ JSON.**
 
 ## Validation M28
 
-### Périmètre et correction — 19 octobre 2026
+### Périmètre et correction (19 octobre 2026)
 
 Node Net restait rejeté car `Test.Main` rendait la main après l'enregistrement
 des callbacks TCP, alors que le serveur et le socket vivent sur des threads JVM.
@@ -2549,7 +2549,7 @@ validés ; trois protocoles restent rejetés : Node HTTP, Spec et Yoga JSON.**
 
 ## Validation M29
 
-### Périmètre et corrections — 20 octobre 2026
+### Périmètre et corrections (20 octobre 2026)
 
 Yoga JSON ne pouvait pas utiliser `spec-discovery` sur JVM (import dynamique
 Node indisponible). `Test.Main` exporte maintenant une composition explicite des
@@ -2586,7 +2586,7 @@ validés ; deux protocoles restent rejetés : Node HTTP et Spec.**
 
 ## Validation M30
 
-### Périmètre et correction — 20 octobre 2026
+### Périmètre et correction (20 octobre 2026)
 
 Spec ne peut pas exécuter `runSpecAndExitProcess'` dans le wrapper JVM : il
 sortirait du processus et ses tests d'intégration lancent `npx`/`spec-node` via
@@ -2617,7 +2617,7 @@ protocole complet reste rejeté : Node HTTP.**
 
 ## Validation M31
 
-### Périmètre et correction — 20 octobre 2026
+### Périmètre et correction (20 octobre 2026)
 
 Node HTTP était le dernier protocole rejeté. Le test combine plusieurs serveurs
 HTTP/HTTPS, des requêtes externes et deux upgrades. `Test.Main` expose maintenant
@@ -2656,7 +2656,7 @@ ont une action de fin ; l'intégration Spec est couverte par M32.**
 
 ## Validation M32
 
-### Intégration Spec via `node-child-process` — 20 octobre 2026
+### Intégration Spec via `node-child-process` (20 octobre 2026)
 
 Le wrapper `SpecFull` compose `pureSpec` et les huit cas de
 `integration-tests/cases`, puis exécute le tout avec `evalSpecT`. Le harnais
@@ -2702,7 +2702,7 @@ protocole du runner n'est rejeté.**
 
 ## Validation M41
 
-### Baseline et cartographie — 21 octobre 2026
+### Baseline et cartographie (21 octobre 2026)
 
 `M41` ouvre le plan v4 par une cartographie et une mesure de dette, sans modifier
 de code exécutable. La [carte du code](code-map.md) décrit le flux
@@ -2747,7 +2747,7 @@ changement de comportement.**
 
 ## Validation M42
 
-### Cas spéciaux et lisibilité du compilateur — 21 octobre 2026
+### Cas spéciaux et lisibilité du compilateur (21 octobre 2026)
 
 PBO `Undefined` n’est plus encodé par un commentaire textuel. `JavaAst` possède
 un nœud `JavaUndefined`, rendu `null` par le printer et traité sans captures par
@@ -2777,7 +2777,7 @@ reste sans marqueur TODO dans son code.**
 
 ## Validation M43
 
-### Contrats runtime et FFI — 21 octobre 2026
+### Contrats runtime et FFI (21 octobre 2026)
 
 Les conventions partagées par les ports Java sont maintenant regroupées dans
 [les contrats FFI](ffi-runtime.md#contrats-communs-des-ports-java-m03) :
@@ -2813,7 +2813,7 @@ sont explicites et les six suites concernées passent.**
 
 ## Validation M44
 
-### Harnais de tests lisible — 21 octobre 2026
+### Harnais de tests lisible (21 octobre 2026)
 
 Le registre des ports est désormais séparé du moteur d’exécution. Les profils
 `awaited`, `synchronous`, `spec`, `wrappedSynchronous` et `specFull` vivent dans
@@ -2842,7 +2842,7 @@ profils sont des données nommées, sans perte de couverture.**
 
 ## Validation M45
 
-### Documentation, hygiène et clôture — 21 octobre 2026
+### Documentation, hygiène et clôture (21 octobre 2026)
 
 Le guide opérationnel a été séparé de l’historique :
 
@@ -2872,7 +2872,7 @@ court et les preuves historiques restent accessibles.**
 
 ## Validation M51
 
-### Launchers et configurations — 21 octobre 2026
+### Launchers et configurations (21 octobre 2026)
 
 Les 48 ports standards utilisent désormais le même launcher de cinq lignes :
 le nom du port est déduit du dossier et le dispatcher commun est appelé avec
@@ -2909,7 +2909,7 @@ ports auxiliaires, configurations contrôlées.**
 
 ## Validation M52
 
-### Dette FFI résiduelle — 21 octobre 2026
+### Dette FFI résiduelle (21 octobre 2026)
 
 Les deux marqueurs `TODO: PrimUndefined` de `partial` et `strings-extra` sont
 supprimés : le contrat est désormais un commentaire explicite du sentinel PBO,
@@ -2939,7 +2939,7 @@ marqueurs TODO ; les dépendances FFI sont résolues par les ports réels.**
 
 ## Validation M53
 
-### Fixtures Java partagées — 21 octobre 2026
+### Fixtures Java partagées (21 octobre 2026)
 
 `test/support/java-fixture.mjs` centralise le cycle commun des suites directes :
 matérialisation des sources, appel `javac`, puis lancement de la classe
@@ -2973,7 +2973,7 @@ perte d’assertions ni de couverture.**
 
 ## Validation M54
 
-### Frontières de `Chunk` — 21 octobre 2026
+### Frontières de `Chunk` (21 octobre 2026)
 
 Le chunker est découpé sans modifier la décision d’admission ni le Java produit :
 
@@ -3004,7 +3004,7 @@ comportement Java reste couvert.**
 
 ## Validation M55
 
-### Reproductibilité et clôture — 21 octobre 2026
+### Reproductibilité et clôture (21 octobre 2026)
 
 Les sorties générées suivies ont été vérifiées par double build :
 
@@ -3034,7 +3034,7 @@ documenté, reproductible et sans dette de configuration non contrôlée.**
 
 ## Validation M61
 
-### Frontières de `CodeGen.Expr` — 21 octobre 2026
+### Frontières de `CodeGen.Expr` (21 octobre 2026)
 
 `CodeGen.Helpers` isole les décisions pures qui ne participent pas au
 dispatcher récursif : cible de queue, arité boxed, locaux/globaux, littéraux,
@@ -3060,7 +3060,7 @@ Java restent couvertes.**
 
 ## Validation M62
 
-### Source unique des configurations Spago — 21 octobre 2026
+### Source unique des configurations Spago (21 octobre 2026)
 
 `tools/port-configs.mjs` porte la liste des 48 packages locaux communs et les
 extras `js-bigints`/`node-child-process`. Il peut vérifier les blocs
@@ -3087,7 +3087,7 @@ contrôlée et restent valides sur les ports réels.**
 
 ## Validation M63
 
-### Fixtures Java restantes — 21 octobre 2026
+### Fixtures Java restantes (21 octobre 2026)
 
 `test/support/java-fixture.mjs` accepte maintenant un répertoire de classes et
 un classpath distincts, en plus des options `javac`/JVM déjà partagées.
@@ -3120,7 +3120,7 @@ fixture Java, sans perte de couverture.**
 
 ## Validation M64
 
-### Ports auxiliaires et sorties — 22 octobre 2026
+### Ports auxiliaires et sorties (22 octobre 2026)
 
 Le statut des 7 ports sans launcher est désormais explicite :
 
@@ -3150,7 +3150,7 @@ sorties générées sont contrôlées automatiquement.**
 
 ## Validation M65
 
-### Documentation et clôture — 22 octobre 2026
+### Documentation et clôture (22 octobre 2026)
 
 Le plan v5 est archivé, la carte et le guide `start-here` sont à jour, et les
 commandes de contrôle des ports et des sorties sont documentées. Le plan v6 est
@@ -3174,7 +3174,7 @@ canonique, testé et documenté.**
 
 ## Validation M71
 
-### Vérité documentaire — 22 octobre 2026
+### Vérité documentaire (22 octobre 2026)
 
 Les statuts actifs ont été réalignés sur les validations v6 :
 
@@ -3200,7 +3200,7 @@ sans réintroduire les exclusions historiques.**
 
 ## Validation M72
 
-### Fixtures Java restantes — 22 octobre 2026
+### Fixtures Java restantes (22 octobre 2026)
 
 `java-fixture` accepte désormais les arguments passés au programme Java. Quatre
 suites supplémentaires utilisent le cycle commun :
@@ -3231,7 +3231,7 @@ d’assertions ni de couverture.**
 
 ## Validation M73
 
-### Validation unifiée — 22 octobre 2026
+### Validation unifiée (22 octobre 2026)
 
 `tools/check-all.mjs` agrège les contrôles avec logs par phase :
 
@@ -3257,7 +3257,7 @@ avec logs reproductibles et sans masquage d’échec.**
 
 ## Validation M74
 
-### Matrice FFI des ports — 22 octobre 2026
+### Matrice FFI des ports (22 octobre 2026)
 
 [docs/port-ffi.md](port-ffi.md) relie chaque port à son profil, ses fichiers
 Java FFI et ses limites. Les ports auxiliaires sont inclus séparément, avec
@@ -3282,7 +3282,7 @@ vérifiée automatiquement.**
 
 ## Validation M75
 
-### Clôture du plan v7 — 22 octobre 2026
+### Clôture du plan v7 (22 octobre 2026)
 
 La documentation, la matrice FFI, les configurations et les sorties générées
 sont alignées. Le profil complet `check-all --full` exécute les 9 phases et
