@@ -82,21 +82,21 @@ Lower is better. Measured on Apple M4 Pro (macOS arm64, HotSpot JIT, Node 24 / V
 **6.5× faster than `purs` JS. 2× faster than hand-written FP Java.**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-light.svg">
-  <img alt="Runtime comparison: javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-dark.svg?v=78595eb3">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-light.svg?v=940c5bb2">
+  <img alt="Runtime comparison: javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-light.svg?v=940c5bb2">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-ratio-c-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-ratio-c-light.svg">
-  <img alt="Runtime comparison ratio vs C (-O3): javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-ratio-c-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-ratio-c-dark.svg?v=0f7bef66">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-ratio-c-light.svg?v=84cb0c67">
+  <img alt="Runtime comparison ratio vs C (-O3): javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-ratio-c-light.svg?v=84cb0c67">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-ratio-js-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-ratio-js-light.svg">
-  <img alt="Runtime comparison ratio vs purs JS: javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-ratio-js-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-runtime-ratio-js-dark.svg?v=8b4316ac">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/bench-runtime-ratio-js-light.svg?v=3def3e80">
+  <img alt="Runtime comparison ratio vs purs JS: javapurs vs C, Java FFI, and JavaScript (lower is better)" src="docs/assets/bench-runtime-ratio-js-light.svg?v=3def3e80">
 </picture>
 
 <sub>Source table: [N benchmarks](https://github.com/0x000000000000000000001/altbak.pub#java)</sub>

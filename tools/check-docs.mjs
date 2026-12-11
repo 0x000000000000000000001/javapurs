@@ -57,7 +57,9 @@ for (const document of documents) {
   const text = read(document);
   for (const [, href] of withoutCode(text).matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
-    const [file, anchor] = decodeURIComponent(href).split("#");
+    const [beforeHash, rawAnchor] = href.split("#");
+    const file = decodeURIComponent(beforeHash.split("?")[0]);
+    const anchor = rawAnchor === undefined ? undefined : decodeURIComponent(rawAnchor);
     const target = resolve(dirname(document), file || document);
     const label = `${relative(root, document)}: ${href}`;
     assert.ok(statSync(target, { throwIfNoEntry: false }), `Missing local target: ${label}`);
