@@ -2,7 +2,7 @@
   <img src="assets/javapurs-logo-badge.png" alt="javapurs logo" height="80" />
 </p>
 
-<h1 align="center">☕<br>javapurs (WIP)</h1>
+<h1 align="center">☕<br>javapurs (On hold)</h1>
 
 <p align="center">
   Compile PureScript to <strong>Java 17+</strong> and standalone <strong>JVM JARs</strong>.
@@ -18,8 +18,8 @@
 
 ---
 
-> [!NOTE]
-> **Experimental.** Under active development (currently tested on macOS arm64). Prebuilt releases are not published yet; build from source below.
+> [!IMPORTANT]
+> **Archived:** If you think this could actually be very useful and have a strong interest in it, please [open an issue on altbak.pub](https://github.com/0x000000000000000000001/altbak.pub/issues) (issues and stars are disabled on archived GitHub repositories). If I see real demand for this compiler, I will resume work on it.
 
 `javapurs` is an **autonomous native binary** embedding the [mu](https://github.com/0x000000000000000000001/mu) micro-compiler,
 [`purescript-backend-optimizer`](https://github.com/aristanetworks/purescript-backend-optimizer), and Java codegen.
